@@ -626,7 +626,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         settingsPane.prefWidthProperty().bind(currentPane.widthProperty());
         // DHL Key: AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c /// MY key (Kullanırken dikkat) : AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
         settingsGMapsTextField.setText("AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c");
-        //AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
         //
         String ip="135.45.155.159";
         try(final DatagramSocket socket = new DatagramSocket()){
@@ -1470,10 +1469,14 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                 utilCall.ensureRange01(selectedColor.getGreen()*1.4),
                 utilCall.ensureRange01(selectedColor.getBlue()*1.4),
                 1);
+        Color lighterSecondaryColor = new Color(utilCall.ensureRange01(selectedColor.getRed()*1.15),
+                utilCall.ensureRange01(selectedColor.getGreen()*1.15),
+                utilCall.ensureRange01(selectedColor.getBlue()*1.15),
+                1);
         currentPane.setStyle("-fx-border-width: 0.3; -fx-border-color: #000000; -fx-background-color: "+utilCall.toRGBCode(lighterColor));
         currentHBOX.setStyle("-fx-background-color: "+utilCall.toRGBCode(selectedColor));
         currentVBOX.setStyle("-fx-border-width: 0.4; -fx-border-color: #000000; -fx-background-color: "+utilCall.toRGBCode(selectedColor));
-//        homeWorldMap.setStyle("-fx-background-color: "+utilCall.toRGBCode(lighterColor));
+        settingsConnectedUsers.setStyle("-fx-background-color: "+utilCall.toRGBCode(lighterSecondaryColor));
     }
     // Return to the default color scheme in case user doesn't have any taste in life
     @FXML
@@ -1481,7 +1484,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         currentPane.setStyle("-fx-border-width: 0.3; -fx-border-color: #000000; -fx-background-color: #ffd95b;");
         currentHBOX.setStyle("-fx-background-color: #ffa726;");
         currentVBOX.setStyle("-fx-border-width: 0.4; -fx-border-color: #000000; -fx-background-color: #ffb300;");
-//        homeWorldMap.setStyle("-fx-background-color: #efda7f;");
+        settingsConnectedUsers.setStyle("-fx-background-color: #efda7f;");
     }
     // Directory chooser for the settings
     @FXML
