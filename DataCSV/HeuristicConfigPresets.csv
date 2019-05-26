@@ -1,0 +1,6 @@
+CrossoverRate,MutationRate,Population,IterationLimit,RuntimeLimit
+10,20,30,40,50
+15,30,45,60,75
+20,40,60,80,220
+25,50,75,100,125
+50,50,50,50,150

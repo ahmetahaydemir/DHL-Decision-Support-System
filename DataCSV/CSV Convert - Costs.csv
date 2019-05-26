@@ -1,0 +1,2 @@
+LTLRate,LTLExpRate,LTLMin,FTLMin,FTLExp,FTLCost,MrTrKmLimit,MrTrKmRate,MrTrRateApplyPoint,XDC1KmLimit,XDC1KmRate,XDC1RateApplyPoint
+0.42,0.6,750,1750,10500,12500,100,3.25,0,100,3.25,0

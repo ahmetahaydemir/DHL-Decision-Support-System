@@ -1,0 +1,426 @@
+util.readContent, conf.dat,01/04/2019	java.io.FileNotFoundException: conf.dat,01\04\2019 (The system cannot find the path specified)
+
+util.readContent, null	java.lang.NullPointerException
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "28.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "29.03.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "01.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "02.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "03.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+java.text.ParseException: Unparseable date: "04.04.2019"
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.14849,7.75419/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.9007728,8.2064208/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.15,7.72/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.96536,7.64701/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.6982642,9.6772698/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.59,10.06/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/46.4982953,11.3547582/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.5415526,10.2118019/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.8251,8.00384/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/40.8517746,14.2681244/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.94905,7.84847/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.1404206,10.0325503/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.6982642,9.6772698/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.494887,11.3426163/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.7992814,9.092748/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+java.net.ConnectException: Connection timed out: connect
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.494887,11.3426163/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.5415526,10.2118019/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.1564168,10.7913751/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.1564168,10.7913751/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+java.net.ConnectException: Connection timed out: connect
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.9007728,8.2064208/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.05765,9.6064/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/45.070312,7.6868565/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+java.net.ConnectException: Connection timed out: connect
+
+[READ HTML] could not read https://www.google.com/maps/dir/43.1107168,12.3908279/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+[READ HTML] could not read https://www.google.com/maps/dir/44.74123,11.03097/40.38095,18.11858/am=t/data=!3m1!4b1!4m2!4m1!3e0
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+java.net.ConnectException: Connection timed out: connect
+
+util.readContent, etc/distanceMatrix.csv	java.io.FileNotFoundException: etc\distanceMatrix.csv (The system cannot find the file specified)
+
+util.readContent, etc2/distanceMatrix.csv	java.io.FileNotFoundException: etc2\distanceMatrix.csv (The system cannot find the file specified)
+
+java.text.ParseException: Unparseable date: "80"
+
+java.text.ParseException: Unparseable date: "37"
+
+java.text.ParseException: Unparseable date: "37"
+
+java.text.ParseException: Unparseable date: "120"
+
+util.readContent, etc3/distanceMatrix.csv	java.io.FileNotFoundException: etc3\distanceMatrix.csv (The system cannot find the file specified)
+
+java.text.ParseException: Unparseable date: "0"
+
+util.readContent, conf.dat	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS\conf.dat (Sistem belirtilen dosyayı bulamıyor)
+
+util.readContent, null	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS\null (Sistem belirtilen dosyayı bulamıyor)
+
+util.readContent, etc/mainModel.txt	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS\etc\mainModel.txt (Sistem belirtilen yolu bulamıyor)
+
+util.readContent, etc/mainModel.txt	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS\etc\mainModel.txt (Sistem belirtilen yolu bulamıyor)
+
+util.readContent, etc/mainModel.txt	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS\etc\mainModel.txt (Sistem belirtilen yolu bulamıyor)
+
+util.readContent, etc3/suppliers2904.csv	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS-Version2\etc3\suppliers2904.csv (Sistem belirtilen yolu bulamıyor)
+
+util.readContent, DataCSV/conf.dat	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS-Version2\DataCSV\DataCSV\conf.dat (Sistem belirtilen yolu bulamıyor)
+
+util.readContent, null	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS-Version2\DataCSV\null (Sistem belirtilen dosyayı bulamıyor)
+
+util.readContent, DataCSV/etc3/mainModel.txt	java.io.FileNotFoundException: C:\Users\ahmet\Desktop\MavenAppDSS-Version2\DataCSV\DataCSV\etc3\mainModel.txt (Sistem belirtilen yolu bulamıyor)
+

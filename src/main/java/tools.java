@@ -1,0 +1,505 @@
+/**
+ * @(#)tools.java
+ *
+ *
+ * @ST
+ * @version 1.00 2019/2/10
+ */
+ import java.io.File;
+ import java.time.ZoneId;
+ import java.util.ArrayList;
+ import java.util.Date;
+ import java.util.Calendar;
+ import java.util.HashSet;
+ import java.util.Random;
+ import java.util.concurrent.TimeUnit;
+ import java.text.DateFormat;
+ import java.text.SimpleDateFormat;
+ import java.time.LocalDate;
+ import java.net.InetAddress;
+
+public class tools {
+
+	static String SEP = "\n-----------------------\n";
+	static DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+	
+	public static double calcLdmRef(double x, double y) {
+		return Math.max(Math.max((x + y > 240 ? 0 : x + y), (int)(240/x) * x), (int)(240/y) * y);
+	}
+
+	public static ArrayList<Order> extractOrdersBySupplier(ArrayList<Order> a, int index) {
+		return extractOrdersBySupplier(a, index, 0);
+	}
+
+	public static double checkDirectCostFTL(MainModel mm, ArrayList<Order> ords) {
+		//check if sum of 3pl cost < ftl
+		int minTruck = tools.getMinTruckCount(ords, mm.modelConfig.trMrW, mm.modelConfig.trMrV);
+		double totCost = 0, maxCost = minTruck*mm.costs.ftl();
+		for(int i = 0; i<ords.size(); i++) {
+			totCost += ords.get(i).pltr;
+			if(totCost > maxCost) return 0;
+		}
+		return totCost;
+	}
+
+	public static Date convDateEcrypt(String d) {
+		DateFormat dff = new SimpleDateFormat("dd/MM/yyyy hh:mm:ss");
+		try {
+			return dff.parse(d);
+		} catch(Exception e) {
+			LG.writeToConsole("Error in string to date, " + e.toString());
+		}
+		return null;
+	}
+
+	public static long hrsBetween(Date a, Date b) {
+		return (int)((b.getTime() - a.getTime()) / 3600000);
+	}
+
+	public static ArrayList<Order> extractOrdersByIndex(ArrayList<Integer> inds, ArrayList<Order> ords) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		for(int i = 0; i<inds.size(); i++) ret.add(ords.get(inds.get(i)).clone());
+		return ret;
+	}
+
+	public static ArrayList<Order> extractOrdersByIndex(int[] inds, ArrayList<Order> ords) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		for(int i = 0; i<inds.length; i++) ret.add(ords.get(inds[i]).clone());
+		return ret;
+	}
+
+	public static double getCollectionCosts(ArrayList<Action> a, int xdcId) {
+		double ret = 0;
+		for(int i = 0; i<a.size(); i++) {
+			if(a.get(i).type < 1 && a.get(i).toXDC == xdcId){
+				ret += a.get(i).cost;
+			}
+		}
+		return ret;
+	}
+
+	public static int getMinTruckCount(ArrayList<Order> a, double tw, double tv) {
+		double w = 0, v = 0;
+		for(Order b : a) {
+			w += b.weight;
+			v += b.volume;
+		}
+		return (int)Math.max(w/tw, v/tv) +1;
+	}
+/* not used anymore
+	public static void incrementXdcTrTruck(MainModel mm, int xdcInd, int thisMany) {
+		updateXdcTrTruck(mm, xdcInd, mm.crossdocks.get(xdcInd).s + thisMany);
+	}
+
+	public static void updateXdcTrTruck(MainModel mm, int xdcInd, int thisMany) {
+		mm.clusterSize += thisMany - mm.crossdocks.get(xdcInd).s;
+		mm.crossdocks.get(xdcInd).s = thisMany;
+	}*/
+
+	public static ArrayList<Order> extractOrdersBySupplier(ArrayList<Order> a, int index, int from) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		for(int i = from; i<a.size(); i++) {
+			if(a.get(i).supIndex == index) ret.add(a.get(i));////deleted clone
+		}
+		return ret;
+	}
+
+	public static ArrayList<Order> extractOrdersByCustomer(ArrayList<Order> a, int index) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		for(int i = 0; i<a.size(); i++) {
+			if(a.get(i).customerIndex == index) ret.add(a.get(i));////deleted clone
+		}
+		return ret;
+	}
+
+	public static ArrayList<Integer> extractOrderIndecies(ArrayList<Order> a) {
+		ArrayList<Integer> ret = new ArrayList<Integer>();
+		for(int i = 0; i<a.size(); i++) ret.add(a.get(i).orderIndex);
+		return ret;
+	}
+
+	public static ArrayList<Integer> extractOrderSupplierIndecies(ArrayList<Order> a) {
+		ArrayList<Integer> ret = new ArrayList<Integer>();
+		HashSet<Integer> hset = new HashSet<Integer>();
+		for(int i = 0; i<a.size(); i++) {
+			int tmp = a.get(i).supIndex;
+			if(!hset.contains(tmp)) {
+				hset.add(tmp);
+				ret.add(tmp);
+			}
+		}
+		return ret;
+	}
+
+	public static ArrayList<Integer> supplierIndeciesToUnique(ArrayList<Integer> a, ArrayList<Supplier> b) {
+		ArrayList<Integer> ret = new ArrayList<Integer>();
+		for(int i = 0; i<a.size(); i++) {
+			ret.add(b.get(a.get(i)).uniqueId);
+		}
+		return ret;
+	}
+
+	public static ArrayList<Integer> extractOrderSupplierUniqueIndecies(ArrayList<Order> a, ArrayList<Supplier> b) {
+		return supplierIndeciesToUnique(extractOrderSupplierIndecies(a), b);
+	}
+
+	public static Date strDate(String a) {
+		try {
+			return df.parse(a);
+		} catch (Exception e) {
+			LG.writeToConsole("Error while converting " + a + " to dateformat");
+			LG.writeError(e.toString());
+		}
+		return new Date(100);
+	}
+
+	public static String dcv(Date a) {
+		return df.format(a);
+	}
+
+	public static Date daysLater(Date a, int days) {
+		Calendar c = Calendar.getInstance();
+		c.setTime(a);
+		c.add(Calendar.DATE, days);
+		return c.getTime();
+	}
+
+	public static String calcRouteDistance(double[][] distMatrix, ArrayList<Integer> seq, ArrayList<String> labels) {
+		double acc = 0;
+		String ret = labels.get(seq.get(0)) + "(0) -> ";
+		for(int i = 1; i<seq.size(); i++) {
+			acc += distMatrix[seq.get(i-1)][seq.get(i)];
+			ret += labels.get(seq.get(i)) + "(" + acc + ") -> ";
+		}
+		ret = ret.substring(0, ret.length()-4);
+		return ret;
+	}
+
+	public static ArrayList<Supplier> supIndConv(ArrayList<Supplier> a, ArrayList<Integer> b) {
+		ArrayList<Supplier> ret = new ArrayList<Supplier>();
+		for(int i = 0; i<b.size(); i++) {
+			ret.add(a.get(b.get(i)));
+		}
+		return ret;
+	}
+
+	public static ArrayList<String> extractLabels(ArrayList<Supplier> a) {
+		ArrayList<String> ret = new ArrayList<String>();
+		for(int i = 0; i<a.size(); i++) ret.add(a.get(i).toStringShort());
+		return ret;
+	}
+
+	public static boolean hasSingleSupplier(ArrayList<Order> a) {
+		int ind = a.get(0).supIndex;
+		for(int i = 1; i<a.size(); i++) {
+			if(a.get(i).supIndex != ind) return false;
+		}
+		return true;
+	}
+
+	public static boolean isMonotonicSuppliers(ArrayList<Order> a) {
+		HashSet<Integer> supps = new HashSet<Integer>(a.size()+1, 1);
+		for(int i = 0; i<a.size(); i++) {
+			if(!supps.contains(a.get(i).supIndex)) supps.add(a.get(i).supIndex);
+			else return false;
+		}
+		return true;
+	}
+
+	public static double getChwMerged(ArrayList<Order> a) {
+		int ret = 0;
+		for(int i = 0; i<a.size(); i++) ret += a.get(i).chw;
+		return ret;
+	}
+
+	public static String calcRouteDistance(MainModel mm, ArrayList<Order> a) {
+		return calcRouteDistance(mm.distanceMatrix, extractOrderSupplierUniqueIndecies(a, mm.suppliers),
+								 extractLabels(mm.suppliers));
+	}
+
+	public static String calcRouteDistance(MainModel mm, ArrayList<Order> a, int xdcInd) {
+		ArrayList<Integer> seq = new ArrayList<Integer>();
+		seq.add(xdcInd);
+		seq.addAll(extractOrderSupplierUniqueIndecies(a, mm.suppliers));
+		ArrayList<String> labels = new ArrayList<String>();
+		labels.add(mm.crossdocks.get(findUniqueXDC(mm, xdcInd)).toString());
+		labels.addAll(extractLabels(mm.suppliers));
+		return calcRouteDistance(mm.distanceMatrix, seq, labels);
+	}
+
+	public static int findUniqueXDC(MainModel mm, int uniqueId) {
+		for(int i = 0; i<mm.crossdocks.size(); i++) {
+			if(mm.crossdocks.get(i).uniqueId == uniqueId) return i;
+		}
+		return -1;
+	}
+
+	public static ArrayList<Order> groupToSingleOrders(MainModel mm, ArrayList<Order> a, int ind) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		int startInd = mm.orders.size();
+		HashSet<Integer> supps = new HashSet<Integer>();
+		ArrayList<Integer> supPos = new ArrayList<Integer>();
+		Order c;
+		for(int i = ind; i<a.size(); i++) {
+			if(!supps.contains((c = a.get(i)).supIndex)) {
+				supps.add(c.supIndex);
+				supPos.add(c.supIndex);
+				ret.add(c.clone());
+				ret.get(ret.size()-1).orderIndex = startInd++;
+			} else {
+				ret.get(supPos.indexOf(c.supIndex)).mergeWith(c);
+			}
+		}
+		for(int i = 0; i<ret.size(); i++){
+			double chw = ret.get(i).chw;
+			ret.get(i).finishMerge(mm.costs.ltl(chw), mm.costs.ltlExp(chw));
+		}
+		return ret;
+	}
+
+
+
+	public static ArrayList<Order> sequence(ArrayList<Order> a, String[] seq) {
+		ArrayList<Order> ret = new ArrayList<Order>(a.size());
+		for(int i = 0; i<seq.length; i++) ret.add(a.get(Integer.parseInt(seq[i])));
+		return ret;
+	}
+
+	public static ArrayList<Order> sequence(ArrayList<Order> a, int[] seq) {
+		ArrayList<Order> ret = new ArrayList<Order>(a.size());
+		for(int i = 0; i<seq.length; i++) ret.add(a.get(seq[i]));
+		return ret;
+	}
+
+	public static double calcActionsCost(ArrayList<Action> a) {
+		double ret = 0;
+		for(Action act : a) ret += act.cost;
+		return ret;
+	}
+
+	public static double calcActionsCost(ArrayList<Action> a, boolean tCost) {
+		double ret = 0;
+		for(Action act : a) ret += act.getCost(tCost);
+		return ret;
+	}
+
+	public static ArrayList<Order> extractOrdersByDate(ArrayList<Order> a, Date d) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		for(int i = 0; i<a.size(); i++){
+			if(sameDay(a.get(i).deliveryDate, d)) ret.add(a.get(i));
+		}
+		return ret;
+	}
+
+	public static boolean hasMrtrAction(ArrayList<Action> a) {
+		for(int i = 0; i<a.size(); i++) if(a.get(i).type == 3) return true;
+		return false;
+	}
+
+	public static boolean sameDay(Date a, Date b) {
+		Calendar cal1 = Calendar.getInstance();
+		Calendar cal2 = Calendar.getInstance();
+		cal1.setTime(a);
+		cal2.setTime(b);
+		return (cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR) &&
+				cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR));
+	}
+
+	public static ArrayList<String> extractCoords(ArrayList<?> list, String fname) {
+		ArrayList<String> ret = new ArrayList<String>();
+		try {
+			for(int i = 0; i<list.size(); i++) ret.add((String)list.get(i).getClass().getField(fname).get(list.get(i)));
+		} catch (Exception e) {
+			LG.writeToConsole(e.toString());
+		}
+		return ret;
+	}
+
+	public static ArrayList<Order> groupBySuppliers(MainModel mm, ArrayList<Order> a, Date d) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		ArrayList<Integer> inds = new ArrayList<Integer>();
+		HashSet<Integer> supsDone = new HashSet<Integer>();
+		for(int i = 0; i<a.size(); i++) {
+			if(!sameDay(d, a.get(i).plannedDate)) continue;
+			else if(!supsDone.contains(a.get(i).supIndex)) {
+				supsDone.add(a.get(i).supIndex);
+				inds.add(a.get(i).supIndex);
+				ret.add(a.get(i));
+			} else {
+				ret.get(inds.indexOf(a.get(i).supIndex)).mergeWith(a.get(i));
+			}
+		}
+		for(Order o : ret) o.finishMerge(mm.costs.ltl(o.chw), mm.costs.ltlExp(o.chw));
+		return ret;
+	}
+
+	public static void leadTimeAnalysis(MainModel mm, ArrayList<Order> ords, int numberOfDays) {
+		//ords might be redundant, because of MainModel's existence
+		//updates the feasibleOptions list in MainModel
+		mm.feasibleOptions = new ArrayList<boolean[][]>();
+		//do the procedure for the given number of days in the future
+		//calculate the number of days left to be delivered, for each order:
+		int[] daysLeft = daysLeftArray(ords, mm.decisionDay);
+		//boolean array to indicate which routes can be used in each order:
+		int optionCount = 2 + mm.crossdocks.size()*2;
+		//assign values for 3PLTR and MRTR:
+		boolean[][][] toAdd = new boolean[optionCount][][];
+		toAdd[0] = new boolean[numberOfDays][];
+		toAdd[1] = new boolean[numberOfDays][];
+		for(int i = 0; i<numberOfDays; i++) {
+			toAdd[0][i] = new boolean[ords.size()];
+			toAdd[1][i] = new boolean[ords.size()];
+			for(int j = 0; j<ords.size(); j++) {
+				toAdd[0][i][j] = daysLeft[j] >= mm.suppliers.get(ords.get(j).supIndex).leadTimeToCustomer(ords.get(j).customerIndex) + i;
+				//ASSUMING milkrun = 3pl
+				toAdd[1][i][j] = toAdd[0][i][j];
+				for(int k = 2; k<optionCount; k += 2) {
+					toAdd[k][i][j] = daysLeft[j] >= mm.minimumDaysThroughCrossdock3PL(ords.get(j), (k/2) - 1) + i;
+					toAdd[k+1][i][j] = daysLeft[j] >= mm.minimumDaysThroughCrossdockMR(ords.get(j), (k/2) - 1) + i;
+				}
+			}
+		}
+		//updateFeasibleOptions array
+		for(int i = 0; i<optionCount; i++) {
+			mm.feasibleOptions.add(toAdd[i]);
+		}
+		divideIntoDays(mm, ords);
+	}
+
+	public static void divideIntoDays(MainModel mm, ArrayList<Order> ords) {
+		//last one are the orders to be delivered by express
+		int dayCount = mm.feasibleOptions.get(0).length;
+		//move to the earliest day possible:
+		HashSet<Integer> addedVals = new HashSet<Integer>();
+		for(int i = 0; i<ords.size(); i++) {
+			for(int j = 0; j<dayCount; j++) {
+				if(isFeasible(mm.feasibleOptions, j, i)) {
+					addedVals.add(i);
+					ords.get(i).setPlannedDate(addDays(mm.decisionDay, j));
+					ords.get(i).setExpress(false);
+					break;
+				}
+			}
+		}
+		//put the remaining ones into express array:
+		for(int i = 0; i<ords.size(); i++) {
+			if(!addedVals.contains(i)) ords.get(i).setExpress(true);
+		}
+	}
+
+	public static Date toDate(LocalDate a) {
+		return java.sql.Date.valueOf(a);
+	}
+
+	public static LocalDate toLocalDate(Date a) {
+		return a.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+	}
+
+	public static Date addDays(Date a, int days) {
+		return toDate(toLocalDate(a).plusDays(days));
+	}
+
+	public static boolean isFeasible(ArrayList<boolean[][]> feasArr, int day, int ordIndex) {
+		for(int i = 0; i<feasArr.size(); i++) {
+			if(feasArr.get(i)[day][ordIndex]) return true;
+		}
+		return false;
+	}
+
+	public static int[] daysLeftArray(ArrayList<Order> ords, Date decDay) {
+		int[] ret = new int[ords.size()];
+		for(int i = 0; i<ret.length; i++) {
+			ret[i] = daysBetween(decDay, ords.get(i).deliveryDate);
+		}
+		return ret;
+	}
+
+	public static int daysBetween(Date d1, Date d2) {
+		//d2 > d1
+	    long diff = d2.getTime() - d1.getTime();
+	    return (int)TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
+	}
+	
+	public static String toStringExcelFormat(MainModel mm, ArrayList<Action> orders, String sep, String decimal) {
+		String ret = orders.get(0).getHeader(sep) + "\n";
+		for(int i = 0; i<orders.size(); i++) {
+			ret += orders.get(i).toStringExcelFormat(mm, sep, decimal);
+		}
+		return ret;
+	}
+	
+	public static ArrayList<Order> extractExpressOrders(ArrayList<Order> ords, boolean isExpress) {
+		ArrayList<Order> ret = new ArrayList<Order>();
+		for(int i = 0; i<ords.size(); i++) if(ords.get(i).isExpress == isExpress) ret.add(ret.get(i));
+		return ret;
+	}
+	
+	public static boolean byteArrayEqual(byte[] a, byte[] b) {
+		if(a.length != b.length) return false;
+		for(int i = 0; i<a.length; i++) if(a[i] != b[i]) return false;
+		return true;
+	}
+    
+    public static String getLocalIP() {
+    	try {
+	        InetAddress inetAddress = InetAddress.getLocalHost();
+	        return inetAddress.getHostAddress();
+    	} catch(Exception e) {
+    		e.printStackTrace();
+    		return null;
+    	}
+    }
+    
+    public static ArrayList<File> getAllFiles(final File folder) {
+    	ArrayList<File> ret = new ArrayList<File>();
+    	for (final File fileEntry : folder.listFiles()) {
+	        if (fileEntry.isDirectory()) {
+	        	ret.addAll(getAllFiles(fileEntry));
+	        } else {
+	        	ret.add(fileEntry);
+	        }
+	    }
+	    return ret;
+    }
+    
+    public static ArrayList<Action> getAllActionsExcept(ArrayList<Action> acts, int actionIndex) {
+    	ArrayList<Action> ret = new ArrayList<Action>();
+    	for(int i = 0; i<acts.size(); i++) if(i != actionIndex) ret.add(acts.get(i));
+    	return ret;
+    }
+    
+    public static String getExcelFormat(MainModel mm, ArrayList<Action> acts, String sep, String delimiter) {
+    	String ret = acts.get(0).getHeader(sep) + "\n";
+    	for(int i = 0; i<acts.size(); i++) {
+    		ret += acts.get(i).toStringExcelFormatV3(mm, sep, delimiter, tools.getAllActionsExcept(acts, i));
+    	}
+    	return ret;
+    }
+    
+    public static String calcHiddenCost(MainModel mm, ArrayList<Action> acts, int xdcIndex, double chw) {
+    	String ret = "";
+    	double totChwInXdc = chw, truckCost = findFtlCost(acts);
+    	for(int i = 0; i<acts.size(); i++) {
+    		if(acts.get(i).type == 4) continue;
+    		if(acts.get(i).toXDC == xdcIndex) {
+    			for(int j = 0; j<acts.get(i).orders.size(); j++) {
+    				totChwInXdc += acts.get(i).orders.get(j).chw;
+    			}
+    		}
+    	}
+    	return (truckCost/totChwInXdc)*chw + "";
+    }
+    
+    public static double findFtlCost(ArrayList<Action> acts) {
+    	for(int i = 0; i<acts.size(); i++) if(acts.get(i).type == 4) return acts.get(i).cost;
+    	return 0;
+    }
+    
+    public static void openExcelFile(String path) {
+    	try {
+    		Runtime.getRuntime().exec(new String[] {"cmd", "/K", "start excel " + path});
+    	} catch(Exception e) {
+    		e.printStackTrace();
+    	}
+    }
+}

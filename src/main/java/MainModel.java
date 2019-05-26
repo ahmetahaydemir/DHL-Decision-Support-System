@@ -1,0 +1,264 @@
+/**
+ * @(#)MainModel.java
+ *
+ * distanceMatrix:
+ * suppliers_uniqueId < crossdocks_uniqueId
+ *
+ * format:
+ * 0: decisionDay (dd/MM/yyyy) *
+ * 1: seperator *
+ * 2: ordersDir *
+ * 3: customersDir *
+ * 4: suppliersDir *
+ * 5: crossdocksDir *
+ * 6: costsDir *
+ * 7: historymodelDir *
+ * 8: modelConfigurationDir *
+ * 9: heuristicsConfigurationDir *
+ * 10: distanceMatrixDir *
+ * 11: 1 to make 3PLTR illegal, anything else for otherwise
+ * 12: 1 to make Mr across countries illegal, anything else for otherwise
+ *
+ * @ST
+ * @version 1.00 2019/2/10
+ */
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Date;
+
+public class MainModel {
+
+	ArrayList<Order> orders;
+	ArrayList<Customer> customers;
+	ArrayList<Supplier> suppliers;
+	ArrayList<Crossdock> crossdocks;
+	ArrayList<Action> actions;
+
+	Cost costs;
+	HistoryModel history;
+	ModelConfiguration modelConfig;
+	HeuristicsConfiguration heuConfig;
+
+	double[][] distanceMatrix;
+	Date decisionDay;
+	int clusterSize;
+	int[] xdcIndecies;
+	HashSet<Integer> xdcDirectIds;
+	boolean no3PLTR, noCrossMr;
+	ArrayList<boolean[][]> feasibleOptions;
+
+	//DELET MEEE
+	double[] sceneValues = new double[]{30123,30123,30123,29412,29412,29412,29412,28530,28530,28530,25032,25032,25032,25032,21230,21230,21230,21230,21230,21230};
+	int sceneIndex = 0;
+
+	//delet thoooseee
+	int iterationCount = 0;
+	double bestCost = Double.MAX_VALUE;
+
+	public MainModel() {
+	}
+
+	public MainModel(ArrayList<Order> orders, ArrayList<Customer> customers, ArrayList<Supplier> suppliers,
+					 ArrayList<Crossdock> crossdocks, ArrayList<Action> actions, Cost costs,
+					 HistoryModel history, ModelConfiguration modelConfig, HeuristicsConfiguration heuConfig,
+					 double[][] distanceMatrix, Date decisionDay, int clusterSize, HashSet<Integer> xdcDirectIds,
+					 int[] xdcIndecies, ArrayList<boolean[][]> feasibleOptions, boolean no3PLTR, boolean noCrossMr) {
+		this.orders = new ArrayList<Order>(orders);
+		this.customers = new ArrayList<Customer>(customers);
+		this.suppliers = new ArrayList<Supplier>(suppliers);
+		this.crossdocks = new ArrayList<Crossdock>(crossdocks);
+		this.actions = new ArrayList<Action>(actions);
+		this.costs = costs.clone();
+		this.history = history.clone();
+		this.modelConfig = modelConfig.clone();
+		this.heuConfig = heuConfig.clone();
+		this.decisionDay = new Date(decisionDay.getTime());
+		this.distanceMatrix = new double[distanceMatrix.length][];
+		for(int i = 0; i<distanceMatrix.length; i++) {
+			this.distanceMatrix[i] = new double[distanceMatrix[i].length];
+			System.arraycopy(distanceMatrix[i], 0, this.distanceMatrix[i], 0, distanceMatrix[i].length);
+		}
+		this.clusterSize = clusterSize;
+		this.xdcDirectIds = new HashSet<Integer>(xdcDirectIds);
+		this.xdcIndecies = new int[clusterSize-2];
+		System.arraycopy(xdcIndecies, 0, this.xdcIndecies, 0, xdcIndecies.length);
+		this.feasibleOptions = new ArrayList<boolean[][]>(feasibleOptions);
+		this.no3PLTR = no3PLTR;
+		this.noCrossMr = noCrossMr;
+	}
+
+	public MainModel clone() {
+		return new MainModel(orders, customers, suppliers, crossdocks, actions, costs, history, modelConfig, heuConfig,
+				distanceMatrix, decisionDay, clusterSize, xdcDirectIds, xdcIndecies, feasibleOptions,
+				no3PLTR, noCrossMr);
+	}
+
+	public String getCostName(String supCode) {
+		return suppliers.get(getSupIndex(supCode)).costName;
+	}
+
+	//delet this
+	public void updateBestBound(double newCost) {
+		bestCost = Math.min(newCost, bestCost);
+	}
+
+	public void updateIter() {
+		iterationCount++;
+	}
+
+	public double[] peekInfo() {
+		return new double[]{sceneValues[Math.min(sceneIndex, sceneValues.length-1)], (double) Math.min(sceneIndex, sceneValues.length-1)};
+	}
+
+	public int getZipcode(String supCode) {
+		for(int i = 0; i<suppliers.size(); i++) {
+			if(suppliers.get(i).code.compareTo(supCode) == 0) return suppliers.get(i).zipcode;
+		}
+		LG.writeToConsole("Could not find supplier with code " + supCode);
+		return -1;
+	}
+
+	public int getCustIndex(String custName) {
+		for(int i = 0; i<customers.size(); i++) {
+			if(customers.get(i).name.compareTo(custName) == 0) return i;
+		}
+		return -1;
+	}
+
+	public int minimumDaysThroughCrossdock3PL(Order a, int xdcId) {
+		int daysToGoXDC = crossdocks.get(xdcId).getLeadTime3PL(a);
+		int ret = daysToGoXDC;
+		//days to go from xdc to tr
+		ret += crossdocks.get(xdcId).getLeadTimeToCustomer(a.customerIndex);
+		return ret;
+	}
+
+	public int minimumDaysThroughCrossdockMR(Order a, int xdcId) {
+		/* Assumption: milkrun is shorter because collection isn't priortized
+		 */
+		return crossdocks.get(xdcId).getLeadTimeToCustomer(a.customerIndex) + 1;
+	}
+
+	public void setNoCrossMr(boolean noCrossMr) {
+		this.noCrossMr = noCrossMr;
+	}
+
+	public void setNo3PLTR(boolean no3PLTR) {
+		this.no3PLTR = no3PLTR;
+	}
+
+	public void setClusterSize() {
+		clusterSize = 2;
+		xdcDirectIds = new HashSet<Integer>();
+		for(int i = 0; i<crossdocks.size(); i++){
+			clusterSize += crossdocks.get(i).s + 1;
+			xdcDirectIds.add(clusterSize-3);
+		}
+		xdcIndecies = new int[clusterSize-2];
+		int k = 0;
+		for(int i = 0; i<crossdocks.size(); i++) {
+			xdcIndecies[k++] = i;
+			for(int j = 0; j<crossdocks.get(i).s; j++) xdcIndecies[k++] = i;
+		}
+	}
+
+	public boolean isDirectXDC(int ind) {
+		return xdcDirectIds.contains(ind);
+	}
+
+	public int getXdcId(int ind) {
+		return xdcIndecies[ind];
+	}
+
+	public void setOrders(ArrayList<Order> orders) {
+		this.orders = new ArrayList<Order>(orders);
+	}
+
+	public void setCustomers(ArrayList<Customer> customers) {
+		this.customers = new ArrayList<Customer>(customers);
+	}
+
+	public void setSuppliers(ArrayList<Supplier> suppliers) {
+		this.suppliers = new ArrayList<Supplier>(suppliers);
+	}
+
+	public void setCrossdocks(ArrayList<Crossdock> crossdocks) {
+		this.crossdocks = new ArrayList<Crossdock>(crossdocks);
+	}
+
+	public void setActions(ArrayList<Action> actions) {
+		this.actions = new ArrayList<Action>(actions);
+	}
+
+	public void setCosts(Cost costs) {
+		this.costs = costs.clone();
+	}
+
+	public void setHistory(HistoryModel history) {
+		this.history = history.clone();
+	}
+
+	public void setModelConfig(ModelConfiguration modelConfig) {
+		this.modelConfig = modelConfig.clone();
+	}
+
+	public void setHeuristicsConfiguration(HeuristicsConfiguration heuConfig) {
+		this.heuConfig = heuConfig.clone();
+	}
+
+	public void setDistanceMatrix(double[][] distanceMatrix) {
+		this.distanceMatrix = new double[distanceMatrix.length][];
+		for(int i = 0; i<distanceMatrix.length; i++) {
+			this.distanceMatrix[i] = new double[distanceMatrix[i].length];
+			System.arraycopy(distanceMatrix[i], 0, this.distanceMatrix[i], 0, distanceMatrix[i].length);
+		}
+	}
+
+	public void setDecisionDay(Date decisionDay) {
+		this.decisionDay = new Date(decisionDay.getTime());
+	}
+
+	public int getSupIndex(String a) {
+		for(int i = 0; i<suppliers.size(); i++) {
+			if(suppliers.get(i).code.compareTo(a) == 0) return i;
+		}
+		return -1;
+	}
+
+	public int getCustomerIndex(String a) {
+		for(int i = 0; i<customers.size(); i++) {
+			if(customers.get(i).name.compareTo(a) == 0) return i;
+		}
+		return -1;
+	}
+
+	public double collectionCost(double chw, int zipcode, int toxdc) {
+		return crossdocks.get(toxdc).rates.getCost(chw, zipcode);
+	}
+
+	public double XDCMrCostEnding(ArrayList<Order> a, int xdcIndex) {
+		//xdc is the ending point
+		return costs.distCost(route(a)[0] + distanceMatrix[suppliers.get(a.get(a.size()-1).supIndex).uniqueId][crossdocks.get(xdcIndex).uniqueId], xdcIndex+1);
+	}
+
+	public double XDCMrCostBeginning(ArrayList<Order> a, int xdcIndex) {
+		//xdc is the starting point
+		return costs.distCost(route(a)[0] + distanceMatrix[crossdocks.get(xdcIndex).uniqueId][suppliers.get(a.get(0).supIndex).uniqueId], xdcIndex+1);
+	}
+
+	public double trMrCost(ArrayList<Order> a) {
+		double[] costArr = route(a);
+		return costs.distCost(costArr[0]) + costArr[1];
+	}
+
+	public double[] route(ArrayList<Order> a) {
+		double[] ret = new double[2];
+		ret[0] = 0;
+		ret[1] = costs.ftl(a.get(0).costIndex);
+		for(int i = 1; i<a.size(); i++) {
+			ret[0] += distanceMatrix[suppliers.get(a.get(i-1).supIndex).uniqueId][suppliers.get(a.get(i).supIndex).uniqueId];
+			ret[1] = Math.max(ret[1], costs.ftl(a.get(i).costIndex));
+		}
+		return ret;
+	}
+}

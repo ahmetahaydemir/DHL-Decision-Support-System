@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXCheckBox?>
+<?import com.jfoenix.controls.JFXColorPicker?>
+<?import com.jfoenix.controls.JFXComboBox?>
+<?import com.jfoenix.controls.JFXDatePicker?>
+<?import com.jfoenix.controls.JFXListView?>
+<?import com.jfoenix.controls.JFXSlider?>
+<?import com.jfoenix.controls.JFXTextArea?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import com.jfoenix.controls.JFXTimePicker?>
+<?import com.jfoenix.controls.JFXToggleButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import org.controlsfx.control.spreadsheet.SpreadsheetView?>
+<?import com.lynden.gmapsfx.*?>
+<BorderPane maxHeight="1080.0" maxWidth="1920.0" minHeight="720.0" minWidth="1280.0" prefHeight="720.0" prefWidth="1280.0" style="-fx-border-color: #000000; -fx-border-width: 0.7;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Dashboard">
+    <top>
+        <HBox fx:id="currentHBOX" alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="100.0" minWidth="1280.0" prefHeight="100.0" prefWidth="1280.0" style="-fx-background-color: #ffa726;">
+            <children>
+            <JFXButton fx:id="homePageButton" buttonType="RAISED" graphicTextGap="17.0" layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#HomePageButtonAction" prefHeight="100.0" prefWidth="400.0" ripplerFill="WHITE" style="-fx-border-color: #000000; -fx-border-width: 0.5;" text="Home">
+               <font>
+                  <Font name="System Bold" size="21.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="146.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@homeIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </JFXButton>
+                <JFXButton fx:id="dataButton" buttonType="RAISED" graphicTextGap="17.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#DataPageButtonAction" opacity="0.7" prefHeight="100.0" prefWidth="400.0" ripplerFill="WHITE" style="-fx-border-color: #000000; -fx-border-width: 0.5;" text="Data">
+                    <font>
+                        <Font name="System Bold" size="21.0" />
+                    </font>
+                    <graphic>
+                        <ImageView fitHeight="146.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@excelPxIcon.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </JFXButton>
+                <JFXButton fx:id="solveButton" buttonType="RAISED" graphicTextGap="17.0" layoutX="10.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#SolvePageButtonAction" opacity="0.7" prefHeight="100.0" prefWidth="400.0" ripplerFill="WHITE" style="-fx-border-color: #000000; -fx-border-width: 0.5;" text="Solve">
+                    <font>
+                        <Font name="System Bold" size="21.0" />
+                    </font>
+                    <graphic>
+                        <ImageView fitHeight="195.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@flowSolve.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </JFXButton>
+                <JFXButton fx:id="analyzeButton" buttonType="RAISED" graphicTextGap="17.0" layoutX="375.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#AnalyzePageButtonAction" opacity="0.7" prefHeight="100.0" prefWidth="400.0" ripplerFill="WHITE" style="-fx-border-color: #000000; -fx-border-width: 0.5;" text="Analyze">
+                    <font>
+                        <Font name="System Bold" size="21.0" />
+                    </font>
+                    <graphic>
+                        <ImageView fitHeight="195.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@anaylzeIcon.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </JFXButton>
+                <JFXButton fx:id="reportButton" buttonType="RAISED" graphicTextGap="17.0" layoutX="740.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#ReportPageButtonAction" opacity="0.7" prefHeight="100.0" prefWidth="400.0" ripplerFill="WHITE" style="-fx-border-color: #000000; -fx-border-width: 0.5;" text="Report">
+                    <font>
+                        <Font name="System Bold" size="21.0" />
+                    </font>
+                    <graphic>
+                        <ImageView fitHeight="195.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@reportIcon.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </JFXButton>
+            <JFXButton fx:id="settingsButton" buttonType="RAISED" graphicTextGap="17.0" layoutX="1034.0" layoutY="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#SettingsPageButtonAction" opacity="0.7" prefHeight="100.0" prefWidth="400.0" ripplerFill="WHITE" style="-fx-border-color: #000000; -fx-border-width: 0.5;" text="Settings">
+               <font>
+                  <Font name="System Bold" size="21.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="146.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@settingsIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </JFXButton>
+            </children>
+            <BorderPane.margin>
+                <Insets />
+            </BorderPane.margin>
+        </HBox>
+    </top>
+    <left>
+        <VBox fx:id="currentVBOX" alignment="TOP_CENTER" style="-fx-background-color: #ffb300; -fx-border-color: #000000; -fx-border-width: 0.4;" BorderPane.alignment="TOP_CENTER">
+            <children>
+            <GridPane fx:id="VBOXGridPane" alignment="CENTER" prefHeight="619.0" prefWidth="200.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <JFXComboBox fx:id="homeDateComboBox" focusColor="BLACK" labelFloat="true" prefWidth="200.0" promptText="Select Current Date" visibleRowCount="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <padding>
+                        <Insets left="20.0" right="20.0" />
+                     </padding>
+                     <GridPane.margin>
+                        <Insets top="20.0" />
+                     </GridPane.margin></JFXComboBox>
+                  <Text fx:id="homePageTruckText" boundsType="LOGICAL_VERTICAL_CENTER" layoutX="10.0" layoutY="572.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-family: Roboto;" text="Trucks" textAlignment="CENTER" wrappingWidth="200.0" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Calibri" size="18.0" />
+                     </font>
+                  </Text>
+                  <JFXListView fx:id="homePageTruckList" depth="10" editable="true" prefHeight="60.0" prefWidth="200.0" showTooltip="true" stylesheets="@homepage.css" verticalGap="10.0" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                     <GridPane.margin>
+                        <Insets left="5.0" right="5.0" />
+                     </GridPane.margin>
+                  </JFXListView>
+                  <Text fx:id="homePageOrderText" boundsType="LOGICAL_VERTICAL_CENTER" layoutX="10.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-family: Roboto;" text="Orders" textAlignment="CENTER" wrappingWidth="200.0" GridPane.rowIndex="4">
+                     <font>
+                        <Font name="Calibri" size="18.0" />
+                     </font>
+                  </Text>
+                  <JFXListView fx:id="homePageOrderList" depth="10" editable="true" layoutX="10.0" layoutY="100.0" prefHeight="80.0" prefWidth="200.0" showTooltip="true" stylesheets="@homepage.css" verticalGap="10.0" GridPane.rowIndex="5" GridPane.rowSpan="3">
+                     <GridPane.margin>
+                        <Insets left="5.0" right="5.0" />
+                     </GridPane.margin>
+                  </JFXListView>
+                  <JFXButton fx:id="readSuppliersButton" alignment="CENTER" buttonType="RAISED" disable="true" onAction="#DataReadSuppliersCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Suppliers" textAlignment="CENTER">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="readCustomersButton" alignment="CENTER" buttonType="RAISED" disable="true" onAction="#DataReadCustomersCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Customers" textAlignment="CENTER" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="readOrdersButton" alignment="CENTER" buttonType="RAISED" disable="true" onAction="#DataReadOrdersCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Orders" textAlignment="CENTER" GridPane.rowIndex="2">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="readLeadTimesButton" alignment="CENTER" buttonType="RAISED" disable="true" onAction="#DataReadLeadTimesCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Lead Times" textAlignment="CENTER" GridPane.rowIndex="3">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="readCostsButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="195.0" onAction="#DataReadCostsCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Costs" textAlignment="CENTER" GridPane.rowIndex="4">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="readCrossDocksButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="255.0" onAction="#DataReadCrossDocksCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Cross Docks" textAlignment="CENTER" GridPane.rowIndex="5">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="readModelConfigButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="315.0" onAction="#DataReadModelConfigCSV" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Model Configuration" textAlignment="CENTER" GridPane.rowIndex="6">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="dataLeadtimeAnalysisButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="375.0" onAction="#DataLeadtimeAnalysis" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Leadtime Analysis" textAlignment="CENTER" GridPane.rowIndex="7" GridPane.rowSpan="2">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                      <JFXCheckBox fx:id="overwriteCheckBox" alignment="CENTER" contentDisplay="CENTER" disable="true" opacity="0.0" prefHeight="50.0" prefWidth="200.0" selected="true" style="-fx-border-color: #000000;" text="Overwrite Excel" textAlignment="CENTER" GridPane.rowIndex="8" GridPane.rowSpan="2">
+                          <font>
+                              <Font size="18.0" />
+                          </font>
+                  </JFXCheckBox>
+                  <Text fx:id="solvePresetText" boundsType="LOGICAL_VERTICAL_CENTER" disable="true" layoutX="10.0" layoutY="287.0" opacity="0.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-family: Roboto;" text="Algorithm Presets" textAlignment="CENTER" wrappingWidth="200.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Calibri" size="18.0" />
+                     </font>
+                  </Text>
+                  <JFXListView fx:id="solvePresetList" depth="10" disable="true" editable="true" layoutX="15.0" layoutY="130.0" onMouseClicked="#TriggerHeuristicPresetLoad" opacity="0.0" prefHeight="60.0" prefWidth="200.0" showTooltip="true" stylesheets="@homepage.css" verticalGap="10.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="4" GridPane.valignment="CENTER">
+                     <GridPane.margin>
+                        <Insets left="5.0" right="5.0" />
+                     </GridPane.margin>
+                  </JFXListView>
+                  <JFXButton fx:id="solveHyperParameterButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="435.0" onAction="#HyperParameterOptimization" opacity="0.0" prefHeight="60.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Hyper-parameter Optimization" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="solveRunButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="495.0" onAction="#SolveHeuristicRun" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Run" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="solveStopButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="315.0" onAction="#SolveHeuristicStop" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Stop" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="8" GridPane.valignment="CENTER">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXComboBox fx:id="dashboardLanguageBox" disable="true" focusColor="BLACK" labelFloat="true" layoutX="10.0" layoutY="35.0" onAction="#ChangeLanguageFilter" opacity="0.0" prefWidth="200.0" promptText="Current Language" visibleRowCount="7" GridPane.rowIndex="8">
+                     <padding>
+                        <Insets left="20.0" right="20.0" />
+                     </padding>
+                  </JFXComboBox>
+                  <JFXButton fx:id="reportClearButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="495.0" onAction="#ClearReportCache" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Clear" textAlignment="CENTER" GridPane.rowIndex="5" GridPane.rowSpan="3">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="reportExportButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="135.0" onAction="#ExportReportCacheToExcel" opacity="0.0" prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Export to Excel" textAlignment="CENTER" GridPane.rowSpan="5">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+               </children>
+            </GridPane>
+            </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="10.0" top="10.0" />
+         </padding>
+        </VBox>
+    </left>
+    <center>
+        <Pane fx:id="currentPane" style="-fx-background-color: #ffd95b; -fx-border-color: #000000; -fx-border-width: 0.3;" BorderPane.alignment="TOP_LEFT">
+            <GoogleMapView fx:id="homeWorldMap" style="-fx-background-color: #e0f8ff;" />
+            <GridPane fx:id="settingsPane" alignment="CENTER" disable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" opacity="0.0" prefHeight="619.0" prefWidth="1079.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="100.0" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="300.0" minWidth="10.0" prefWidth="300.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="115.0" minWidth="10.0" prefWidth="30.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="20.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="115.0" minWidth="10.0" prefWidth="30.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="100.0" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" maxWidth="300.0" minWidth="10.0" prefWidth="300.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints maxHeight="32.0" minHeight="10.0" prefHeight="15.0" vgrow="SOMETIMES" />
+                    <RowConstraints maxHeight="49.0" minHeight="10.0" prefHeight="49.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <children>
+                    <JFXColorPicker fx:id="colorPickerButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#ChangeColorTheme" stylesheets="@formStyle.css" GridPane.columnIndex="7" GridPane.rowIndex="3">
+                        <GridPane.margin>
+                            <Insets bottom="2.0" left="20.0" right="20.0" top="2.0" />
+                        </GridPane.margin>
+                        <opaqueInsets>
+                            <Insets />
+                        </opaqueInsets>
+                        <padding>
+                            <Insets left="90.0" />
+                        </padding>
+                    </JFXColorPicker>
+                    <Text fx:id="settingsVisualsText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Visuals" textAlignment="CENTER" textOrigin="CENTER" underline="true" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                        <font>
+                            <Font name="System Bold" size="26.0" />
+                        </font>
+                    </Text>
+                    <JFXDatePicker fx:id="settingsDatePicker" defaultColor="BLACK" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Enter the current date." showWeekNumbers="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="5.0" left="60.0" right="50.0" />
+                        </GridPane.margin>
+                    </JFXDatePicker>
+                    <Text fx:id="settingsDateTimeText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Date &amp; Time" textAlignment="CENTER" textOrigin="CENTER" underline="true" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                        <font>
+                            <Font name="System Bold" size="26.0" />
+                        </font>
+                    </Text>
+                    <JFXTimePicker fx:id="settingsTimePicker" defaultColor="BLACK" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Enter the current time." GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="5.0" left="60.0" right="50.0" />
+                        </GridPane.margin>
+                    </JFXTimePicker>
+                    <Text fx:id="settingsCurrentDateText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Date :" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="21.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets left="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <Text fx:id="settingsCurrentTimeText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Time :" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="21.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets left="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <JFXToggleButton fx:id="toggleChartNodes" graphicTextGap="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="24.0" prefWidth="300.0" selected="true" size="15.0" text="Chart Nodes" textAlignment="CENTER" textOverrun="CENTER_ELLIPSIS" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="8" GridPane.valignment="CENTER">
+                        <padding>
+                            <Insets right="50.0" />
+                        </padding>
+                    </JFXToggleButton>
+                    <JFXToggleButton fx:id="toggleAxisAnimations" graphicTextGap="10.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#ToggleAxisAnimations" prefHeight="24.0" prefWidth="300.0" selected="true" size="15.0" text="Axis Animations" textAlignment="CENTER" textOverrun="CENTER_ELLIPSIS" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="10">
+                        <padding>
+                            <Insets right="50.0" />
+                        </padding>
+                    </JFXToggleButton>
+                    <Text fx:id="settingsOptionsText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Options" textAlignment="CENTER" textOrigin="CENTER" underline="true" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                        <font>
+                            <Font name="System Bold" size="26.0" />
+                        </font>
+                    </Text>
+                    <JFXButton fx:id="settingsReturnColorButton" buttonType="RAISED" onAction="#ReturnToDefaultColorTheme" prefHeight="31.0" prefWidth="421.0" style="-fx-background-color: #77c2bb;" stylesheets="@formStyle.css" text="Return To Default Color Theme" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
+                    <Text fx:id="settingsColorThemeText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Color Theme :" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="21.0" />
+                        </font>
+                    </Text>
+                    <Text fx:id="settingsConfigText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="Configurations" textAlignment="CENTER" textOrigin="CENTER" underline="true" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                        <font>
+                            <Font name="System Bold" size="26.0" />
+                        </font>
+                    </Text>
+                    <JFXTextField fx:id="settingsGMapsTextField" prefHeight="22.0" prefWidth="279.0" text="AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.rowIndex="8" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="15.0" left="10.0" right="40.0" />
+                        </GridPane.margin>
+                        <font>
+                            <Font size="13.0" />
+                        </font>
+                    </JFXTextField>
+                    <Text fx:id="settingsGMapsIDText" boundsType="LOGICAL_VERTICAL_CENTER" strokeType="OUTSIDE" strokeWidth="0.0" text="GMaps ID :" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="8" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="21.0" />
+                        </font>
+                    </Text>
+               <JFXListView fx:id="settingsConnectedUsers" stylesheets="@homepage.css" GridPane.columnSpan="9" GridPane.rowIndex="13" GridPane.rowSpan="4" />
+                    <JFXButton fx:id="settingsSavePreferencesButton" buttonType="RAISED" layoutX="585.0" layoutY="438.0" onAction="#SavePreferenceOnJson" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Save Preferences" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER" />
+                </children>
+            </GridPane>
+            <AreaChart fx:id="areaChartAnalyze" alternativeColumnFillVisible="true" animated="false" disable="true" legendVisible="false" opacity="0.0" prefHeight="619.0" prefWidth="1079.0" stylesheets="@formStyle.css" title="Runtime Performance Visualizer">
+                <xAxis>
+                    <NumberAxis label="Bottom Number Axis" side="BOTTOM" tickLabelGap="5.0" fx:id="xAxisAreaChart" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="yAxisAreaChart" label="Left Number Axis" minorTickVisible="false" side="LEFT" tickLabelGap="5.0" />
+                </yAxis>
+            </AreaChart>
+            <SpreadsheetView fx:id="dataSpreadsheet" disable="true" opacity="0.0" prefHeight="619.0" prefWidth="1079.0" rowHeaderWidth="60.0" stylesheets="@spreadsheetStyle.css" />
+            <GridPane fx:id="solvePane" alignment="CENTER" disable="true" opacity="0.0" prefHeight="619.0" prefWidth="1079.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="10.0" prefHeight="15.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="15.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <children>
+                    <Text fx:id="solveCrossoverText" strokeType="OUTSIDE" strokeWidth="0.0" text="Crossover Rate :" textAlignment="CENTER" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="8" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="24.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <Text fx:id="solveMutationText" layoutX="561.0" layoutY="113.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Mutation Rate :" textAlignment="CENTER" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="9" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="24.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <Text fx:id="solvePopulationText" layoutX="565.0" layoutY="175.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Population Size :" textAlignment="CENTER" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="24.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <Text fx:id="solveIterationText" layoutX="550.0" layoutY="237.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Iteration Limit :" textAlignment="CENTER" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="24.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <Text fx:id="solveRuntimeText" layoutX="550.0" layoutY="299.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Runtime Limit :" textAlignment="CENTER" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="12" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="24.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <JFXTextField fx:id="solveRunName" alignment="CENTER" focusColor="#77c2bb" labelFloat="true" promptText="Enter the name of the run" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="50.0" left="-35.0" top="50.0" />
+                        </GridPane.margin>
+                        <font>
+                            <Font size="20.0" />
+                        </font>
+                    </JFXTextField>
+                    <JFXTextArea fx:id="solveRunDescription" focusColor="#77c2bb" labelFloat="true" prefHeight="50.0" prefWidth="400.0" promptText="Description of the run" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="5" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.rowSpan="3" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="18.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" left="-35.0" />
+                        </GridPane.margin>
+                    </JFXTextArea>
+                    <Text fx:id="solveGeneticAlgoSelectionText" fill="#434343" layoutX="524.0" layoutY="113.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Genetic Algorithm Selection Type" textAlignment="CENTER" underline="true" GridPane.columnIndex="8" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="24.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="10.0" />
+                        </GridPane.margin>
+                    </Text>
+                    <JFXToggleButton fx:id="solveToggleElitism" selected="true" size="9.0" text="Elitism" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets top="10.0" />
+                        </GridPane.margin>
+                    </JFXToggleButton>
+                    <JFXToggleButton fx:id="solveToggle3PL" size="9.0" text="3PL" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets top="25.0" />
+                        </GridPane.margin>
+                    </JFXToggleButton>
+                    <JFXToggleButton fx:id="solveToggleStoppage" layoutX="633.0" layoutY="133.0" selected="true" size="9.0" text="Stoppage" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets top="40.0" />
+                        </GridPane.margin>
+                    </JFXToggleButton>
+                    <ToggleButton fx:id="solveToggleTruncated" mnemonicParsing="false" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Truncated" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets top="10.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <ToggleButton fx:id="solveToggleTournament" layoutX="69.0" layoutY="336.0" mnemonicParsing="false" prefWidth="110.0" stylesheets="@toggleButton.css" text="Tournament" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets left="-20.0" right="60.0" top="10.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <ToggleButton fx:id="solveToggleSurvivor" layoutX="179.0" layoutY="336.0" mnemonicParsing="false" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Survivor" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets left="-20.0" right="60.0" top="25.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <ToggleButton fx:id="solveToggleOffspring" mnemonicParsing="false" prefWidth="110.0" stylesheets="@toggleButton.css" text="Offspring" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets top="25.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <Text fill="#434343" layoutX="608.0" layoutY="338.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Main Model" textAlignment="CENTER" underline="true" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                    </Text>
+                    <JFXSlider fx:id="solvePresetSliderCrossover" blockIncrement="5.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="8">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderMutation" blockIncrement="5.0" layoutX="673.0" layoutY="94.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="9">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderPopulation" blockIncrement="50.0" layoutX="673.0" layoutY="156.0" majorTickUnit="100.0" max="500.0" min="5.0" minorTickCount="10" showTickLabels="true" stylesheets="@slider.css" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="10">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderIterationLimit" blockIncrement="5.0" layoutX="673.0" layoutY="218.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="11">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderRuntimeLimit" layoutX="673.0" layoutY="280.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="12">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <Text fill="#434343" layoutX="847.0" layoutY="338.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Milkrun" textAlignment="CENTER" underline="true" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                    </Text>
+                    <JFXSlider fx:id="solvePresetSliderCrossoverMR" blockIncrement="5.0" layoutX="260.0" layoutY="368.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.rowIndex="8">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderMutationMR" blockIncrement="5.0" layoutX="260.0" layoutY="416.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.rowIndex="9">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderPopulationMR" blockIncrement="50.0" layoutX="260.0" layoutY="466.0" majorTickUnit="100.0" max="500.0" min="5.0" minorTickCount="10" showTickLabels="true" stylesheets="@slider.css" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.rowIndex="10">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderIterationLimitMR" blockIncrement="5.0" layoutX="260.0" layoutY="512.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.rowIndex="11">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderRuntimeLimitMR" layoutX="260.0" layoutY="560.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="6" GridPane.columnSpan="2" GridPane.rowIndex="12">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <Text fill="#434343" strokeType="OUTSIDE" strokeWidth="0.0" text="Sub-Cluster" textAlignment="CENTER" underline="true" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                    </Text>
+                    <JFXSlider fx:id="solvePresetSliderCrossoverSC" blockIncrement="5.0" layoutX="471.0" layoutY="358.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.rowIndex="8">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderMutationSC" blockIncrement="5.0" layoutX="521.0" layoutY="406.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.rowIndex="9">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderPopulationSC" blockIncrement="50.0" layoutX="521.0" layoutY="456.0" majorTickUnit="100.0" max="500.0" min="5.0" minorTickCount="10" showTickLabels="true" stylesheets="@slider.css" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.rowIndex="10">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderIterationLimitSC" blockIncrement="5.0" layoutX="521.0" layoutY="502.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.rowIndex="11">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <JFXSlider fx:id="solvePresetSliderRuntimeLimitSC" layoutX="521.0" layoutY="550.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" stylesheets="@slider.css" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.rowIndex="12">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXSlider>
+                    <Line endX="1070.0" fill="BLACK" stroke="#4d4d4d" strokeWidth="0.5" GridPane.columnSpan="12" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </Line>
+                    <ToggleButton fx:id="solveToggle2Stops" layoutX="817.0" layoutY="97.0" mnemonicParsing="false" prefWidth="90.0" stylesheets="@toggleButton.css" text="2 Stops" textAlignment="CENTER" GridPane.columnIndex="8" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets left="80.0" top="40.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <ToggleButton fx:id="solveToggle3Stops" layoutX="821.0" layoutY="191.0" mnemonicParsing="false" prefWidth="90.0" selected="true" stylesheets="@toggleButton.css" text="3 Stops" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets left="50.0" top="40.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <ToggleButton fx:id="solveToggle4Stops" layoutX="891.0" layoutY="191.0" mnemonicParsing="false" prefWidth="90.0" stylesheets="@toggleButton.css" text="4 Stops" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets left="20.0" top="40.0" />
+                        </GridPane.margin>
+                    </ToggleButton>
+                    <JFXDatePicker fx:id="solveDatePicker" prefHeight="50.0" promptText="Current date of the run" showWeekNumbers="true" GridPane.columnIndex="4" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets />
+                        </GridPane.margin>
+                    </JFXDatePicker>
+                    <Text fill="#434343" strokeType="OUTSIDE" strokeWidth="0.0" text="Parameters" underline="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                        <font>
+                            <Font size="19.0" />
+                        </font>
+                        <GridPane.margin>
+                            <Insets bottom="20.0" />
+                        </GridPane.margin>
+                    </Text>
+                </children>
+            </GridPane>
+         <SpreadsheetView fx:id="reportResultSpreadsheet" disable="true" opacity="0.0" stylesheets="@spreadsheetStyle.css" />
+        </Pane>
+    </center>
+</BorderPane>

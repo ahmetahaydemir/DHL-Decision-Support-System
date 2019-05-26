@@ -1,0 +1,43 @@
+MainModel Crossover/MilkrunCrossdock CO/MilkrunTurkey CO/ TRSubcluster CO/Crossdock Scbclusetear Co        0.0,0.21613490870785299,0.6731632786572967,0.9252596227180085,0.8453663962358975
+MainModel Mutation/MilkrunCrossdock Mut/MilkrunTurkey Mut/ TRSubcluster Mut/Crossdock Scbclusetear Mut         0.30269707404720225,0.9438326516255942,0.5782932963341066,0.3372976158191443,0.4159530611699177
+MainModel Population/MilkrunCrossdock Population/MilkrunTurkey Population/ TRSubcluster Population/Crossdock Scbclusetear Population      7,11,10,29,21
+MainModel ConvLimit/MilkrunCrossdock ConvLimit/MilkrunTurkey ConvLimit/ TRSubcluster ConvLimit/Crossdock Scbclusetear ConvLimit       25,17,13,21,21
+Çöp Silincek 0,0,0,0
+MainModel RuntimeLimit/MilkrunCrossdock RuntimeLimit/MilkrunTurkey RuntimeLimit/ TRSubcluster RuntimeLimit/Crossdock Scbclusetear RuntimeLimit   300000,100000,100000,500000,500000
+sadece main model runtime limti algoritamnın komple max süresi molarak belirt
+elitism varmı yok mu bOOLEAN / truncated , tournament  / Survivor offspring
+
+Adding processor counter for the user on the solve page
+Heuristic stop,pause and play switch -- Also display the current situation of the graph
+Home Page harita yol çiz
+(DONE)Solve sayfası düzelt
+Report Sayfası excel oluştur
+(DONE) Grafik polish et /  Y axis r limting  itself for visuals
+(DONE) Renk komposizyonları ve değişimleri polish / Grafik node increase decrease renk değişimi
+Language değiştirme polish bazıları eksik
+Language compile edilirken bazı karakterler yanlış (Özellikle Çince)
+User config for the colors and other preferences that need to be saved for not repearing
+Date selection integration for the visuals and the algortihm / Weekday
+
+////////////////////////////////////// 19.05.2019 /////////////////////////////////////////////   <?import com.lynden.gmapsfx.*?>
+++++Home Harita home page rota çizme
+++++Home page harita truck ve order seçimi, rota sadece truck seçilince değişicek, order basıncada yolu parlat veya supplier renk değiş
+++++Home page select current date report sayfasındaki yüklü tarihler ve truck/orderlar setup olsun initte
+Data sayfası row ekle row sil, vakit varsa undo ctrl+z ekle
+Data sayfası defaultta csv başla oda orders csv
+(DONE)--****Data lead time analysis butonu ekle side bar VBar
+++++Solve parametreler heuristicin okudugu parametreler yerine geçicek, MainModel build sonrası overwrite et
+Solve Iteration limit yok artık kodda
+Solve Presetler tamamlansın
+(DONE)--****Solve ManualConfig butonu yerine hyper-param optimization
+Solve user interface polish
+Solve run/stop spamle bozuo mu bak
+(DONE)--****Report sayfası export ve clear  (Export a method daha eklenmedi)
+(DONE)****Settingsde distributed computing çin connected adamları fake kıçından sık nasılsa
+(DONE)--Settings opacity sil
+(DONE)--Settings overclock sil
+Settings maximum processor sayısı aç
+Settings Gmapid listener ekle harita refresh etmek için key değişince
+Settings save preferences çalışmıyor - renk ayarı gmap ID
+Settings login page username password set
+

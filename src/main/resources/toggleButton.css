@@ -1,0 +1,6 @@
+.toggle-button:selected {
+    -fx-base: #5ced5c;
+}
+.toggle-button {
+    -fx-base: #CCCCCC;
+}

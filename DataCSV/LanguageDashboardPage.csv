@@ -1,0 +1,59 @@
+Home,Ana Sayfa,Zuhause,Casa,家
+Data,Veri,Daten,Dati,数据
+Solve,Çözüm,Lösen,Risolvere,解决
+Analyze,Analiz,Analysieren,Analizzare,分析
+Report,Rapor,Bericht,Rapporto,报告
+Settings,Ayarlar,Einstellungen,Impostazioni,设置
+Select Current Date,Gün Seçimi,Aktuelles Datum auswählen,Seleziona la data corrente,选择当前日期
+Monday,Pazartesi,Montag,Lunedi,星期一
+Tuesday,Salı,Dienstag,Martedì,星期二
+Wednesday,Çarşamba,Mittwoch,Mercoledì,星期三
+Thursday,Perşembe,Donnerstag,Giovedi,星期四
+Friday,Cuma,Freitag,Venerdì,星期五
+Saturday,Cumartesi,Samstag,Sabato,星期六
+Sunday,Pazar,Sonntag,Domenica,星期日
+Trucks,Kamyonlar,Lastwagen,Camion,卡车
+Orders,Siparişler,Aufträge,Ordini,命令
+Suppliers,Tedarikçiler,Lieferanten,Fornitori,供应商
+Customers,Müşteriler,Kunden,Clienti,顾客
+Orders,Siparişler,Aufträge,Ordini,命令
+Lead Times,Teslimat Süreleri,Lieferzeiten,Tempi di consegna,交货时间
+Costs,Maliyetler,Kosten,Costi,成本
+Cross Docks,Çaprazlama Merkezleri,Cross Docks,Cross Docks,交叉码头
+Model Configuration,Araç Parametreleri,Modellkonfiguration,Configurazione del modello,型号配置
+Leadtime Analysis,Çıkış Tarihi Analizi,Vorlaufzeitanalyse,Analisi del leadtime,提前期分析
+Overwrite Excel,Excel Üstüne Yaz,Überschreiben Sie Excel,Sovrascrivi Excel,覆盖 高强
+Algorithm Presets,Algoritma Önayarları,Algorithmenvorgaben,Predefiniti dell'algoritmo,算法预设
+Rapid,En Hızlı,Schnell,Rapido,快速
+Conventional,Hızlı,Konventionell,Convenzionale,常规
+Balanced,Dengeli,Ausgewogen,Equilibrato,均衡
+Comprehensive,Kaliteli,Umfassend,Globale,全面
+Expensive,En Kaliteli,Teuer,Costoso,昂贵
+Hyperparameter Optimization,Hiper parametre eniyilemesi,Hyperparameter-Optimierung,Ottimizzazione dell'iperparametro,超参数优化
+Run,Başlat,Lauf,Correre,跑
+Stop,Durdur,Halt,Fermare,停止
+Enter the name of the run,Adını giriniz,Geben Sie den Namen des Laufs ein,Inserisci il nome della corsa,输入运行的名称
+Description of the run,Detaylarını giriniz,Beschreibung des Laufs,Descrizione della corsa,运行描述
+Genetic Algorithm Selection Type,Genetik Algoritma Seçim Tipi,Auswahltyp für genetischen Algorithmus,Tipo di selezione dell'algoritmo genetico,遗传算法选择类型
+Truncated,Tepesi Kesili,Gekürzt,Troncato,截断
+Elitism,Elitism,Elitismus,Elitismo,精英
+Tournament,Turnuva,Turnier,Torneo,比赛
+Crossover Rate :,Çaprazlama Oranı :,Übergangsrate :,Tasso di crossover :,交叉率：
+Mutation Rate :,Mutasyon Oranı :,Mutationsrate :,Tasso di mutazione :,变异率：
+Population Size :,Popülasyon Boyutu :,Einwohnerzahl :,Dimensione della popolazione :,人口规模：
+Iteration Limit :,İterasyon Limiti :,Iterationsgrenze :,Limite di iterazione :,迭代限制：
+Runtime Limit :,Süre Limiti :,Laufzeitlimit :,Limite di runtime :,运行时限制：
+Clear,Temizle,Klar,Chiaro,明确
+Export,Dışa Aktar,Export,Esportare,出口
+Date & Time,Tarih & Zaman,Terminzeit,Appuntamento,约会时间
+Current Date :,Güncel Tarih :,Aktuelles Datum :,Data odierna :,当前的日期 ：
+Current Time :,Güncel Zaman :,Aktuelle Uhrzeit :,Ora attuale :,当前时间 ：
+Options,Ayarlar,Optionen,Opzioni,选项
+Chart Nodes,Çizelge Noktaları,Diagrammknoten,Nodi del grafico,图表节点
+Axis Animations,Eksen Animasyonları,Achsen-Animationen,Animazioni dell'Asse,轴动画
+Visuals,Görseller,Visuals,Visuals,视觉效果
+Color Theme :,Renk Teması :,Farbthema,Tema di colore :,颜色主题：
+Return To Default Color Theme,Ön Tanımlı Renklere Geri Dön,Zurück zum Standard-Farbdesign,Tornare al tema colore predefinito,返回默认颜色主题
+Configurations,Konfigürasyonlar,Konfigurationen,Configurazioni,配置
+GMaps ID :,GMaps ID :,GMaps ID :,GMaps ID :,资源路径：
+Save Preferences,Tercihleri Kaydet,Voreinstellungen speichern,Salva le preferenze,保存首选项

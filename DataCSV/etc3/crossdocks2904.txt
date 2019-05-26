@@ -1,0 +1,2 @@
+xdcName,latitude,longitude,rateDir,leadtimesDir,xdcMrWeightCap,xdcMrVolumeCap,xdcMrLdmCap,xdcMrChwCap,trWeightCap,trVolumeCap,trLdmCap,trChwCap
+XDCFord,50.806663,6.148045,etc3/rates/xdc2904.csv,etc3/leadtimes/xdc1.csv,20000,89,12.36,20000,20350,90.65,12.58,20350

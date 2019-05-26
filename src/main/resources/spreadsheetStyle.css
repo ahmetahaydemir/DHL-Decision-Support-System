@@ -1,0 +1,146 @@
+ .picker-label-col{
+   -fx-background-color: #fffce2;
+   -fx-background-image: url("spreadsheetBlock.png");
+   -fx-background-size: 16px 16px;
+   -fx-background-repeat: stretch;
+   -fx-background-position: center center;
+   -fx-padding: 0 0 0 0;
+ }
+  .picker-label-col:hover{
+    -fx-background-color: #fff4bf;
+    -fx-background-size: 18px 18px;
+  }
+
+/*---------------------------- Spreadsheet Cells----------------------------*/
+.spreadsheet-cell:filled:selected ,
+.spreadsheet-cell:filled:focused:selected,
+.spreadsheet-cell:filled:focused:selected:hover {
+    -fx-background-color: #e6eff6;
+}
+.spreadsheet-cell:hover {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell{
+    -fx-background-color:-fx-table-cell-border-color, #ffde72;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-alignment: center;
+}
+/*---------------------------- Spreadsheet Cells BOLD----------------------------*/
+.spreadsheet-cell.primaryBold:filled:selected ,
+.spreadsheet-cell.primaryBold:filled:focused:selected,
+.spreadsheet-cell.primaryBold:filled:focused:selected:hover {
+    -fx-background-color: #e6eff6;
+}
+.spreadsheet-cell.primaryBold:hover {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell.primaryBold{
+    -fx-background-color:-fx-table-cell-border-color, #ffde72;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-alignment: center;
+    -fx-font-weight: BOLD;
+    -fx-padding: 0 0 0 0.5em;
+    -fx-border-color: black;
+    -fx-border-width : 0.4px;
+}
+/* ----------------------------Secondary color cells ----------------------------*/
+.spreadsheet-cell.secondary:filled:selected ,
+.spreadsheet-cell.secondary:filled:focused:selected,
+.spreadsheet-cell.secondary:filled:focused:selected:hover {
+    -fx-background-color: #d2e3ef;
+}
+.spreadsheet-cell.secondary:hover {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell.secondary{
+    -fx-background-color:-fx-table-cell-border-color, #ffe48e;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-alignment: center;
+}
+/* ----------------------------Secondary color cells ----------------------------*/
+.spreadsheet-cell.secondaryBold:filled:selected ,
+.spreadsheet-cell.secondaryBold:filled:focused:selected,
+.spreadsheet-cell.secondaryBold:filled:focused:selected:hover {
+    -fx-background-color: #d2e3ef;
+}
+.spreadsheet-cell.secondaryBold:hover {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell.secondaryBold{
+    -fx-background-color:-fx-table-cell-border-color, #ffe48e;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-alignment: center;
+    -fx-font-weight: BOLD;
+    -fx-padding: 0 0 0 0.5em;
+    -fx-border-color: black;
+    -fx-border-width : 0.4px;
+}
+/* ----------------------------New Added color cells ----------------------------*/
+.spreadsheet-cell.newAdded:filled:selected ,
+.spreadsheet-cell.newAdded:filled:focused:selected,
+.spreadsheet-cell.newAdded:filled:focused:selected:hover {
+    -fx-background-color: #d2e3ef;
+}
+.spreadsheet-cell.newAdded:hover {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell.newAdded{
+    -fx-background-color:-fx-table-cell-border-color, #ffff91;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-alignment: center;
+}
+/* ----------------------------New Added Secondary color cells ----------------------------*/
+.spreadsheet-cell.newAddedSecondary:filled:selected ,
+.spreadsheet-cell.newAddedSecondary:filled:focused:selected,
+.spreadsheet-cell.newAddedSecondary:filled:focused:selected:hover {
+    -fx-background-color: #d2e3ef;
+}
+.spreadsheet-cell.newAddedSecondary:hover {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell.newAddedSecondary{
+    -fx-background-color:-fx-table-cell-border-color, #fcf771;
+    -fx-background-insets: 0, 0 1 1 0;
+    -fx-alignment: center;
+}
+/* ----------------------------Header color cells---------------------------- */
+.spreadsheet-cell.header:filled:selected ,
+.spreadsheet-cell.header:filled:focused:selected,
+.spreadsheet-cell.header:filled:focused:selected:hover {
+    -fx-background-color: #89b4c4;
+}
+.spreadsheet-cell.header:hover {
+    -fx-background-color: white;
+    -fx-border-color: white;
+    -fx-border-width : 1px;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.spreadsheet-cell.header{
+    -fx-background-color:-fx-table-cell-border-color, #f9eb48;
+    -fx-background-insets: 0, 1 1 1 1;
+    -fx-text-fill: black;
+    -fx-font-weight: BOLD;
+    -fx-padding: 0 0 0 0.5em;
+    -fx-border-color: black;
+    -fx-border-width : 0.4px;
+    -fx-alignment: center;
+    -fx-table-cell-border-color: black;
+}

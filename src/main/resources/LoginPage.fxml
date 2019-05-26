@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXComboBox?>
+<?import com.jfoenix.controls.JFXPasswordField?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="480.0" maxWidth="720.0" minHeight="480.0" minWidth="720.0" prefHeight="480.0" prefWidth="720.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="LoginPage">
+    <children>
+        <ImageView fitHeight="639.0" fitWidth="824.0" layoutX="-47.0" layoutY="-142.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="-47.0" AnchorPane.rightAnchor="-57.0" AnchorPane.topAnchor="-142.0">
+            <image>
+                <Image url="@DHL_logo_login.png" />
+            </image>
+        </ImageView>
+        <Text fx:id="stringUsername" layoutX="165.0" layoutY="291.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Username : " textAlignment="CENTER">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Text>
+        <Text fx:id="stringPassword" layoutX="165.0" layoutY="343.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password : " textAlignment="CENTER">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Text>
+        <Label fx:id="errorMessageField" alignment="CENTER" contentDisplay="CENTER" layoutX="100.0" layoutY="50.0" prefHeight="31.0" prefWidth="534.0" textFill="#c23434">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Label>
+        <JFXButton fx:id="stringLogin" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" defaultButton="true" layoutX="395.0" layoutY="384.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#handleLoginAction" prefHeight="60.0" prefWidth="160.0" ripplerFill="WHITE" styleClass="button-raised" stylesheets="@formStyle.css" text="Login" textAlignment="CENTER">
+            <font>
+                <Font name="System Bold" size="15.0" />
+            </font></JFXButton>
+        <JFXTextField fx:id="usernameField" alignment="CENTER" layoutX="338.0" layoutY="260.0" prefHeight="31.0" prefWidth="208.0" styleClass="jfx-text-field" unFocusColor="BLACK">
+            <focusColor>
+                <LinearGradient endX="1.0" endY="1.0">
+                    <stops>
+                        <Stop color="BLACK" />
+                        <Stop color="#c33333" offset="0.457871554418869" />
+                        <Stop color="WHITE" offset="1.0" />
+                    </stops>
+                </LinearGradient>
+            </focusColor>
+        </JFXTextField>
+        <JFXPasswordField fx:id="passwordField" alignment="CENTER" layoutX="338.0" layoutY="312.0" prefHeight="31.0" prefWidth="208.0" unFocusColor="BLACK">
+            <focusColor>
+                <LinearGradient endX="1.0" endY="1.0">
+                    <stops>
+                        <Stop color="BLACK" />
+                        <Stop color="#c23434" offset="0.4542483660130719" />
+                        <Stop color="WHITE" offset="1.0" />
+                    </stops>
+                </LinearGradient>
+            </focusColor>
+        </JFXPasswordField>
+      <JFXButton fx:id="stringGuest" alignment="CENTER" buttonType="RAISED" contentDisplay="CENTER" layoutX="165.0" layoutY="384.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#handleGuestLoginAction" prefHeight="60.0" prefWidth="160.0" ripplerFill="WHITE" styleClass="button-raised" stylesheets="@formStyle.css" text="Guest" textAlignment="CENTER">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </JFXButton>
+      <JFXComboBox fx:id="loginLanguageBox" focusColor="#4d4d4d" layoutX="604.0" layoutY="441.0" onAction="#ChangeLanguageFilter" promptText="English" visibleRowCount="5" AnchorPane.rightAnchor="15.0" />
+    </children>
+</AnchorPane>
