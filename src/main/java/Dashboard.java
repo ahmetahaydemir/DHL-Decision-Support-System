@@ -1477,6 +1477,9 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         currentHBOX.setStyle("-fx-background-color: "+utilCall.toRGBCode(selectedColor));
         currentVBOX.setStyle("-fx-border-width: 0.4; -fx-border-color: #000000; -fx-background-color: "+utilCall.toRGBCode(selectedColor));
         settingsConnectedUsers.setStyle("-fx-background-color: "+utilCall.toRGBCode(lighterSecondaryColor));
+        solvePresetList.setStyle("-fx-background-color: "+utilCall.toRGBCode(lighterSecondaryColor));
+        homePageTruckList.setStyle("-fx-background-color: "+utilCall.toRGBCode(lighterSecondaryColor));
+        homePageOrderList.setStyle("-fx-background-color: "+utilCall.toRGBCode(lighterSecondaryColor));
     }
     // Return to the default color scheme in case user doesn't have any taste in life
     @FXML
@@ -1485,6 +1488,9 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         currentHBOX.setStyle("-fx-background-color: #ffa726;");
         currentVBOX.setStyle("-fx-border-width: 0.4; -fx-border-color: #000000; -fx-background-color: #ffb300;");
         settingsConnectedUsers.setStyle("-fx-background-color: #efda7f;");
+        solvePresetList.setStyle("-fx-background-color: #efda7f;");
+        homePageOrderList.setStyle("-fx-background-color: #efda7f;");
+        homePageTruckList.setStyle("-fx-background-color: #efda7f;");
     }
     // Directory chooser for the settings
     @FXML
