@@ -13,10 +13,13 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.PrintWriter;
 import java.io.BufferedReader;
 import java.io.OutputStreamWriter;
@@ -26,6 +29,7 @@ import java.io.OutputStream;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.ByteBuffer;
+import java.nio.file.Files;
 
 public class Networker {
 
@@ -34,27 +38,28 @@ public class Networker {
 	String supervisorIP;
 	String[] headers, fields;
 	//ServerSocket ss;
-	
+
 	ArrayList<ServerSocket> sideServers;
-	
+
 	volatile int connectCount;
 	volatile Crypt cry;
 	volatile ArrayList<Integer> knownHosts;
-	
+
 	final int TIMEOUT = 5000, LENGTHBYTES = 4, DEFAULT_TRIES = 10;
 	//final String ENCODING = "UTF-8", LND = "\r\n", HS = "22070505";
-	
+
 	/////
-	
+
 	boolean[] availablePorts;
-	int startingPort;
+	int startingPort, lengthBytes = 4;
 	String SERVER_IP;
 	ServerSocket ss;
 	//Crypt cry;
 	long key;
 	final String HS = "22070505";
-	String wd;
-	
+	String wd, lnd = "\r";
+	volatile ArrayList<Socket> clients;
+
 	/*
     public Networker(int portNumber) {
     	this.portNumber = portNumber;
@@ -65,159 +70,255 @@ public class Networker {
     	initSupervisor();
     	startServer();
     }*/
-    
-    public Networker(int connectionAcceptPortNumber, int startingPort, int portsSize, String SERVER_IP, String workingDir) {
-    	this.portNumber = portNumber;
-    	availablePorts = new boolean[portsSize];
-    	for(int i = 0; i<availablePorts.length; i++) availablePorts[i] = true;
-    	this.startingPort = startingPort;
-    	this.SERVER_IP = SERVER_IP;
-    	key = System.currentTimeMillis();
-    	cry = new Crypt(key);
-    	wd = workingDir;
-    }
-    
-    public Networker(String workingDir) {
-    	this(2905, 60000, 100, tools.getLocalIP(), workingDir);
-    }
-    
-    public void startServerThread() {
-    	try {
-    		ss = new ServerSocket(portNumber, 50, InetAddress.getByName(SERVER_IP));
-    		Thread sv = new ServerThread(ss);
-    		sv.start();
-    	} catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    }
-    
-    private class ServerThread extends Thread {
-    	ServerSocket ssocket;
-    	
-    	public ServerThread(ServerSocket ssocket) {
-    		this.ssocket = ssocket;
-    	}
-    	
-    	public void run() {
-    		try {
-	    		while(true) {
-	    			Socket s = ssocket.accept();
-	    			Thread cl = new ClientHandler(s);
-	    			cl.start();
-	    		}
-    		} catch(Exception e) {
-    			e.printStackTrace();
-    		}
-    	}
-    }
-    
-    private class ClientHandler extends Thread {
-    	//handle the incoming/outgoing connections here.
-    	private Socket s;
-    	
-    	public ClientHandler(Socket s) {
-    		this.s = s;
-    	}
-    	
-    	public void run() {
-    		try {
-    			//handshake and synchronize
-    			if(!Networker.this.handleClient(s.getInputStream(), s.getOutputStream())) s.close();
-    			
-    		} catch(Exception e) {
-    			e.printStackTrace();
-    		}
-    	}
-    }
-    
-    public boolean handleClient(InputStream in, OutputStream out) {
-    	//initializations:
-    	BufferedReader br = new BufferedReader(new InputStreamReader(in));
-    	PrintWriter pw = new PrintWriter(out);
-    	//handshake first:
-    	if(!handshake(br, pw)) return false;
-    	//synchronize files:
-    	synchronizeAllFiles(in, out);
-    	//return true and make client wait for instructions:
-    	return true;
-    }
-    
-    public void synchronizeAllFiles(InputStream in, OutputStream out) {
-    	/* Headers:
-    	 * Send <MKDIR fname> for directory create requests
-    	 * Send <FILE fname> to specify filenames, followed by the sendFile method
-    	 */
-    	try {
-    		//////////
-    	} catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    }
-    
-    public boolean handshake(BufferedReader br, PrintWriter pw) {
-    	try {
-	    	//send the key uncrypted:
-	    	pw.println(key + "");
-	    	//calculate the response:
-	    	byte[] encryptedHS = cry.encrypt(HS);
-	    	//now it should encrypt the HS and send us, read response:
-	    	byte[] response = br.readLine().getBytes();
-	    	//compare:
-	    	return tools.byteArrayEqual(encryptedHS, response);
-    	} catch(Exception e) {
-    		e.printStackTrace();
-    		return false;
-    	}
-    }
-    
-    public void sendFile(int portNumber, String fdir) {
-    	
-    	try {
-	        ServerSocket serverSocket = null;
-	
-	        try {
-	            serverSocket = new ServerSocket(portNumber);
-	        } catch (Exception ex) {
-	            System.out.println("Can't setup server on this port number. ");
-	        }
-	
-	        Socket socket = null;
-	        InputStream in = null;
-	        OutputStream out = null;
-	
-	        try {
-	            socket = serverSocket.accept();
-	        } catch (Exception ex) {
-	            System.out.println("Can't accept client connection. ");
-	        }
-	
-	        try {
-	            in = socket.getInputStream();
-	        } catch (Exception ex) {
-	            System.out.println("Can't get socket input stream. ");
-	        }
-	
-	        try {
-	            out = new FileOutputStream(fdir);
-	        } catch (Exception ex) {
-	            System.out.println("File not found. ");
-	        }
-	
-	        byte[] bytes = new byte[8192];
-	
-	        int count;
-	        while ((count = in.read(bytes)) > 0) {
-	            out.write(bytes, 0, count);
-	        }
-	
-	        out.close();
-	        in.close();
-	        socket.close();
-	        serverSocket.close();	
-    	} catch(Exception e) {
-    		e.printStackTrace();
-    	}
-    }
+
+	public Networker(int connectionAcceptPortNumber, int startingPort, int portsSize, String SERVER_IP, String workingDir) {
+		this.portNumber = portNumber;
+		availablePorts = new boolean[portsSize];
+		for(int i = 0; i<availablePorts.length; i++) availablePorts[i] = true;
+		this.startingPort = startingPort;
+		this.SERVER_IP = SERVER_IP;
+		key = System.currentTimeMillis();
+		//notice, this key will be used throughout the handshakes and will not be updated (it's very unnecessary)
+		cry = new Crypt(key);
+		wd = workingDir;
+		clients = new ArrayList<Socket>();
+	}
+
+	public Networker(String workingDir) {
+		this(2905, 60000, 100, tools.getLocalIP(), workingDir);
+	}
+
+	public void startServerThread() {
+		try {
+			ss = new ServerSocket(portNumber, 50, InetAddress.getByName(SERVER_IP));
+			Thread sv = new ServerThread(ss);
+			sv.start();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	private class ServerThread extends Thread {
+		ServerSocket ssocket;
+
+		public ServerThread(ServerSocket ssocket) {
+			this.ssocket = ssocket;
+		}
+
+		public void run() {
+			try {
+				while(true) {
+					Socket s = ssocket.accept();
+					Thread cl = new ClientHandler(s);
+					cl.start();
+				}
+			} catch(Exception e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	private class ClientHandler extends Thread {
+		//handle the incoming/outgoing connections here.
+		private Socket s;
+
+		public ClientHandler(Socket s) {
+			this.s = s;
+		}
+
+		public void run() {
+			try {
+				//handshake and synchronize
+				if(!Networker.this.handleClient(s)) {
+					s.close();
+					return;
+				}
+				/////////////////
+			} catch(Exception e) {
+				e.printStackTrace();
+			}
+		}
+	}////////////////
+
+	public void addClient(Socket s) {
+		clients.add(s);
+	}
+
+	public String solveWorkToClient(Socket s, ArrayList<Order> orders, int mainClusterIndex) {
+		//check if files have been modified since the start:
+		String cmd = "SOLVE " + mainClusterIndex + " ";
+		int[] orderIndecies = new int[orders.size()];
+		for(int i = 0; i<orders.size(); i++) orderIndecies[i] = orders.get(i).orderIndex;
+		cmd += Arrays.toString(orderIndecies);
+		//send the command:
+		println(s, cmd);
+		//return the solution:
+		return readLines(s);
+	}
+
+	public String readLines(Socket s) {
+		//reads until line end is seen:
+		String ret  = "", line;
+		while((line = readLine(s)).compareTo(lnd) != 0) ret += line + "\n";
+		return ret;
+	}
+
+	public String readLine(Socket s) {
+		try {
+			return (new BufferedReader(new InputStreamReader(s.getInputStream()))).readLine();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public void println(Socket s, String cont) {
+		try {
+			(new PrintWriter(s.getOutputStream())).println(cont);
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public boolean handleClient(Socket s) {
+		try {
+			//initializations:
+			BufferedReader br = new BufferedReader(new InputStreamReader(s.getInputStream()));
+			PrintWriter pw = new PrintWriter(s.getOutputStream());
+			//handshake first:
+			if(!handshake(s)) return false;
+			//synchronize files:
+			synchronizeAllFiles(s);
+			//return true and make client wait for instructions:
+			return true;
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return false;
+	}
+
+	public void synchronizeAllFiles(Socket s) {
+		/* Headers:
+		 * Send <FILE fname:path/from/wd/file.txt> to specify filenames, followed by the sendFile method,
+		 * paths will have to be created by the 'client' automatically.
+		 */
+		String path = System.getProperty("user.dir") + System.getProperty("file.seperator") + wd;
+		try {
+			//read the files to send:
+			ArrayList<File> files = new ArrayList<File>(tools.getAllFiles(new File(path)));
+			//ask the ftp port of client:
+			println(s, "GETPORT");
+			//get the ftp port of client (it should send with pw.writeln()):
+			int clientPortId = Integer.parseInt(readLine(s).split(" ")[1]);
+			//client IP:
+			String client_ip = s.getInetAddress().getHostAddress();
+			//send files:
+			for(int i = 0; i<files.size(); i++) {
+				//prepare the fname:
+				String fpath = files.get(i).getAbsolutePath().substring(path.length());
+				//send the filename through the socket:
+				println(s, "FILE " + fpath);
+				//get the payload:
+				byte[] payload = fileToPayloadEncrypted(files.get(i));
+				//send it:
+				sendByteArray(payload, client_ip, clientPortId);
+				//wait for the code (200: success, 400: error):
+				String resp = readLine(s);
+				if(resp.compareTo("200") != 0) {
+					//on error, resend the file: (potentially bad)
+					i--;
+					continue;
+				}
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public byte[] fileToPayload(File f) {
+		try {
+			//read the file into array:
+			byte[] fileArray = Files.readAllBytes(f.toPath());
+			//add the lengthHeader:
+			byte[] ret = addLengthHeader(fileArray);
+			//return:
+			return ret;
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public byte[] fileToPayloadEncrypted(File f) {
+		try {
+			//read the file into array:
+			byte[] fileArray = Files.readAllBytes(f.toPath());
+			//encrypt it:
+			byte[] encryptedArray = cry.encrypt(fileArray);
+			//add the lengthHeader:
+			byte[] ret = addLengthHeader(encryptedArray);
+			//return:
+			return ret;
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public byte[] addLengthHeader(byte[] arr) {
+		byte[] ret = new byte[arr.length + lengthBytes];
+		//find out the length in bytes:
+		byte[] lengthHeader = toByteArray(arr.length);
+		//copy it into the ret:
+		System.arraycopy(lengthHeader, 0, ret, 0, lengthBytes);
+		//copy the arr into the ret:
+		System.arraycopy(arr, 0, ret, lengthBytes, arr.length);
+		return ret;
+	}
+
+	public void sendByteArray(byte[] cont, String ip, int portId) {
+		try {
+			//create socket:
+			Socket s = new Socket(ip, portId);
+			//io:
+			OutputStream out = s.getOutputStream();
+			//hopefully there's no buffer size in outputstream, write it:
+			out.write(cont);
+			out.close();
+			s.close();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public int toInt(byte[] arr) {
+		int val = 0;
+		for (int i = 0; i < arr.length; i++) {
+			val=val<<8;
+			val=val|(arr[i] & 0xFF);
+		}
+		return val;
+	}
+
+	public byte[] toByteArray(long number) {
+		return ByteBuffer.allocate(lengthBytes).putLong(number).array();
+	}
+
+	public boolean handshake(Socket s) {
+		try {
+			//send the key uncrypted:
+			println(s, key + "");
+			//calculate the response:
+			byte[] encryptedHS = cry.encrypt(HS);
+			//now it should encrypt the HS and send us, read response:
+			byte[] response = readLine(s).getBytes();
+			//compare:
+			return tools.byteArrayEqual(encryptedHS, response);
+		} catch(Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
     
     /*
     public void addToKnownHosts(int ind) {

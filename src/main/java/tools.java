@@ -6,6 +6,10 @@
  * @version 1.00 2019/2/10
  */
  import java.io.File;
+ import java.io.FileOutputStream;
+ import java.io.IOException;
+ import java.net.URI;
+ import java.nio.file.Files;
  import java.time.ZoneId;
  import java.util.ArrayList;
  import java.util.Date;
@@ -502,4 +506,28 @@ public class tools {
     		e.printStackTrace();
     	}
     }
+
+	public static long getLastModifiedDate(URI file) {
+		File f = new File(file);
+		return f.lastModified();
+	}
+
+	public static byte[] readFileIntoByteArray(URI file) {
+		File f = new File(file);
+		try {
+			return Files.readAllBytes(f.toPath());
+		} catch (IOException e) {
+			e.printStackTrace();
+			return new byte[0];
+		}
+	}
+
+	public static void writeToFileArray(URI file, byte[] toWrite) {
+		File f = new File(file);
+		try (FileOutputStream fout = new FileOutputStream(f)){
+			fout.write(toWrite);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }

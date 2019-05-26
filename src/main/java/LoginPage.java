@@ -17,9 +17,11 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.net.URI;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.ResourceBundle;
@@ -129,21 +131,45 @@ public class LoginPage implements Initializable {
             return false;
         }
     }
-    private static URL loginDataURl = LoginPage.class.getResource("loginpage.csv");
+    private static URI loginDataURl = new File(System.getProperty("user.dir") + "/DataCSV/loginpage.csv").toURI();
     // Giving out permission - PROTOTYPE - NotSafe, will be transformed into a encrypted file format later
     private void GiveAuthentication(HashMap<String, String> credSet) throws IOException {
-//        String fileName = loginDataURl.toExternalForm();
-//        System.out.println("Login data path : "+fileName);
-//        Reader in = new FileReader(System.getProperty("user.dir")+"loginpage.csv"); //fileName.substring(6)
-//        CSVParser records = CSVFormat.EXCEL.parse(in);
-//        for (CSVRecord record:records) {
-//            credSet.put(record.get(0), record.get(1));
-//        }
-        credSet.put("ahmetahaydemir", "ahmetahaydemir");
-        credSet.put("serkanturhan", "serseriyim");
-        credSet.put("d", "d");
-        credSet.put("cembekler", "admin");
-        credSet.put("ardanamli", "serseri");
+        //Crypt object, take the last modified date of login file as the key:
+        try {
+            Crypt cry = new Crypt(tools.getLastModifiedDate(loginDataURl));
+            //read the file into byte array:
+            byte[] encryptedLoginCreds = tools.readFileIntoByteArray(loginDataURl);
+            //decrypt:
+            byte[] decryptedArr = cry.decrypt(encryptedLoginCreds);
+            String decrypted = "";
+            if(decryptedArr.length != 0) decrypted = cry.decryptToString(encryptedLoginCreds);
+            //consistency check:
+            if(decrypted.indexOf("LOGIN INFO") < 0) {
+                //the file hasn't been encrypted, encrypt and write it, then begin again
+                //update the key to match time, just in case
+                //check the original file content first, to avoid infinite loop:
+                String fileStr = new String(encryptedLoginCreds);
+//                System.out.println(fileStr);
+//                System.exit(1);
+                if(fileStr.indexOf("LOGIN INFO") < 0) {
+                    //set the defaults
+                    System.out.println("LOGIN FILE CORRUPTED, ENTER WITH DEFAULTS");
+                    credSet.put("cembekler", "admin");
+                    return;
+                }
+                cry.uptKeySec();
+                byte[] toWrite = cry.encrypt(encryptedLoginCreds);
+                tools.writeToFileArray(loginDataURl, toWrite);
+                GiveAuthentication(credSet);
+            } else {
+                String[] lines = decrypted.split("\n");
+                for(int i = 1; i<lines.length; i++) {
+                    credSet.put(lines[i].split(",")[0], lines[i].split(",")[1]);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
