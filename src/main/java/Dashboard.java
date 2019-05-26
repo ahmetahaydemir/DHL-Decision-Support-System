@@ -39,6 +39,7 @@ import org.controlsfx.control.spreadsheet.*;
 import java.io.*;
 import java.net.*;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -200,13 +201,14 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         settingsButton.setText(dashBoardPageStrings[i++]);
         //
         homeDateComboBox.setPromptText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(0).setText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(1).setText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(2).setText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(3).setText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(4).setText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(5).setText(dashBoardPageStrings[i++]);
-        homeDateComboBox.getItems().get(6).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(0).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(1).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(2).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(3).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(4).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(5).setText(dashBoardPageStrings[i++]);
+//        homeDateComboBox.getItems().get(6).setText(dashBoardPageStrings[i++]);
+        i += 7;
         homePageTruckText.setText(dashBoardPageStrings[i++]);
         homePageOrderText.setText(dashBoardPageStrings[i++]);
         //
@@ -332,6 +334,31 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         }
     }
     //endregion
+    //region For CSV directories
+    String dataCSV = System.getProperty("user.dir") + System.getProperty("file.separator") + "DataCSV/";
+    String costs, crossdocks, customers, leadtimes, modelconfiguration, ordersF, rates, suppliers, heuConfig, reportDir = dataCSV + "Report.csv";
+    public void initFileDirs(String confDir) {
+        //util to read stuff
+        util u = new util();
+        String mainModelDir = u.readContents(confDir);
+        String lines = u.readContents(mainModelDir);
+        String[] line = lines.split("\n");
+        String delimiter = line[1];
+        ordersF = dataCSV + line[2];
+        customers = dataCSV + line[3];
+        suppliers = dataCSV + line[4];
+        crossdocks = dataCSV + line[5];
+        costs = dataCSV + line[6];
+        modelconfiguration = dataCSV + line[8];
+        heuConfig = dataCSV + line[9];
+        //to read other stuff, you need to read crossdock
+        String xdcContent = u.readContents(crossdocks);
+        //interface is not designed for multiple crossdocks, nor is the dhl's system, so we're safe
+        String[] xdcLine = xdcContent.split("\n")[1].split(delimiter);
+        rates = dataCSV + xdcLine[3];
+        leadtimes = dataCSV + xdcLine[4];
+    }
+    //endregion
     //region For Data Tree Table
     public enum SupplierHeaders{
         SupplierName,SupplierCode,ZipCode,Longitude,Latitude
@@ -416,6 +443,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // INIT - First frame of the window
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        initFileDirs("conf.dat");
         System.out.println("Home page initialized for the function event.");
         utilCall=new UtilityFunctions();
         SingletonAppManager.getInstance().appUtilCall = utilCall;
@@ -452,13 +480,22 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         utilCall.homePageTruckList=homePageTruckList;
         utilCall.homePageOrderList=homePageOrderList;
         //
-        homeDateComboBox.getItems().add(new Label("Monday"));
-        homeDateComboBox.getItems().add(new Label("Tuesday"));
-        homeDateComboBox.getItems().add(new Label("Wednesday"));
-        homeDateComboBox.getItems().add(new Label("Thursday"));
-        homeDateComboBox.getItems().add(new Label("Friday"));
-        homeDateComboBox.getItems().add(new Label("Saturday"));
-        homeDateComboBox.getItems().add(new Label("Sunday"));
+        //read the available report and add the dates accordingly:
+        updateHomeDateComboBox();
+        //set the update event as the truck update event:
+        homeDateComboBox.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                Dashboard.this.updateHomePageTrucksList();
+            }
+        });
+//        homeDateComboBox.getItems().add(new Label("Monday"));
+//        homeDateComboBox.getItems().add(new Label("Tuesday"));
+//        homeDateComboBox.getItems().add(new Label("Wednesday"));
+//        homeDateComboBox.getItems().add(new Label("Thursday"));
+//        homeDateComboBox.getItems().add(new Label("Friday"));
+//        homeDateComboBox.getItems().add(new Label("Saturday"));
+//        homeDateComboBox.getItems().add(new Label("Sunday"));
         //
         /*
         for (int i = 0; i < 6; i++) {
@@ -627,6 +664,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         // DHL Key: AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c /// MY key (Kullanırken dikkat) : AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
         settingsGMapsTextField.setText("AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c");
         //
+        //self ip, why the hardcoded one tho
         String ip="135.45.155.159";
         try(final DatagramSocket socket = new DatagramSocket()){
             socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
@@ -655,11 +693,36 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         homeWorldMap.setKey(settingsGMapsTextField.getText());
         homeWorldMap.addMapInializedListener(this);
         try {
-            DSSmain.ShowHeuristicReport("DataCSV/TestCSV.csv");
+            DSSmain.ShowHeuristicReport(reportDir);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+    private void updateHomePageTrucksList() {
+        //update the number of trucks for the chosen date in combobox here.
+        //probably gonna need a separate class to avoid repeatedly reading report and mainmodel..
+    }
+
+    private void updateHomeDateComboBox() {
+        //read the report to get dates:
+        HashSet<String> dates = new HashSet<>();
+        String[] lines = tools.readFileIntoString(reportDir).split("\n");
+        for(int i = 0; i<lines.length; i++) {
+            String[] col = lines[i].split(",");
+            try {
+                dateFormatter.parse(col[col.length-1].trim());
+            } catch(DateTimeParseException e) {
+                continue;
+            }
+            dates.add(col[col.length-1].trim());
+        }
+        ArrayList<String> uniqueDates = new ArrayList<>(dates);
+        for(int i = 0; i<uniqueDates.size(); i++) {
+            homeDateComboBox.getItems().add(new Label(uniqueDates.get(i)));
+        }
+    }
+
     //region ----------------------------------------Upper Button Triggers-----------------------------------------------
     // Home page button procedure
     @FXML
@@ -790,7 +853,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if (SingletonAppManager.dataCSVIndex!=0) {
             SingletonAppManager.dataCSVIndex=0;
             // Commons CSV Setup
-            String fileName="DataCSV/CSV Convert - Suppliers.csv";
+            String fileName= suppliers;
             Reader in = new FileReader(fileName);
             CSVParser records = CSVFormat.EXCEL.parse(in);
             ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -857,7 +920,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if (SingletonAppManager.dataCSVIndex!=1) {
             SingletonAppManager.dataCSVIndex=1;
             // Commons CSV Setup
-            String fileName="DataCSV/CSV Convert - Customers.csv";
+            String fileName = customers;
             Reader in = new FileReader(fileName);
             CSVParser records = CSVFormat.EXCEL.parse(in);
             ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -922,7 +985,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if (SingletonAppManager.dataCSVIndex!=2) {
             SingletonAppManager.dataCSVIndex=2;
             // Commons CSV Setup
-            String fileName="DataCSV/CSV Convert - Orders.csv";
+            String fileName = ordersF;
             Reader in = new FileReader(fileName);
             CSVParser records = CSVFormat.EXCEL.parse(in);
             ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -994,7 +1057,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if (SingletonAppManager.dataCSVIndex!=3) {
             SingletonAppManager.dataCSVIndex=3;
             // Commons CSV Setup
-            String fileName="DataCSV/CSV Convert - LeadTimes.csv";
+            String fileName = leadtimes;
             Reader in = new FileReader(fileName);
             CSVParser records = CSVFormat.EXCEL.parse(in);
             ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -1057,7 +1120,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if (SingletonAppManager.dataCSVIndex != 4) {
             SingletonAppManager.dataCSVIndex=4;
             // Commons CSV Setup
-            String fileName="DataCSV/CSV Convert - Costs.csv";
+            String fileName = costs;
             Reader in = new FileReader(fileName);
             CSVParser records = CSVFormat.EXCEL.parse(in);
             ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -1127,7 +1190,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if (SingletonAppManager.dataCSVIndex!=5) {
             SingletonAppManager.dataCSVIndex=5;
             // Commons CSV Setup
-            String fileName="DataCSV/CSV Convert - CrossDocks.csv";
+            String fileName = crossdocks;
             Reader in = new FileReader(fileName);
             CSVParser records = CSVFormat.EXCEL.parse(in);
             ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -1197,7 +1260,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private void DataReadModelConfigCSV() throws IOException {
         // Commons CSV Setup
-        String fileName="DataCSV/CSV Convert - ModelConfiguration.csv";
+        String fileName = modelconfiguration;
         Reader in = new FileReader(fileName);
         CSVParser records = CSVFormat.EXCEL.parse(in);
         ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
@@ -1352,7 +1415,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             public void run() {
                 try { //"16/07/2018" "12/04/2019"
                     System.out.println(solveDatePicker.getValue().format(dateFormatter)); // Burdaki value pass ediliyo, normalde çalışıo :)
-                    DSSmain.mainV2(new String[]{"conf.dat",solveDatePicker.getValue().format(dateFormatter),"DataCSV/TestCSV.csv"});
+                    DSSmain.mainV2(new String[]{"conf.dat",solveDatePicker.getValue().format(dateFormatter),reportDir});
 //                    DSSmain.ShowHeuristicReport("DataCSV/TestCSV.csv");
                     DSSmain.SolveHeuristicStop();
                     utilCall.paneSwitchFocus(5);
@@ -1453,7 +1516,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         System.out.println("Spreadsheet row count : " +reportResultSpreadsheet.getGrid().getRows().size());
         reportResultSpreadsheet.getGrid().getRows().clear();
         try {
-            SingletonAppManager.getInstance().ClearCSV("DataCSV/TestCSV.csv");
+            SingletonAppManager.getInstance().ClearCSV(reportDir);
         } catch (IOException e) {
             e.printStackTrace();
         }

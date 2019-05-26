@@ -522,6 +522,11 @@ public class tools {
 		}
 	}
 
+	public static String readFileIntoString(String fileDir) {
+		File f = new File(fileDir);
+		return new String(readFileIntoByteArray(f.toURI()));
+	}
+
 	public static void writeToFileArray(URI file, byte[] toWrite) {
 		File f = new File(file);
 		try (FileOutputStream fout = new FileOutputStream(f)){

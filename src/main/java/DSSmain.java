@@ -144,7 +144,7 @@ public class DSSmain {
 
      public static void ShowHeuristicReport(String fileReportName) throws IOException {
 		SingletonAppManager.dataCSVIndex=10;
-		FileReader fileReader = new FileReader(System.getProperty("user.dir")+"/"+fileReportName);
+		FileReader fileReader = new FileReader(fileReportName);
 		if (fileReader.read() == -1){
 			System.out.println("Empty file.");
 		}else{

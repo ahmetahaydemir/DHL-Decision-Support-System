@@ -454,7 +454,8 @@ public class util {
 
     public String readContents(String dir) {
     	String ret = "";
-    	try(BufferedReader in = new BufferedReader(new FileReader(System.getProperty("user.dir")+"/DataCSV/"+ dir))) {
+    	dir = (dir.contains("DataCSV") ? dir : System.getProperty("user.dir") + "/DataCSV/" + dir);
+    	try(BufferedReader in = new BufferedReader(new FileReader(dir))) {
     		String line;
     		while((line = in.readLine()) != null) ret += line + "\n";
     		ret = ret.substring(0, ret.length()-1);

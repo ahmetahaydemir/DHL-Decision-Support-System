@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.net.URI;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.ResourceBundle;
 // Login page logic (controller) class
@@ -144,16 +145,20 @@ public class LoginPage implements Initializable {
             String decrypted = "";
             if(decryptedArr.length != 0) decrypted = cry.decryptToString(encryptedLoginCreds);
             //consistency check:
-            if(decrypted.indexOf("LOGIN INFO") < 0) {
+            if(decrypted.indexOf("LOGIN,PASS") < 0) {
                 //the file hasn't been encrypted, encrypt and write it, then begin again
                 //update the key to match time, just in case
                 //check the original file content first, to avoid infinite loop:
                 String fileStr = new String(encryptedLoginCreds);
 //                System.out.println(fileStr);
 //                System.exit(1);
-                if(fileStr.indexOf("LOGIN INFO") < 0) {
+                if(fileStr.indexOf("LOGIN,PASS") < 0) {
                     //set the defaults
                     System.out.println("LOGIN FILE CORRUPTED, ENTER WITH DEFAULTS");
+                    //create and write the default file
+                    byte[] toWrite = cry.encrypt("LOGIN,PASS\ncembekler,admin");
+                    tools.writeToFileArray(loginDataURl, toWrite);
+                    //add the default creds
                     credSet.put("cembekler", "admin");
                     return;
                 }
@@ -164,6 +169,9 @@ public class LoginPage implements Initializable {
             } else {
                 String[] lines = decrypted.split("\n");
                 for(int i = 1; i<lines.length; i++) {
+                    //remove CR
+                    lines[i] = lines[i].replaceAll("\\n", "");
+                    lines[i] = lines[i].replaceAll("\\r", "");
                     credSet.put(lines[i].split(",")[0], lines[i].split(",")[1]);
                 }
             }
