@@ -27,3 +27,5 @@ public class AppMain extends Application {
         launch(args);
     }
 }
+
+//spagetti kod aq benim gibi classlı yazsana
