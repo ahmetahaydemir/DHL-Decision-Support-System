@@ -213,7 +213,7 @@
                         <Insets left="5.0" right="5.0" />
                      </GridPane.margin>
                   </JFXListView>
-                  <JFXButton fx:id="solveHyperParameterButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="435.0" onAction="#HyperParameterOptimization" opacity="0.0" prefHeight="60.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Hyper-parameter Optimization" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                  <JFXButton fx:id="solveHyperParameterButton" alignment="CENTER" buttonType="RAISED" disable="true" layoutX="10.0" layoutY="435.0" onAction="#HyperParameterOptimization" opacity="0.0" prefHeight="70.0" prefWidth="200.0" style="-fx-border-color: #000000; -fx-border-width: 0.4;" text="Hyper-parameter Optimization" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.rowSpan="2" GridPane.valignment="CENTER">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -228,7 +228,7 @@
                         <Font size="18.0" />
                      </font>
                   </JFXButton>
-                  <JFXComboBox fx:id="dashboardLanguageBox" disable="true" focusColor="BLACK" labelFloat="true" layoutX="10.0" layoutY="35.0" onAction="#ChangeLanguageFilter" opacity="0.0" prefWidth="200.0" promptText="Current Language" visibleRowCount="7" GridPane.rowIndex="8">
+                  <JFXComboBox fx:id="dashboardLanguageBox" disable="true" focusColor="BLACK" labelFloat="true" layoutX="10.0" layoutY="35.0" onAction="#ChangeLanguageFilter" opacity="0.0" prefWidth="200.0" promptText="Current Language" visibleRowCount="7" GridPane.rowIndex="1">
                      <padding>
                         <Insets left="20.0" right="20.0" />
                      </padding>
@@ -375,7 +375,7 @@
                             <Font size="21.0" />
                         </font>
                     </Text>
-               <JFXListView fx:id="settingsConnectedUsers" stylesheets="@homepage.css" GridPane.columnSpan="9" GridPane.rowIndex="13" GridPane.rowSpan="4" />
+               <JFXListView fx:id="settingsConnectedUsers" style="-fx-background-color: efda7f;" stylesheets="@homepage.css" GridPane.columnSpan="9" GridPane.rowIndex="13" GridPane.rowSpan="4" />
                     <JFXButton fx:id="settingsSavePreferencesButton" buttonType="RAISED" layoutX="585.0" layoutY="438.0" onAction="#SavePreferenceOnJson" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Save Preferences" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER" />
                 </children>
             </GridPane>
