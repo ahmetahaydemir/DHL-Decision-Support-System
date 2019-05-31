@@ -125,10 +125,15 @@ class SingletonAppManager implements Serializable {
     static int languageIndex=0;
     //endregion
     //region Media Related
-    private static URL notificationURL = SingletonAppManager.class.getResource("heuristicFinishSound.mp3");
-    private static URL improvementNotificationURL = SingletonAppManager.class.getResource("notificationSound.mp3");
-    private static URL buttonSoundURL = SingletonAppManager.class.getResource("buttonClickSound.wav");
-    private static URL finishURL = SingletonAppManager.class.getResource("finish.mp3");
+//    private static URL notificationURL = SingletonAppManager.class.getResource("heuristicFinishSound.mp3");
+    private static URL notificationURL = SingletonAppManager.class.getResource("finishNew.mp3");
+    //    private static URL improvementNotificationURL = SingletonAppManager.class.getResource("notificationSound.mp3");
+    private static URL improvementNotificationURL = SingletonAppManager.class.getResource("improvement.mp3");
+    //    private static URL buttonSoundURL = SingletonAppManager.class.getResource("buttonClickSound.wav");
+    private static URL buttonSoundURL = SingletonAppManager.class.getResource("click.mp3");
+
+//    private static URL finishURL = SingletonAppManager.class.getResource("finish.mp3");
+    private static URL finishURL = SingletonAppManager.class.getResource("finishNew.mp3");
     private static Media notificationSound = new Media(notificationURL.toExternalForm());
     private static Media improvementNotificationSound = new Media(improvementNotificationURL.toExternalForm());
     private static Media buttonClickSound = new Media(buttonSoundURL.toExternalForm());

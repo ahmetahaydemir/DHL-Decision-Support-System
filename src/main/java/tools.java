@@ -151,8 +151,8 @@ public class tools {
 		try {
 			return df.parse(a);
 		} catch (Exception e) {
-			LG.writeToConsole("Error while converting " + a + " to dateformat");
-			LG.writeError(e.toString());
+//			LG.writeToConsole("Error while converting " + a + " to dateformat");
+//			LG.writeError(e.toString());
 		}
 		return new Date(100);
 	}

@@ -432,3 +432,19 @@ util.readContent, P:\git Sources\DHL-Decision-Support-System/DataCSV/P:\git Sour
 
 util.readContent, P:\git Sources\DHL-Decision-Support-System/DataCSV/P:\git Sources\DHL-Decision-Support-System\DataCSV/etc3/crossdocks2904.txt	java.io.FileNotFoundException: P:\git Sources\DHL-Decision-Support-System\DataCSV\P:\git Sources\DHL-Decision-Support-System\DataCSV\etc3\crossdocks2904.txt (The filename, directory name, or volume label syntax is incorrect)
 
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
+java.text.ParseException: Unparseable date: "Date"
+
