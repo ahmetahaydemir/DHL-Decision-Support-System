@@ -300,8 +300,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                 .overviewMapControl(false)
                 .mapType(MapTypeIdEnum.ROADMAP);
         googleMap = homeWorldMap.createMap(mapOptions);
-        // Adding Markers and LatLong
-        latLongHashMap = utilCall.SetupLatLongLocationsMap(latLongHashMap);
+        // Adding Markers:
+        latLongHashMap = createLatLongLocationsMap(latLongHashMap);
         Iterator<Map.Entry<String, LatLong>> it = latLongHashMap.entrySet().iterator();
         // Iterate over it
         while (it.hasNext()) {
@@ -322,6 +322,19 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         directionsRenderer = new DirectionsRenderer(true,googleMap,directionsPane);
         //
     }
+
+    private Map<String, LatLong> createLatLongLocationsMap(Map<String, LatLong> latLongHashMap) {
+        //mainmodel:
+        MainModel mm = buildMainModel();
+        //customers:
+        for(int i = 0; i<mm.customers.size(); i++) latLongHashMap.put(mm.customers.get(i).name, tools.toLatLong(mm.customers.get(i).coordinates, ","));
+        //crossdocks:
+        for(int i = 0; i<mm.crossdocks.size(); i++) latLongHashMap.put(mm.crossdocks.get(i).name, tools.toLatLong(mm.crossdocks.get(i).coordinates, ","));
+        //suppliers:
+        for(int i = 0; i<mm.suppliers.size(); i++) latLongHashMap.put(mm.suppliers.get(i).name, tools.toLatLong(mm.suppliers.get(i).coordinates, ","));
+        return latLongHashMap;
+    }
+
     //
     @Override
     public void directionsReceived(DirectionsResult directionsResult, DirectionStatus directionStatus) {

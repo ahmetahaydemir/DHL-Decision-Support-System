@@ -5,6 +5,9 @@
  * @ST
  * @version 1.00 2019/2/10
  */
+ import com.lynden.gmapsfx.javascript.object.LatLong;
+ import netscape.javascript.JSObject;
+
  import java.io.File;
  import java.io.FileOutputStream;
  import java.io.IOException;
@@ -554,5 +557,9 @@ public class tools {
 		} catch (NumberFormatException e) {
 			return -1;
 		}
+	}
+
+	public static LatLong toLatLong(String coordinates, String delimiter) {
+		return new LatLong(Double.parseDouble(coordinates.split(delimiter)[0]), Double.parseDouble(coordinates.split(delimiter)[1]));
 	}
 }
