@@ -677,7 +677,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         settingsPane.prefHeightProperty().bind(currentPane.heightProperty());
         settingsPane.prefWidthProperty().bind(currentPane.widthProperty());
         // DHL Key: AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c /// MY key (Kullanırken dikkat) : AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
-        settingsGMapsTextField.setText("AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0");
+        settingsGMapsTextField.setText("AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c");
         //
         //self ip, why the hardcoded one tho
         String ip="135.45.155.159";
