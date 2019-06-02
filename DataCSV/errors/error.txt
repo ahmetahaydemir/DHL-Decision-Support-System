@@ -448,3 +448,13 @@ java.text.ParseException: Unparseable date: "Date"
 
 java.text.ParseException: Unparseable date: "Date"
 
+util.readContent, P:\git Sources\DHL-Decision-Support-System\DataCSV/Report.csv	java.lang.StringIndexOutOfBoundsException: String index out of range: -1
+
+util.readContent, P:\git Sources\DHL-Decision-Support-System\DataCSV/Report.csv	java.lang.StringIndexOutOfBoundsException: String index out of range: -1
+
+util.readContent, P:\git Sources\DHL-Decision-Support-System\DataCSV/Report.csv	java.lang.StringIndexOutOfBoundsException: String index out of range: -1
+
+util.readContent, P:\git Sources\DHL-Decision-Support-System\DataCSV/Report.csv	java.lang.StringIndexOutOfBoundsException: String index out of range: -1
+
+util.readContent, P:\git Sources\DHL-Decision-Support-System\DataCSV/Report.csv	java.lang.StringIndexOutOfBoundsException: String index out of range: -1
+

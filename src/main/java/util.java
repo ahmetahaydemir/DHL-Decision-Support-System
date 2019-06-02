@@ -460,8 +460,8 @@ public class util {
     		while((line = in.readLine()) != null) ret += line + "\n";
     		ret = ret.substring(0, ret.length()-1);
     	} catch(Exception e) {
-    		LG.writeError("util.readContent, " + dir + "\t" + e.toString());
-			e.printStackTrace();
+//    		LG.writeError("util.readContent, " + dir + "\t" + e.toString());
+//			e.printStackTrace();
     		return null;
     	}
     	return ret;

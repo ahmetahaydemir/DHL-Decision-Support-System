@@ -138,7 +138,7 @@ public class DSSmain {
 		if (SingletonAppManager.getInstance().areaChartTickUpdateAnimation.getStatus() == Animation.Status.RUNNING){
 			System.out.println("Timeline is stopped.");
 			SingletonAppManager.getInstance().areaChartTickUpdateAnimation.stop();
-			SingletonAppManager.getInstance().areaChartAnalyze.setTitle("Runtime Performance Visualizer - Stopped");
+//			SingletonAppManager.getInstance().areaChartAnalyze.setTitle("Runtime Performance Visualizer - Stopped");
 		}
 	}
 

@@ -1,5 +1,6 @@
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
+import com.sun.xml.internal.bind.v2.runtime.unmarshaller.XsiNilLoader;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -72,6 +73,7 @@ public class LoginPage implements Initializable {
     @FXML
     private void handleLoginAction(ActionEvent event) throws IOException {
         System.out.println("Login is clicked");
+        SingletonAppManager.loginMediaPlayer.play();
         if (CheckCredentials()) {
             System.out.println("Login success");
             SingletonAppManager.getInstance().isAppAGuest=false;

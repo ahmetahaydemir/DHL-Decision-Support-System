@@ -161,10 +161,8 @@ public class Action {
     		else if(type == 3) ret += "Customer" + sep;
     		else ret += sep;
     		if((type == 4 && i+1 != orders.size()) || ((type == 1 || type == 3) && i+1 != orders.size())) ret += sep;
-    		else ret += "XX" + sep;
-    		//else ret += costStr.replaceAll("\\.", decimal) + sep;
-    		//if(type < 2) ret += tools.calcHiddenCost(mm, otherActions, toXDC, orders.get(i).chw).replaceAll("\\.", decimal) + sep;
-			if(type < 2) ret += "XX" + sep;
+    		else ret += costStr.replaceAll("\\.", decimal) + sep;
+    		if(type < 2) ret += tools.calcHiddenCost(mm, otherActions, toXDC, orders.get(i).chw).replaceAll("\\.", decimal) + sep;
     		else ret += sep;
     		ret += tools.dcv(orders.get(i).plannedDate) + "\n";
     	}

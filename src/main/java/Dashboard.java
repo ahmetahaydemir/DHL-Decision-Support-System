@@ -31,6 +31,7 @@ import org.apache.commons.compress.compressors.zstandard.ZstdCompressorOutputStr
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
+import org.apache.commons.math3.analysis.function.Sin;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -204,14 +205,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         settingsButton.setText(dashBoardPageStrings[i++]);
         //
         homeDateComboBox.setPromptText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(0).setText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(1).setText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(2).setText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(3).setText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(4).setText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(5).setText(dashBoardPageStrings[i++]);
-//        homeDateComboBox.getItems().get(6).setText(dashBoardPageStrings[i++]);
-        i += 7;
         homePageTruckText.setText(dashBoardPageStrings[i++]);
         homePageOrderText.setText(dashBoardPageStrings[i++]);
         //
@@ -275,6 +268,25 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     private GoogleMap googleMap;
     private Map<String,LatLong> latLongHashMap = new HashMap<String, LatLong>();
     //
+
+    public void changeMap(String[] coords) {
+        if(coords.length > 2) {
+            DirectionsWaypoint[] directionsWaypoints = new DirectionsWaypoint[coords.length-2];
+            for(int i = 0; i<coords.length-2; i++) directionsWaypoints[i] = new DirectionsWaypoint(coords[i+1]);
+            DirectionsRequest directionsRequest = new DirectionsRequest(
+                    coords[0],
+                    coords[coords.length-1],
+                    TravelModes.DRIVING, directionsWaypoints);
+            directionsService.getRoute(directionsRequest,this,directionsRenderer);
+        } else {
+            DirectionsRequest directionsRequest = new DirectionsRequest(
+                    coords[0],
+                    coords[1],
+                    TravelModes.DRIVING);
+            directionsService.getRoute(directionsRequest,this,directionsRenderer);
+        }
+    }
+
     @Override
     public void mapInitialized() {
         MapOptions mapOptions = new MapOptions();
@@ -309,13 +321,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         directionsPane = homeWorldMap.getDirec();
         directionsRenderer = new DirectionsRenderer(true,googleMap,directionsPane);
         //
-//        DirectionsWaypoint[] directionsWaypoints = new DirectionsWaypoint[1];
-//        directionsWaypoints[0] = new DirectionsWaypoint("45.47,9.5");
-//        DirectionsRequest directionsRequest = new DirectionsRequest(
-//                "40.38095,18.11858 ",
-//                "39.9565776, 32.7433907",
-//                TravelModes.DRIVING, directionsWaypoints);
-//        directionsService.getRoute(directionsRequest,this,directionsRenderer);
     }
     //
     @Override
@@ -359,6 +364,12 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         rates = dataCSV + xdcLine[3];
         leadtimes = dataCSV + xdcLine[4];
     }
+
+    public void ElitismToggleAction(ActionEvent actionEvent) {
+        //update the mainModel heuristic and play sound:
+        SingletonAppManager.PlayButtonClickSound(6);
+    }
+
     //endregion
     //region For Data Tree Table
     public enum SupplierHeaders{
@@ -464,6 +475,10 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         SingletonAppManager.analyzeMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.analyzeMediaPlayer.stop());
         SingletonAppManager.reportMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.reportMediaPlayer.stop());
         SingletonAppManager.settingsMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.settingsMediaPlayer.stop());
+        SingletonAppManager.toggleMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.toggleMediaPlayer.stop());
+        SingletonAppManager.truckMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.truckMediaPlayer.stop());
+        SingletonAppManager.loginMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.loginMediaPlayer.stop());
+
         // Initializing...
         //region HBOX Button Cache
         utilCall.home =homePageButton;
@@ -498,34 +513,12 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                 Dashboard.this.updateHomePageTrucksList();
             }
         });
-//        homeDateComboBox.getItems().add(new Label("Monday"));
-//        homeDateComboBox.getItems().add(new Label("Tuesday"));
-//        homeDateComboBox.getItems().add(new Label("Wednesday"));
-//        homeDateComboBox.getItems().add(new Label("Thursday"));
-//        homeDateComboBox.getItems().add(new Label("Friday"));
-//        homeDateComboBox.getItems().add(new Label("Saturday"));
-//        homeDateComboBox.getItems().add(new Label("Sunday"));
-        //
-        /*
-        for (int i = 0; i < 6; i++) {
-            Label lbl = new Label("Kamyon "+(i+1));
-            homePageTruckList.getItems().add(lbl);
-        }*/
-
-        /*
-        for (int i = 0; i < 1; i++) {
-            Label lbl = new Label("Order "+i);
-            homePageOrderList.getItems().add(lbl);
-        }*/
         //endregion
         //homepagetrucklist trigger event::
         homePageOrderList.getItems().clear();
-        homePageTruckList.setOnMouseClicked(new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                //call the super function, easier to do it there...
-                Dashboard.this.homePageTruckListAction();
-            }
+        homePageTruckList.setOnMouseClicked(event -> {
+            //call the super function, easier to do it there...
+            Dashboard.this.homePageTruckListAction();
         });
         //region 2-) Data Pane Elements Cache
         utilCall.readSuppliersButton=readSuppliersButton;
@@ -629,8 +622,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             if (SingletonAppManager.getInstance().denemeModel.peekInfo()[0] < 200000) {
                 // Get the current updated data
                 currentChartData = new XYChart.Data<>(chartDataIndex, SingletonAppManager.getInstance().denemeModel.peekInfo()[0]);
-                //delet MEEE
-                SingletonAppManager.getInstance().denemeModel.sceneIndex++;
                 if (firstChartNodePass) {
                     // First value doesn't require a node
                     firstChartNodePass = false;
@@ -652,8 +643,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                 chartSeriesDataSet.add(currentChartData);
                 chartDataIndex++;
                 utilCall.RegulateGraphLimits(yAxisAreaChart,currentChartData.getYValue().doubleValue(), chartDataIndex);
-            } else {
-                System.out.println("Peeked info cost is too high.");
             }
         }));
         SingletonAppManager.getInstance().areaChartTickUpdateAnimation = analyzeChartTickUpdate;
@@ -724,7 +713,13 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         if(lmd > reportAction.getLastUpdated()) {
             //update the trucks if report is modified...
             //read the report:
-            String[] content = readReportContent();
+            String[] content;
+            try {
+                content = readReportContent();
+            } catch (Exception e) {
+                //the report content is null, exit
+                return;
+            }
             //reinitialize reportAction object
             reportAction = new ReportAction();
             reportAction.lastUpdated(lmd);
@@ -743,18 +738,18 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     }
 
     private void homePageTruckListAction() {
-        //HARDCODED, CHANGEEEEEEE
         //if truck list is empty, do nothing
         if(homePageTruckList.getItems().isEmpty()) return;
         //else, first read the chosen date:
         Date date = readHomeDateComboBoxValueAsDate();
         //then read the name of the chosen truck:
         String truckName = getChosenTruckName();
-        System.out.println(truckName);
         //take care of the names of orders in that day and truck::
         setHomePageOrderListTo(reportAction.getOrdersOfTruck(date, truckName));
         //draw the route::
         changeMap(reportAction.getCoordsOfTruck(date, truckName));
+        //play sound:
+        SingletonAppManager.PlayButtonClickSound(7);
     }
 
     private void setHomePageOrderListTo(String[] ordersOfTruck) {
@@ -801,7 +796,13 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     private void updateHomeDateComboBox() {
         //read the report to get dates:
         HashSet<String> dates = new HashSet<>();
-        String[] lines = tools.readFileIntoString(reportDir).split("\n");
+        String[] lines;
+        try {
+            lines = readReportContent();
+        } catch (Exception e) {
+            //report content null, do nothing
+            return;
+        }
         for(int i = 0; i<lines.length; i++) {
             if(!checkIfHeaderReport(lines[i])) continue;
             String[] col = lines[i].split(",");
@@ -817,75 +818,9 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // Home page button procedure
     @FXML
     public void HomePageButtonAction(ActionEvent event){
-//        homeDateComboBox.setOnMouseClicked(event12 -> {
-//            SingletonAppManager.ClearListBox(homePageTruckList);
-//            for (int i = 0; i < 6; i++) {
-//                Label lbl = new Label("Kamyon "+(i+1));
-//                homePageTruckList.getItems().add(lbl);
-//            }
-//        });
         System.out.println("Home pressed");
         utilCall.paneSwitchFocus(1);
-        //
         SingletonAppManager.PlayButtonClickSound(0);
-//        String[] firstCoords = new String[]{"48.3906042,10.0060398","50.806663,6.148045"};
-//        changeMap(firstCoords);
-//        homePageTruckList.setOnMouseClicked(event1 -> {
-//            int sceneId = Dashboard.this.sceneId;
-//            System.out.println("Scene: " + sceneId);
-//            if(sceneId == 0) {
-//                Dashboard.this.homePageOrderList.getItems().clear();
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("R151A"));
-//                Dashboard.this.changeMap(new String[]{"48.3906042,10.0060398", "50.806663,6.148045"});
-//            } else if(sceneId == 1) {
-//                //one order
-//                Dashboard.this.homePageOrderList.getItems().clear();
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("E622D"));
-//                Dashboard.this.changeMap(new String[]{"53.5510846,9.9936818", "50.806663,6.148045"});
-//            } else if(sceneId == 2) {
-//                //the truck that goes through xdc
-//                Dashboard.this.homePageOrderList.getItems().clear();
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("AXQ1D"));
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("MEQ3A"));
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("MQPSA"));
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("C97GA"));
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("CFN0A"));
-//                Dashboard.this.homePageOrderList.getItems().add(new Label("G944A"));
-//                Dashboard.this.changeMap(new String[]{"50.806663,6.148045", "50.9661300,5.5021000",  "52.5200066,13.4049540",
-//                                                        "48.0748189,8.7347582", "48.5891720,2.2462370", "47.7193839,9.3925019",
-//                                                        "40.715724,29.850042"});
-//            }
-//        });
-//        sceneId = 0;
-    }
-
-    //deleeetttt
-    public void incrementSceneId() {
-        sceneId++;
-    }
-
-    //delet me
-    int sceneId;
-
-    //delet this as well
-    public void changeMap(String[] coords) {
-        incrementSceneId();
-        //
-        if(coords.length > 2) {
-            DirectionsWaypoint[] directionsWaypoints = new DirectionsWaypoint[coords.length-2];
-            for(int i = 0; i<coords.length-2; i++) directionsWaypoints[i] = new DirectionsWaypoint(coords[i+1]);
-            DirectionsRequest directionsRequest = new DirectionsRequest(
-                    coords[0],
-                    coords[coords.length-1],
-                    TravelModes.DRIVING, directionsWaypoints);
-            directionsService.getRoute(directionsRequest,this,directionsRenderer);
-        } else {
-            DirectionsRequest directionsRequest = new DirectionsRequest(
-                    coords[0],
-                    coords[1],
-                    TravelModes.DRIVING);
-            directionsService.getRoute(directionsRequest,this,directionsRenderer);
-        }
     }
 
     // Excel reading procedure for the application on ExcelRead button event
@@ -1495,18 +1430,12 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                 }
             }
         }
-//        try {
-//            Thread.sleep(execSize*10);
-//        }catch (Exception e){
-//
-//        }
         SingletonAppManager.getInstance().executorService.submit(new Runnable() {
             @Override
             public void run() {
                 try { //"16/07/2018" "12/04/2019"
                     System.out.println(solveDatePicker.getValue().format(dateFormatter)); // Burdaki value pass ediliyo, normalde çalışıo :)
                     DSSmain.mainV2(new String[]{confDir,solveDatePicker.getValue().format(dateFormatter),reportDir});
-//                    DSSmain.ShowHeuristicReport("DataCSV/TestCSV.csv");
                     DSSmain.SolveHeuristicStop();
                     utilCall.paneSwitchFocus(5);
                 } catch(Exception e) {
@@ -1554,6 +1483,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private void ExportReportCacheToExcel() throws IOException {
         System.out.println("Export to excel method is called. Currently empty.");
+        String header = new Action().getHeader(",");
         Workbook workbook = new XSSFWorkbook();
         CreationHelper createHelper = workbook.getCreationHelper();
         // Create a Sheet
@@ -1573,7 +1503,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             Row row = sheet.createRow(rowNum++);
             for (int j =0; j<ReportHeaders.values().length; j++){
                 if (!gridRows.get(i).get(j).getText().equals("")){
-                    if ("Supplier Code,Chargeable Weight,Shipment Type,Cumulative Distance if Milkrun (km),Collection Cost,FTL Cost,Date".contains(gridRows.get(i).get(j).getText())){
+                    if (header.contains(gridRows.get(i).get(j).getText())){
                         Cell cell = row.createCell(j);
                         cell.setCellValue(ReportHeaders.values()[j].name());
                         cell.setCellStyle(headerCellStyle);

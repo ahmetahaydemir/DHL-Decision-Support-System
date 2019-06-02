@@ -47,11 +47,6 @@ public class MainModel {
 	boolean no3PLTR, noCrossMr;
 	ArrayList<boolean[][]> feasibleOptions;
 
-	//DELET MEEE
-	double[] sceneValues = new double[]{30123,30123,30123,29412,29412,29412,29412,28530,28530,28530,25032,25032,25032,25032,21230,21230,21230,21230,21230,21230};
-	int sceneIndex = 0;
-
-	//delet thoooseee
 	int iterationCount = 0;
 	double bestCost = Double.MAX_VALUE;
 
@@ -107,7 +102,7 @@ public class MainModel {
 	}
 
 	public double[] peekInfo() {
-		return new double[]{sceneValues[Math.min(sceneIndex, sceneValues.length-1)], (double) Math.min(sceneIndex, sceneValues.length-1)};
+		return new double[]{bestCost, (double) iterationCount};
 	}
 
 	public int getZipcode(String supCode) {
@@ -271,7 +266,6 @@ public class MainModel {
 	}
 
 	public String getSupplierCoords(String supName) {
-		System.out.println("Looking for: " + supName);
 		return suppliers.get(getSupIndex(supName)).coordinates;
 	}
 

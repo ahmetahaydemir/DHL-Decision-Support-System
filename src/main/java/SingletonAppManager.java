@@ -125,19 +125,18 @@ class SingletonAppManager implements Serializable {
     static int languageIndex=0;
     //endregion
     //region Media Related
-//    private static URL notificationURL = SingletonAppManager.class.getResource("heuristicFinishSound.mp3");
-    private static URL notificationURL = SingletonAppManager.class.getResource("finishNew.mp3");
-    //    private static URL improvementNotificationURL = SingletonAppManager.class.getResource("notificationSound.mp3");
     private static URL improvementNotificationURL = SingletonAppManager.class.getResource("improvement.mp3");
-    //    private static URL buttonSoundURL = SingletonAppManager.class.getResource("buttonClickSound.wav");
     private static URL buttonSoundURL = SingletonAppManager.class.getResource("click.mp3");
-
-//    private static URL finishURL = SingletonAppManager.class.getResource("finish.mp3");
     private static URL finishURL = SingletonAppManager.class.getResource("finishNew.mp3");
-    private static Media notificationSound = new Media(notificationURL.toExternalForm());
+    private static URL toggleURL = SingletonAppManager.class.getResource("ToggleClick.mp3");
+    private static URL truckURL = SingletonAppManager.class.getResource("TruckClick.mp3");
+    private static URL loginURL = SingletonAppManager.class.getResource("loginClick.mp3");
     private static Media improvementNotificationSound = new Media(improvementNotificationURL.toExternalForm());
     private static Media buttonClickSound = new Media(buttonSoundURL.toExternalForm());
     private static Media finishSound = new Media(finishURL.toExternalForm());
+    private static Media toggleSound = new Media(toggleURL.toExternalForm());
+    private static Media truckSound = new Media(truckURL.toExternalForm());
+    private static Media loginSound = new Media(loginURL.toExternalForm());
     static MediaPlayer notificationMediaPlayer = new MediaPlayer(finishSound);
     static MediaPlayer improvementNotificationMediaPlayer = new MediaPlayer(improvementNotificationSound);
     static MediaPlayer homeMediaPlayer = new MediaPlayer(buttonClickSound);
@@ -146,6 +145,9 @@ class SingletonAppManager implements Serializable {
     static MediaPlayer analyzeMediaPlayer = new MediaPlayer(buttonClickSound);
     static MediaPlayer reportMediaPlayer = new MediaPlayer(buttonClickSound);
     static MediaPlayer settingsMediaPlayer = new MediaPlayer(buttonClickSound);
+    static MediaPlayer toggleMediaPlayer = new MediaPlayer(toggleSound);
+    static MediaPlayer truckMediaPlayer = new MediaPlayer(truckSound);
+    static MediaPlayer loginMediaPlayer = new MediaPlayer(loginSound);
     static void PlayNotificationSound(){
         notificationMediaPlayer.play();
     }
@@ -160,6 +162,8 @@ class SingletonAppManager implements Serializable {
             case 3: analyzeMediaPlayer.play(); break;
             case 4: reportMediaPlayer.play(); break;
             case 5: settingsMediaPlayer.play(); break;
+            case 6: toggleMediaPlayer.play(); break;
+            case 7: truckMediaPlayer.play(); break;
             default:
                 System.out.println("Sound came default."); break;
         }
@@ -294,7 +298,7 @@ class SingletonAppManager implements Serializable {
         }
     }
     void ClearCSV(String fileName) throws IOException {
-        FileWriter fileWriter = new FileWriter(System.getProperty("user.dir")+ "/" + fileName,false);
+        FileWriter fileWriter = new FileWriter(fileName,false);
         fileWriter.write("");
         fileWriter.close();
     }
