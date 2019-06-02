@@ -341,8 +341,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     String dataCSV = System.getProperty("user.dir") + System.getProperty("file.separator") + "DataCSV/";
     String costs, crossdocks, customers, leadtimes, modelconfiguration, ordersF, rates, suppliers, heuConfig, reportDir = dataCSV + "Report.csv";
     public void initFileDirs(String confDir) {
-        //util to read stuff
-        util u = new util();
         String mainModelDir = u.readContents(confDir);
         String lines = u.readContents(mainModelDir);
         String[] line = lines.split("\n");
@@ -445,10 +443,15 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     //endregion
     // INIT - First frame of the window
     String confDir = "conf.dat";
+    ReportAction reportAction;
+    util u;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        u = new util();
         initFileDirs(confDir);
+        reportAction = new ReportAction();
+        updateReportAction();
         System.out.println("Home page initialized for the function event.");
         utilCall=new UtilityFunctions();
         SingletonAppManager.getInstance().appUtilCall = utilCall;
@@ -492,7 +495,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             @Override
             public void handle(ActionEvent event) {
                 System.out.println(Dashboard.this.readHomeDateComboBoxValue());
-                Dashboard.this.updateHomePageTrucksList(",");
+                Dashboard.this.updateHomePageTrucksList();
             }
         });
 //        homeDateComboBox.getItems().add(new Label("Monday"));
@@ -677,7 +680,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         settingsPane.prefHeightProperty().bind(currentPane.heightProperty());
         settingsPane.prefWidthProperty().bind(currentPane.widthProperty());
         // DHL Key: AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c /// MY key (Kullanırken dikkat) : AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
-        settingsGMapsTextField.setText("AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0");
+        settingsGMapsTextField.setText("AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c");
         //
         //self ip, why the hardcoded one tho
         String ip="135.45.155.159";
@@ -714,107 +717,59 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         }
     }
 
+    private void updateReportAction() {
+        long lmd = tools.getLastModifiedDate(new File(reportDir).toURI());
+        //rebuild mainModel for updates:
+        MainModel mm = buildMainModel();
+        if(lmd > reportAction.getLastUpdated()) {
+            //update the trucks if report is modified...
+            //read the report:
+            String[] content = readReportContent();
+            //reinitialize reportAction object
+            reportAction = new ReportAction();
+            reportAction.lastUpdated(lmd);
+            //add the trucks:
+            //first the S3PL to XDCs:
+            reportAction.readS3plXDC(content, mm);
+            //then the mr's to xdc:
+            reportAction.readMrXDC(content, mm);
+            //S3PL to TR's:
+            reportAction.readS3plTr(content, mm);
+            //mrtr's:
+            reportAction.readMrTR(content, mm);
+            //clean up:
+            reportAction.cleanUp();
+        }
+    }
+
     private void homePageTruckListAction() {
         //HARDCODED, CHANGEEEEEEE
         //if truck list is empty, do nothing
         if(homePageTruckList.getItems().isEmpty()) return;
         //else, first read the chosen date:
-        String chosenDate = readHomeDateComboBoxValue();
-        //then read the index of chosen truck:
-        int truckIndex = getChosenTruckIndex();
-        //read the report, AGAIN
-        String[] repCont = (new util()).readContents(reportDir).split("\n");
-        //to count:
-        int j = 0;
-        for(int i = 0; i<repCont.length; i++) {
-            //filter:
-            if(!checkIfHeaderReport(repCont[i]) | repCont[i].split(",")[6].compareTo(chosenDate) != 0) continue;
-            //count until the current truck id: (will draw here as well...)
-            if(truckIndex == j) {
-                String[] lines = repCont[i].split(",");
-                //build a main model for coordinates:
-                MainModel mm = buildMainModel();
-                //coordinate array:
-                ArrayList<String> coordinatesToDraw = new ArrayList<>(), ordersToAdd = new ArrayList<>();
-                ordersToAdd.add(lines[0]);
-                //two cases, outbound MR (xdc->sups) or 3PL (sups->cust/xdc)
-                if(lines[2].compareTo("S-3PL to XDC to TR") == 0) {
-                    //case of S3PL to xdc, supplier -> xdc:
-                    //IMPROVE THIS METHOOODDDDD CHANGEEEEE
-                    coordinatesToDraw.add(getCoords(mm, lines[0]));
-                    coordinatesToDraw.add(getCoordsXDC(mm));
-                } else if(lines[2].compareTo("MR from XDC to TR") == 0 & lines[4].compareTo("") != 0) {
-                    String[] aboveOrders = getOrdersAbove(repCont, i);
-                    //add each one, starting from xdc:
-                    coordinatesToDraw.add(getCoordsXDC(mm));
-                    coordinatesToDraw.add(getCoords(mm, lines[0]));
-                    for(int k = 0; k<aboveOrders.length; k++) {
-                        coordinatesToDraw.add(getCoords(mm, aboveOrders[k]));
-                        ordersToAdd.add(aboveOrders[k]);
-                    }
-                } else if(lines[2].compareTo("S-3PL to TR") == 0) {
-                    coordinatesToDraw.add(getCoords(mm, lines[0]));
-                    coordinatesToDraw.add(getCoordsCust(mm));
-                } else if(lines[2].compareTo("MR to TR") == 0) {
-                    //same as aboveee
-                    String[] aboveOrders = getOrdersAbove(repCont, i);
-                    //add each one, starting from supplier, ending at customer:
-                    coordinatesToDraw.add(getCoords(mm, lines[0]));
-                    for(int k = 0; k<aboveOrders.length; k++) {
-                        coordinatesToDraw.add(getCoords(mm, aboveOrders[k]));
-                        ordersToAdd.add(aboveOrders[k]);
-                    }
-                    coordinatesToDraw.add(getCoordsCust(mm));
-                }
-                System.out.println(lines[2]);
-                //update orders part:
-                setHomePageOrderListTo(ordersToAdd);
-                //update maps:
-                updateMapsRoute(coordinatesToDraw);
-            } else {
-                j++;
-            }
-        }
+        Date date = readHomeDateComboBoxValueAsDate();
+        //then read the name of the chosen truck:
+        String truckName = getChosenTruckName();
+        System.out.println(truckName);
+        //take care of the names of orders in that day and truck::
+        setHomePageOrderListTo(reportAction.getOrdersOfTruck(date, truckName));
+        //draw the route::
+        changeMap(reportAction.getCoordsOfTruck(date, truckName));
+    }
+
+    private void setHomePageOrderListTo(String[] ordersOfTruck) {
+        homePageOrderList.getItems().clear();
+        //add each one:
+        for(int i = 0; i<ordersOfTruck.length; i++) homePageOrderList.getItems().add(new Label(ordersOfTruck[i]));
+
+    }
+
+    private String getChosenTruckName() {
+        return homePageTruckList.getItems().get(getChosenTruckIndex()).getText();
     }
 
     private MainModel buildMainModel() {
-        return new util().buildMainModel(new util().readContents(confDir));
-    }
-
-    private void updateMapsRoute(ArrayList<String> coordinatesToDraw) {
-        changeMap(coordinatesToDraw.toArray(new String[coordinatesToDraw.size()]));
-    }
-
-    private void setHomePageOrderListTo(ArrayList<String> ordersToAdd) {
-        homePageOrderList.getItems().clear();
-        //add each one:
-        for(int i = 0; i<ordersToAdd.size(); i++) homePageOrderList.getItems().add(new Label(ordersToAdd.get(i)));
-    }
-
-    private String getCoordsCust(MainModel mm) {
-        //CHANGE THIS TOOO
-        return mm.customers.get(0).coordinates;
-    }
-
-    private String getCoords(MainModel mm, String supIndex) {
-        return mm.suppliers.get(mm.getSupIndex(supIndex)).coordinates;
-    }
-
-    private String getCoordsXDC(MainModel mm) {
-        //maybe better to fix it:
-        return mm.crossdocks.get(0).coordinates;
-    }
-
-    private String[] getOrdersAbove(String[] repCont, int i) {
-        ArrayList<String> orders = new ArrayList<>();
-        //count the lines above with no cost column..
-        for(int j = i; j > -1; j--) {
-            if(repCont[j].split(",")[3].compareTo("") == 0) {
-                orders.add(repCont[j].split(",")[0]);
-            }
-            else break;
-        }
-        return orders.toArray(new String[orders.size()]);
+        return u.buildMainModel(u.readContents(confDir));
     }
 
     private int getChosenTruckIndex() {
@@ -825,31 +780,18 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         return homeDateComboBox.getValue().getText();
     }
 
-    private void updateHomePageTrucksList(String delimiter) {
-        //update the number of trucks for the chosen date in combobox here.
-        //probably gonna need a separate class to avoid repeatedly reading report and mainmodel..
-        String chosenDate = readHomeDateComboBoxValue();
-        //read report and add according to supplier-date prime key:
-        util u = new util();
-        String[] repContent = u.readContents(reportDir).split("\n");
-        HashSet<String> trucks = new HashSet<>();
+    private String[] readReportContent() {
+        return u.readContents(reportDir).split("\n");
+    }
 
-        for(int i = 0; i<repContent.length; i++) {
-            String[] line = repContent[i].split(delimiter);
-            if(!checkIfHeaderReport(repContent[i]) | chosenDate.compareTo(line[6]) != 0 | line[4].compareTo("") == 0) continue;
-            trucks.add(line[0] + line[6]);
-            System.out.println("asd");
-        }
-
-        //open as many trucks as neccessary:
+    private void updateHomePageTrucksList() {
+        Date date = readHomeDateComboBoxValueAsDate();
         homePageTruckList.getItems().clear();
-        ArrayList<String> trucksArr = new ArrayList<>(trucks);
+        for(int i = 0; i<reportAction.getTrucksCount(date); i++) homePageTruckList.getItems().add(new Label(reportAction.getNameOfTruck(date, i)));
+    }
 
-        for(int i = 0; i<trucksArr.size(); i++) {
-            //LANGUAGE HEREEE
-            homePageTruckList.getItems().add(new Label("Kamyon " + (i+1)));
-            System.out.println(trucksArr.get(i));
-        }
+    private Date readHomeDateComboBoxValueAsDate() {
+        return tools.strDate(readHomeDateComboBoxValue());
     }
 
     private boolean checkIfHeaderReport(String line) {

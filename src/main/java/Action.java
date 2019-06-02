@@ -22,9 +22,11 @@ public class Action {
 	double cost;
 	Date aDate;
 	ArrayList<Order> orders;
-	String str;
-	String header = "Supplier Code,Chargeable Weight,Shipment Type,Cumulative Distance if Milkrun (km),Collection Cost,FTL Cost,Date";
-	
+	String header = "Supplier Code,Chargeable Weight,Shipment Type,Cumulative Distance if Milkrun (km),Collection Cost,FTL Cost,Date", str;
+	String[] types = new String[]{"S-3PL to XDC to TR", "MR from XDC to TR", "S-3PL to TR", "MR to TR", "S-CD to Customer"};
+
+	public Action() {}
+
 	public Action(int type, double cost, Date aDate, ArrayList<Order> a) {
     	this.type = type;
     	this.cost = cost;
@@ -114,7 +116,6 @@ public class Action {
     	} else if(type == 3) {
     		distanceString += tools.calcRouteDistance(mm, orders) + "\n";
     	}
-    	String[] types = new String[]{"S-3PL to XDC to TR", "MR from XDC to TR", "S-3PL to TR", "MR to TR", "S-CD to Customer"};
     	for(int i = 0; i<orders.size(); i++) {
     		String chw = orders.get(i).chw + "", costStr = cost + "";
     		costStr = costStr.replaceAll("\\.", decimal);

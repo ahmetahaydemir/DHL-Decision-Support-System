@@ -535,4 +535,24 @@ public class tools {
 			e.printStackTrace();
 		}
 	}
+
+	public static Date readDateFromReportLine(String line, String delimiter) {
+		return strDate(line.split(delimiter)[6]);
+	}
+
+	public static String readSupplierFromReportLine(String line, String delimiter) {
+		return line.split(delimiter)[0];
+	}
+
+	public static String readTypeFromReportLine(String line, String delimiter) {
+		return line.split(delimiter)[2];
+	}
+
+	public static double readCollectionCostFromReportLine(String line, String delimiter) {
+		try {
+			return Double.parseDouble(line.split(delimiter)[4]);
+		} catch (NumberFormatException e) {
+			return -1;
+		}
+	}
 }

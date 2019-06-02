@@ -261,4 +261,33 @@ public class MainModel {
 		}
 		return ret;
 	}
+
+	public String getCustomerCoords(int i) {
+		return customers.get(i).coordinates;
+	}
+
+	public String getCustomerCoords() {
+		return getCustomerCoords(0);
+	}
+
+	public String getSupplierCoords(String supName) {
+		System.out.println("Looking for: " + supName);
+		return suppliers.get(getSupIndex(supName)).coordinates;
+	}
+
+	public String getXdcCoords(int i) {
+		return crossdocks.get(i).coordinates;
+	}
+
+	public String getXdcCoords() {
+		return getXdcCoords(0);
+	}
+
+	public String getCustomerName() {
+		return getCustomerName(0);
+	}
+
+	public String getCustomerName(int i) {
+		return customers.get(i).name;
+	}
 }
