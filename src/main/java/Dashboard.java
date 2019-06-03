@@ -1297,69 +1297,72 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // CrossDocks CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadModelConfigCSV() throws IOException {
-        // Commons CSV Setup
-        String fileName = modelconfiguration;
-        Reader in = new FileReader(fileName);
-        CSVParser records = CSVFormat.EXCEL.parse(in);
-        ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
-        int rowCount=0;
-        SpreadsheetCell currentCell;
-        // CSV parse
-        for (CSVRecord record:records) {
-            final ObservableList<SpreadsheetCell> list = FXCollections.observableArrayList();
-            for (int i = 0; i < 2; i++) {
-                currentCell=SpreadsheetCellType.STRING.createCell(rowCount, i, 1, 1,record.get(i));
-                if (rowCount%2==1) {
-                    if (i == 1) {
-                        currentCell.getStyleClass().add("newAdded");
-                    } else {
-                        currentCell.getStyleClass().add("secondaryBold");
+        if(SingletonAppManager.dataCSVIndex!=6){
+            SingletonAppManager.dataCSVIndex = 6;
+            // Commons CSV Setup
+            String fileName = modelconfiguration;
+            Reader in = new FileReader(fileName);
+            CSVParser records = CSVFormat.EXCEL.parse(in);
+            ObservableList<ObservableList<SpreadsheetCell>> rows = FXCollections.observableArrayList();
+            int rowCount=0;
+            SpreadsheetCell currentCell;
+            // CSV parse
+            for (CSVRecord record:records) {
+                final ObservableList<SpreadsheetCell> list = FXCollections.observableArrayList();
+                for (int i = 0; i < 2; i++) {
+                    currentCell=SpreadsheetCellType.STRING.createCell(rowCount, i, 1, 1,record.get(i));
+                    if (rowCount%2==1) {
+                        if (i == 1) {
+                            currentCell.getStyleClass().add("newAdded");
+                        } else {
+                            currentCell.getStyleClass().add("secondaryBold");
+                        }
+                    } else{
+                        if (i == 1) {
+                            currentCell.getStyleClass().add("newAddedSecondary");
+                        } else {
+                            currentCell.getStyleClass().add("primaryBold");
+                        }
                     }
-                } else{
-                    if (i == 1) {
-                        currentCell.getStyleClass().add("newAddedSecondary");
-                    } else {
-                        currentCell.getStyleClass().add("primaryBold");
+                    list.add(currentCell);
+                }
+                rows.add(list);
+                rowCount++;
+            }
+            // Grid Setup
+            GridBase grid = new GridBase(rowCount, 2);
+            Stack<GridChange> undoStack = new Stack<>();
+            grid.addEventHandler(GridChange.GRID_CHANGE_EVENT, changeEvent -> {
+                // Collect the changes
+                undoStack.push(changeEvent);
+                if (undoStack.size()>8) {
+                    undoStack.remove(undoStack.size()-1);
+                    undoStack.remove(undoStack.size()-2);
+                    undoStack.remove(undoStack.size()-3);
+                    undoStack.remove(undoStack.size()-4);
+                    System.out.println("UndoStack is replenished for its size");
+                }
+                // Overwrite to CSV file or not
+                if (overwriteCheckBox.isSelected()) {
+                    try {
+                        SingletonAppManager.getInstance().SaveCSV(rows,fileName);
+                        System.out.println("Change happened in supplier and save is done");
+                    } catch (IOException e) {
+                        e.printStackTrace();
                     }
                 }
-                list.add(currentCell);
-            }
-            rows.add(list);
-            rowCount++;
+            });
+            grid.setRows(rows);
+            // Spreadsheet Visualization
+            dataSpreadsheet.setGrid(grid);
+            utilCall.ClearSpreadsheetPicker(dataSpreadsheet);
+            //
+            dataSpreadsheet.getColumns().get(0).setPrefWidth(250);
+            dataSpreadsheet.getColumns().get(1).setPrefWidth(250);
+            // Close methods
+            in.close();
+            records.close();
         }
-        // Grid Setup
-        GridBase grid = new GridBase(rowCount, 2);
-        Stack<GridChange> undoStack = new Stack<>();
-        grid.addEventHandler(GridChange.GRID_CHANGE_EVENT, changeEvent -> {
-            // Collect the changes
-            undoStack.push(changeEvent);
-            if (undoStack.size()>8) {
-                undoStack.remove(undoStack.size()-1);
-                undoStack.remove(undoStack.size()-2);
-                undoStack.remove(undoStack.size()-3);
-                undoStack.remove(undoStack.size()-4);
-                System.out.println("UndoStack is replenished for its size");
-            }
-            // Overwrite to CSV file or not
-            if (overwriteCheckBox.isSelected()) {
-                try {
-                    SingletonAppManager.getInstance().SaveCSV(rows,fileName);
-                    System.out.println("Change happened in supplier and save is done");
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-        grid.setRows(rows);
-        // Spreadsheet Visualization
-        dataSpreadsheet.setGrid(grid);
-        utilCall.ClearSpreadsheetPicker(dataSpreadsheet);
-        //
-        dataSpreadsheet.getColumns().get(0).setPrefWidth(250);
-        dataSpreadsheet.getColumns().get(1).setPrefWidth(250);
-        // Close methods
-        in.close();
-        records.close();
     }
     @FXML
     private void DataLeadtimeAnalysis(){
