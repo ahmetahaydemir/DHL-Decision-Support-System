@@ -121,6 +121,8 @@ class SingletonAppManager implements Serializable {
         }
     };
     MainModel denemeModel;
+    Networker networker;
+    NetworkerClient networkerClient;
     // Language Related
     static int languageIndex=0;
     //endregion
@@ -473,5 +475,16 @@ class SingletonAppManager implements Serializable {
     //endregion
     public static void ClearListBox(JFXListView listView){
         listView.getItems().clear();
+    }
+
+    public void initializeNetwork() {
+        if(!isAppAGuest){
+            networker = new Networker(System.getProperty("user.dir") + "\\DataCSV");
+            networker.startServerThread();
+        }
+        else {
+            networkerClient = new NetworkerClient(System.getProperty("user.dir") + "\\DataCSV");
+            networkerClient.startWorking();
+        }
     }
 }

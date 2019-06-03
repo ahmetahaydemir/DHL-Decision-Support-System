@@ -51,6 +51,7 @@ public class MainModel {
 	double bestCost = Double.MAX_VALUE;
 
 	public MainModel() {
+		feasibleOptions = new ArrayList<>();
 	}
 
 	public MainModel(ArrayList<Order> orders, ArrayList<Customer> customers, ArrayList<Supplier> suppliers,

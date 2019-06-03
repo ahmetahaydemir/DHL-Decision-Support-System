@@ -279,6 +279,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                     TravelModes.DRIVING, directionsWaypoints);
             directionsService.getRoute(directionsRequest,this,directionsRenderer);
         } else {
+            System.out.println("Drawing: " + coords[0] + ", " + coords[1]);
             DirectionsRequest directionsRequest = new DirectionsRequest(
                     coords[0],
                     coords[1],
@@ -422,48 +423,19 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     private boolean firstChartNodePass=true;
     //endregion
     //region For Settings Elements
-    private String CreateConnectedUser(String userName,String contact,String ipAdress,int availableProcessors,long freeMemory){
-        StringBuilder stringBuilder = new StringBuilder();
-        int nameSpace = 25, currentSpace;
-        stringBuilder.append(userName);
-        currentSpace = nameSpace - userName.length();
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append("/");
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append(contact);
-        currentSpace = nameSpace - contact.length();
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append("/");
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append(ipAdress);
-        currentSpace = nameSpace - ipAdress.length();
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append("/");
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append(availableProcessors);
-        currentSpace = nameSpace - String.valueOf(availableProcessors).length();
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append("/");
-        for (int j = 0; j < currentSpace; j++){
-            stringBuilder.append(" ");
-        }
-        stringBuilder.append(freeMemory);
-        return stringBuilder.toString();
+    private String CreateConnectedUser(String connected_device_name,String contact,String ip_address,int avaliable_processor_count,long available_free_memory){
+        return CreateConnectedUser(connected_device_name, contact, ip_address, avaliable_processor_count + "", available_free_memory + "", 3);
     }
+
+    private String CreateConnectedUser(String connected_device_name, String contact, String ip_address, String avaliable_processor_count, String available_free_memory, int tabRepeats) {
+        String tabs = tools.repeatStr("\t", tabRepeats) + "/" + tools.repeatStr("\t", tabRepeats);
+        return connected_device_name + tabs + contact + tabs + ip_address + tabs + avaliable_processor_count + tabs + available_free_memory;
+    }
+
+    private String CreateConnectedUserHeader() {
+        return CreateConnectedUser("Connected Device Name", "Contact", "IP Address", "Avaliable Processor Count", "Available Free Memory", 2);
+    }
+
     //endregion
     // INIT - First frame of the window
     String confDir = "conf.dat";
@@ -474,9 +446,12 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     public void initialize(URL location, ResourceBundle resources) {
         u = new util();
         initFileDirs(confDir);
+        SingletonAppManager.getInstance().denemeModel = buildMainModel();
         reportAction = new ReportAction();
         updateReportAction();
         System.out.println("Home page initialized for the function event.");
+        //initialize network in sam::
+        SingletonAppManager.getInstance().initializeNetwork();
         utilCall=new UtilityFunctions();
         SingletonAppManager.getInstance().appUtilCall = utilCall;
         // Media Player related caching
@@ -684,16 +659,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         // DHL Key: AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c /// MY key (Kullanırken dikkat) : AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
         settingsGMapsTextField.setText("AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c");
         //
-        //self ip, why the hardcoded one tho
-        String ip="135.45.155.159";
-        try(final DatagramSocket socket = new DatagramSocket()){
-            socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
-            ip = socket.getLocalAddress().getHostAddress();
-        } catch (UnknownHostException | SocketException e) {
-            e.printStackTrace();
-        }
-        settingsConnectedUsers.getItems().add(new Label(("Connected Username       /       Contact        /       IP Adress       /       Avaliable Processor Count       /       Available Free Memory")));
-        settingsConnectedUsers.getItems().add(new Label(CreateConnectedUser("This Computer","-",ip,Runtime.getRuntime().availableProcessors(),Runtime.getRuntime().freeMemory())));
+        updateConnectedUsers();
         //
         dashboardLanguageBox.getItems().add(new Label("English"));
         dashboardLanguageBox.getItems().add(new Label("Türkçe"));
@@ -716,6 +682,17 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             DSSmain.ShowHeuristicReport(reportDir);
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    private void updateConnectedUsers() {
+        try(final DatagramSocket socket = new DatagramSocket()){
+            socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
+            String selfIp = socket.getLocalAddress().getHostAddress();
+            settingsConnectedUsers.getItems().add(new Label(CreateConnectedUserHeader()));
+            settingsConnectedUsers.getItems().add(new Label(CreateConnectedUser("This Computer","-", selfIp, Runtime.getRuntime().availableProcessors(), Runtime.getRuntime().freeMemory())));
+        } catch (UnknownHostException | SocketException e) {
+            settingsConnectedUsers.getItems().add(new Label("\t\t\t\t\t\tNot Connected To Network"));
         }
     }
 
@@ -834,6 +811,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         System.out.println("Home pressed");
         utilCall.paneSwitchFocus(1);
         SingletonAppManager.PlayButtonClickSound(0);
+        updateReportAction();
     }
 
     // Excel reading procedure for the application on ExcelRead button event

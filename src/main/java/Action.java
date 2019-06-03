@@ -148,24 +148,28 @@ public class Action {
     		return "";
     	}
     	String[] types = new String[]{"S-3PL to XDC to TR", "MR from XDC to TR", "S-3PL to TR", "MR to TR"};
-    	for(int i = 0; i<orders.size(); i++) {
-    		String chw = orders.get(i).chw + "", costStr = cost + "";
-    		costStr = costStr.replaceAll("\\.", decimal);
-    		ret += orders.get(i).supName + sep;
-    		ret += chw.replaceAll("\\.", decimal) + sep;
-    		ret += types[type] + sep;
-    		if(type == 1 || (type == 3 && i+1<orders.size())) {
-    			String part = distanceString.split("\\)")[i+1];
-         		ret += part.substring(part.indexOf("(")+1) + sep;
-    		}
-    		else if(type == 3) ret += "Customer" + sep;
-    		else ret += sep;
-    		if((type == 4 && i+1 != orders.size()) || ((type == 1 || type == 3) && i+1 != orders.size())) ret += sep;
-    		else ret += costStr.replaceAll("\\.", decimal) + sep;
-    		if(type < 2) ret += tools.calcHiddenCost(mm, otherActions, toXDC, orders.get(i).chw).replaceAll("\\.", decimal) + sep;
-    		else ret += sep;
-    		ret += tools.dcv(orders.get(i).plannedDate) + "\n";
-    	}
+    	try {
+			for(int i = 0; i<orders.size(); i++) {
+				String chw = orders.get(i).chw + "", costStr = cost + "";
+				costStr = costStr.replaceAll("\\.", decimal);
+				ret += orders.get(i).supName + sep;
+				ret += chw.replaceAll("\\.", decimal) + sep;
+				ret += types[type] + sep;
+				if(type == 1 || (type == 3 && i+1<orders.size())) {
+					String part = distanceString.split("\\)")[i+1];
+					ret += part.substring(part.indexOf("(")+1) + sep;
+				}
+				else if(type == 3) ret += "Customer" + sep;
+				else ret += sep;
+				if((type == 4 && i+1 != orders.size()) || ((type == 1 || type == 3) && i+1 != orders.size())) ret += sep;
+				else ret += costStr.replaceAll("\\.", decimal) + sep;
+				if(type < 2) ret += tools.calcHiddenCost(mm, otherActions, toXDC, orders.get(i).chw).replaceAll("\\.", decimal) + sep;
+				else ret += sep;
+				ret += tools.dcv(orders.get(i).plannedDate) + "\n";
+			}
+		} catch(NullPointerException e) {
+		}
+
     	return ret;
     }
     

@@ -19,8 +19,14 @@ public class NetworkerClient {
     int port;
     ServerSocket ss;
     final int TIMEOUT = 5000;
+    String workingDir;
 
-    public NetworkerClient(int port) {
+    public NetworkerClient(String workingDir) {
+        this(workingDir, 2905);
+    }
+
+    public NetworkerClient(String workingDir, int port) {
+        this.workingDir = workingDir;
         this.port = port;
     }
 

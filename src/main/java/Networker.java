@@ -9,6 +9,7 @@
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.Date;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -59,6 +60,7 @@ public class Networker {
 	final String HS = "22070505";
 	String wd, lnd = "\r";
 	volatile ArrayList<Socket> clients;
+	volatile ArrayList<Integer> idleClients, busyClients;
 
 	/*
     public Networker(int portNumber) {
@@ -82,6 +84,8 @@ public class Networker {
 		cry = new Crypt(key);
 		wd = workingDir;
 		clients = new ArrayList<Socket>();
+		idleClients = new ArrayList<>();
+		busyClients = new ArrayList<>();
 	}
 
 	public Networker(String workingDir) {
@@ -96,6 +100,10 @@ public class Networker {
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
+	}
+
+	public int getClientCount() {
+		return clients.size();
 	}
 
 	private class ServerThread extends Thread {
@@ -133,18 +141,32 @@ public class Networker {
 					s.close();
 					return;
 				}
-				/////////////////
+				Networker.this.addClient(s);
 			} catch(Exception e) {
 				e.printStackTrace();
 			}
 		}
-	}////////////////
+	}
 
 	public void addClient(Socket s) {
 		clients.add(s);
+		idleClients.add(clients.size()-1);
 	}
 
-	public String solveWorkToClient(Socket s, ArrayList<Order> orders, int mainClusterIndex) {
+	public int firstAvailableClient() {
+		if(idleClients.isEmpty()) return -1;
+		else return idleClients.get(0);
+	}
+
+	public double solveToWorker(int index, ArrayList<Order> orders, int mainClusterIndex) {
+		return solveWorkToClient(clients.get(index), orders, mainClusterIndex);
+	}
+
+	public double solveWorkToClient(Socket s, ArrayList<Order> orders, int mainClusterIndex) {
+		//make client busy:
+		int index = clients.indexOf(s);
+		idleClients.remove(index);
+		busyClients.add(index);
 		//check if files have been modified since the start:
 		String cmd = "SOLVE " + mainClusterIndex + " ";
 		int[] orderIndecies = new int[orders.size()];
@@ -153,7 +175,7 @@ public class Networker {
 		//send the command:
 		println(s, cmd);
 		//return the solution:
-		return readLines(s);
+		return Double.parseDouble(readLines(s));
 	}
 
 	public String readLines(Socket s) {
@@ -319,6 +341,25 @@ public class Networker {
 			return false;
 		}
 	}
+
+	public boolean hasIdleClient() {
+		return !idleClients.isEmpty();
+	}
+
+	public double solveWork(ArrayList<Order> orderInds, int clusterType) {
+		//find the available worker:
+		int workerToSend = firstAvailableClient();
+		//0: tr, >0: clusterIndex
+		return solveToWorker(workerToSend, orderInds, clusterType);
+	}
+
+
+
+//	public ArrayList<Action> solveForDay(Date date, MainModel mainModel) {
+//
+//	}
+
+//	public double evaluateMainClusterChromosome(final )
     
     /*
     public void addToKnownHosts(int ind) {

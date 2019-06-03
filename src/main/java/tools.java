@@ -562,4 +562,8 @@ public class tools {
 	public static LatLong toLatLong(String coordinates, String delimiter) {
 		return new LatLong(Double.parseDouble(coordinates.split(delimiter)[0]), Double.parseDouble(coordinates.split(delimiter)[1]));
 	}
+
+	public static String repeatStr(String str, int times) {
+		return new String(new char[times]).replace("\0", str);
+	}
 }
