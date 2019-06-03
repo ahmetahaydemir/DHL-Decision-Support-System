@@ -138,7 +138,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     private Text settingsDateTimeText,settingsCurrentDateText,settingsCurrentTimeText,settingsOptionsText,
         settingsVisualsText,settingsColorThemeText, settingsGMapsIDText,settingsConfigText;
     @FXML
-    private JFXButton settingsReturnColorButton,settingsFindPathButton,settingsSavePreferencesButton;
+    private JFXButton settingsReturnColorButton,settingsRefreshGMapsID,settingsSavePreferencesButton;
     @FXML
     private JFXComboBox<Label> dashboardLanguageBox;
     @FXML
@@ -1609,6 +1609,13 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private void SavePreferenceOnJson(ActionEvent event){
         System.out.println("Preferences are saved. Check JSON.");
+    }
+    // Refresh the current GMapsKey and current world map
+    @FXML
+    private void RefreshGMapsKey(ActionEvent event){
+        homeWorldMap.setKey(settingsGMapsTextField.getText());
+        mapInitialized();
+        System.out.println("Current gmaps key : " + settingsGMapsTextField.getText());
     }
     // Toggle button function for axis animation
     @FXML

@@ -376,7 +376,8 @@
                         </font>
                     </Text>
                <JFXListView fx:id="settingsConnectedUsers" style="-fx-background-color: efda7f;" stylesheets="@homepage.css" GridPane.columnSpan="9" GridPane.rowIndex="13" GridPane.rowSpan="4" />
-                    <JFXButton fx:id="settingsSavePreferencesButton" buttonType="RAISED" layoutX="585.0" layoutY="438.0" onAction="#SavePreferenceOnJson" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Save Preferences" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER" />
+                    <JFXButton fx:id="settingsSavePreferencesButton" buttonType="RAISED" layoutX="585.0" layoutY="438.0" onAction="#SavePreferenceOnJson" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Save Preferences" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER" />
+               <JFXButton fx:id="settingsRefreshGMapsID" buttonType="RAISED" layoutX="585.0" layoutY="315.0" onAction="#RefreshGMapsKey" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Refresh GMaps Key" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="9" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
                 </children>
             </GridPane>
             <AreaChart fx:id="areaChartAnalyze" alternativeColumnFillVisible="true" animated="false" disable="true" legendVisible="false" opacity="0.0" prefHeight="619.0" prefWidth="1079.0" stylesheets="@formStyle.css" title="Runtime Performance Visualizer">
@@ -484,7 +485,7 @@
                             <Insets bottom="10.0" />
                         </GridPane.margin>
                     </Text>
-                    <JFXToggleButton fx:id="solveToggleElitism" selected="true" onAction="#ElitismToggleAction" size="9.0" text="Elitism" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                    <JFXToggleButton fx:id="solveToggleElitism" onAction="#ElitismToggleAction" selected="true" size="9.0" text="Elitism" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                         <font>
                             <Font size="19.0" />
                         </font>
