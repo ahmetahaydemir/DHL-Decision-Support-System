@@ -1402,6 +1402,18 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                     solvePresetSliderPopulation,
                     solvePresetSliderIterationLimit,
                     solvePresetSliderRuntimeLimit);
+            SingletonAppManager.getInstance().LoadHeuristicPreset(solvePresetList.getSelectionModel().getSelectedIndex(),
+                    solvePresetSliderCrossoverMR,
+                    solvePresetSliderMutationMR,
+                    solvePresetSliderPopulationMR,
+                    solvePresetSliderIterationLimitMR,
+                    solvePresetSliderRuntimeLimitMR);
+            SingletonAppManager.getInstance().LoadHeuristicPreset(solvePresetList.getSelectionModel().getSelectedIndex(),
+                    solvePresetSliderCrossoverSC,
+                    solvePresetSliderMutationSC,
+                    solvePresetSliderPopulationSC,
+                    solvePresetSliderIterationLimitSC,
+                    solvePresetSliderRuntimeLimitSC);
             System.out.println("Triggered preset is "+solvePresetList.getSelectionModel().getSelectedIndex());
         } catch (IOException e) {
             e.printStackTrace();
