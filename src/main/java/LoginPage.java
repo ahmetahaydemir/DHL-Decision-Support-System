@@ -73,7 +73,7 @@ public class LoginPage implements Initializable {
     @FXML
     private void handleLoginAction(ActionEvent event) throws IOException {
         System.out.println("Login is clicked");
-        SingletonAppManager.loginMediaPlayer.play();
+        SingletonAppManager.getInstance().PlayButtonClickSound(8);
         if (CheckCredentials()) {
             System.out.println("Login success");
             SingletonAppManager.getInstance().isAppAGuest=false;
@@ -110,6 +110,7 @@ public class LoginPage implements Initializable {
     // Guest login press button for the CPU support for concurrent heuristic runs
     @FXML
     public void handleGuestLoginAction(ActionEvent event) throws IOException{
+        SingletonAppManager.getInstance().PlayButtonClickSound(8);
         System.out.println("Guest login success");
         SingletonAppManager.getInstance().isAppAGuest=true;
         Parent homePageParent = FXMLLoader.load(getClass().getResource("Dashboard.fxml"));

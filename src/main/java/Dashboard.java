@@ -466,6 +466,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         SingletonAppManager.toggleMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.toggleMediaPlayer.stop());
         SingletonAppManager.truckMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.truckMediaPlayer.stop());
         SingletonAppManager.loginMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.loginMediaPlayer.stop());
+        SingletonAppManager.sectionMediaPlayer.setOnEndOfMedia(() -> SingletonAppManager.sectionMediaPlayer.stop());
 
         // Initializing...
         //region HBOX Button Cache
@@ -497,7 +498,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         homeDateComboBox.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
-                System.out.println(Dashboard.this.readHomeDateComboBoxValue());
                 Dashboard.this.updateHomePageTrucksList();
             }
         });
@@ -708,6 +708,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
                 content = readReportContent();
             } catch (Exception e) {
                 //the report content is null, exit
+                System.out.println("Report is empty");
                 return;
             }
             //reinitialize reportAction object
@@ -725,6 +726,10 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             //clean up:
             reportAction.cleanUp();
         }
+        //update the datecombobox:
+        updateHomeDateComboBox();
+        //update trucks:
+        updateHomePageTrucksList();
     }
 
     private void homePageTruckListAction() {
@@ -733,13 +738,18 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         //else, first read the chosen date:
         Date date = readHomeDateComboBoxValueAsDate();
         //then read the name of the chosen truck:
-        String truckName = getChosenTruckName();
-        //take care of the names of orders in that day and truck::
-        setHomePageOrderListTo(reportAction.getOrdersOfTruck(date, truckName));
-        //draw the route::
-        changeMap(reportAction.getCoordsOfTruck(date, truckName));
+        try {
+            String truckName = getChosenTruckName();
+            //take care of the names of orders in that day and truck::
+            setHomePageOrderListTo(reportAction.getOrdersOfTruck(date, truckName));
+            //draw the route::
+            changeMap(reportAction.getCoordsOfTruck(date, truckName));
+        } catch (ArrayIndexOutOfBoundsException e) {
+            //sometimes this is triggered before chosing index, do nothing
+        }
         //play sound:
         SingletonAppManager.PlayButtonClickSound(7);
+
     }
 
     private void setHomePageOrderListTo(String[] ordersOfTruck) {
@@ -749,7 +759,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
 
     }
 
-    private String getChosenTruckName() {
+    private String getChosenTruckName() throws ArrayIndexOutOfBoundsException {
         return homePageTruckList.getItems().get(getChosenTruckIndex()).getText();
     }
 
@@ -770,8 +780,17 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     }
 
     private void updateHomePageTrucksList() {
-        Date date = readHomeDateComboBoxValueAsDate();
         homePageTruckList.getItems().clear();
+        homePageTruckList.getSelectionModel().clearSelection();
+        homePageOrderList.getItems().clear();
+        homePageOrderList.getSelectionModel().clearSelection();
+        Date date;
+        try {
+            date = readHomeDateComboBoxValueAsDate();
+        } catch (NullPointerException e) {
+            //date isn't picked, return..
+            return;
+        }
         for(int i = 0; i<reportAction.getTrucksCount(date); i++) homePageTruckList.getItems().add(new Label(reportAction.getNameOfTruck(date, i)));
     }
 
@@ -784,6 +803,9 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     }
 
     private void updateHomeDateComboBox() {
+        //clear:
+        homeDateComboBox.getSelectionModel().clearSelection();
+        homeDateComboBox.getItems().clear();
         //read the report to get dates:
         HashSet<String> dates = new HashSet<>();
         String[] lines;
@@ -1390,6 +1412,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private void SolveHeuristicRun(){
         System.out.println("Heuristic run button is pressed. Solve Heuristic Run method called.");
+        SingletonAppManager.getInstance().PlayButtonClickSound(9);
         if (analyzeChartTickUpdate.getStatus() == Animation.Status.STOPPED){
             analyzeChartTickUpdate.setCycleCount(Timeline.INDEFINITE);
             analyzeChartTickUpdate.play();

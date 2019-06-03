@@ -566,4 +566,8 @@ public class tools {
 	public static String repeatStr(String str, int times) {
 		return new String(new char[times]).replace("\0", str);
 	}
+
+	public static boolean isHeader(String s, String delimiter) {
+		return new Action().getHeader(delimiter).compareTo(s) == 0;
+	}
 }

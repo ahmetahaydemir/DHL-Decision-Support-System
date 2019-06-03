@@ -133,12 +133,14 @@ class SingletonAppManager implements Serializable {
     private static URL toggleURL = SingletonAppManager.class.getResource("ToggleClick.mp3");
     private static URL truckURL = SingletonAppManager.class.getResource("TruckClick.mp3");
     private static URL loginURL = SingletonAppManager.class.getResource("loginClick.mp3");
+    private static URL sectionURL = SingletonAppManager.class.getResource("SectionClick.mp3");
     private static Media improvementNotificationSound = new Media(improvementNotificationURL.toExternalForm());
     private static Media buttonClickSound = new Media(buttonSoundURL.toExternalForm());
     private static Media finishSound = new Media(finishURL.toExternalForm());
     private static Media toggleSound = new Media(toggleURL.toExternalForm());
     private static Media truckSound = new Media(truckURL.toExternalForm());
     private static Media loginSound = new Media(loginURL.toExternalForm());
+    private static Media sectionSound = new Media(loginURL.toExternalForm());
     static MediaPlayer notificationMediaPlayer = new MediaPlayer(finishSound);
     static MediaPlayer improvementNotificationMediaPlayer = new MediaPlayer(improvementNotificationSound);
     static MediaPlayer homeMediaPlayer = new MediaPlayer(buttonClickSound);
@@ -150,6 +152,7 @@ class SingletonAppManager implements Serializable {
     static MediaPlayer toggleMediaPlayer = new MediaPlayer(toggleSound);
     static MediaPlayer truckMediaPlayer = new MediaPlayer(truckSound);
     static MediaPlayer loginMediaPlayer = new MediaPlayer(loginSound);
+    static MediaPlayer sectionMediaPlayer = new MediaPlayer(sectionSound);
     static void PlayNotificationSound(){
         notificationMediaPlayer.play();
     }
@@ -166,6 +169,8 @@ class SingletonAppManager implements Serializable {
             case 5: settingsMediaPlayer.play(); break;
             case 6: toggleMediaPlayer.play(); break;
             case 7: truckMediaPlayer.play(); break;
+            case 8: loginMediaPlayer.play(); break;
+            case 9: sectionMediaPlayer.play(); break;
             default:
                 System.out.println("Sound came default."); break;
         }

@@ -96,7 +96,18 @@ public class DSSmain {
     	ArrayList<Action> soln = new ArrayList<Action>(GeneticsSolve.solveClusterImpr(mm, ords));
 
     	LG.writeToConsole(tools.calcActionsCost(soln) + " scored");
-		u.writeToFile(args[2], tools.getExcelFormat(mm, soln, ",", "."),true);
+    	String[] oldReport;
+    	String afterLines = "";
+		try {
+			oldReport = u.readContents(args[2]).split("\n");
+			for(int i = 0; i<oldReport.length; i++) {
+				if(tools.sameDay(tools.readDateFromReportLine(oldReport[i], ","), tools.strDate(args[1])) | tools.isHeader(oldReport[i], ",")) continue;
+				afterLines += oldReport[i] + "\n";
+			}
+		} catch (NullPointerException e) {
+			//do nothing, old report is empty.
+		}
+		u.writeToFile(args[2], tools.getExcelFormat(mm, soln, ",", ".") + afterLines,false);
 //    	SingletonAppManager.getInstance().reportTextArea.setText(tools.toStringExcelFormat(mm, soln, ",", "."));
     	SingletonAppManager.PlayNotificationSound();
 		try {

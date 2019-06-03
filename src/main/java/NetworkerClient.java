@@ -5,8 +5,11 @@
  * @ST
  * @version 1.00 2019/5/19
  */
+import sun.nio.ch.Net;
+
 import java.net.ServerSocket;
 import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -20,6 +23,8 @@ public class NetworkerClient {
     ServerSocket ss;
     final int TIMEOUT = 5000;
     String workingDir;
+    ArrayList<String> openIPs;
+    String selfIP;
 
     public NetworkerClient(String workingDir) {
         this(workingDir, 2905);
@@ -28,6 +33,28 @@ public class NetworkerClient {
     public NetworkerClient(String workingDir, int port) {
         this.workingDir = workingDir;
         this.port = port;
+        try {
+            selfIP = InetAddress.getLocalHost().getHostAddress();
+            startWorking();
+        } catch (UnknownHostException e) {
+            //the computer isn't connected to a network, initiate testing method:
+            System.out.println("Will wait for network...");
+            Thread th = new Thread(() -> waitForNetwork());
+            th.start();
+        }
+    }
+
+    public void waitForNetwork() {
+        //this should be called on a separate thread
+        try {
+            Thread.sleep(TIMEOUT);
+            selfIP = InetAddress.getLocalHost().getHostAddress();
+            startWorking();
+        } catch (UnknownHostException e) {
+            waitForNetwork();
+        } catch (InterruptedException e) {
+            //program is closed, do nothing
+        }
     }
 
     public void startWorking() {
@@ -35,9 +62,9 @@ public class NetworkerClient {
             //open up the port to accept ftp requests:
             ss = new ServerSocket(port);
             //get the available ip's in the network:
-
+            openIPs = searchForActiveHosts(selfIP);
+            //try to connect with each one
         } catch(Exception e) {
-            e.printStackTrace();
         }
 
     }
@@ -103,8 +130,6 @@ public class NetworkerClient {
             try {
                 return InetAddress.getByName(host).isReachable(tout);
             } catch(Exception e) {
-                LG.writeToConsole("[NETWORK] Error while looking up for " + host + ", " + e.toString());
-                e.printStackTrace();
                 return false;
             }
         }
