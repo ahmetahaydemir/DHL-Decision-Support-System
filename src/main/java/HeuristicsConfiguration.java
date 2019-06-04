@@ -49,9 +49,12 @@ public class HeuristicsConfiguration {
     }
     
     public void writeToFile() {
-    	util u = new util();
-    	u.writeToFile(dir, toStringFile());
+    	new util().writeToFile(dir, toStringFile());
     }
+
+    public void updateDir(String dir) {
+    	this.dir = dir;
+	}
     
     public String toStringFile() {
     	String ret = "";

@@ -570,4 +570,26 @@ public class tools {
 	public static boolean isHeader(String s, String delimiter) {
 		return new Action().getHeader(delimiter).compareTo(s) == 0;
 	}
+
+	public static void fileCopy(String fromFile, String toFile) {
+		//read contents of file:
+		String contents = new util().readContents(fromFile);
+		//write into the file
+		new util().writeToFile(toFile, contents);
+	}
+
+	public static void removeFileFromDataCSV(String dir) {
+		dir = (dir.contains("DataCSV") ? dir : System.getProperty("user.dir") + "/DataCSV/" + dir);
+		removeFile(dir);
+	}
+
+	public static void removeFile(String fileToRemove) {
+		try {
+			File f = new File(fileToRemove);
+			f.delete();
+		} catch (Exception e) {
+			//file was not there
+			System.out.println("Tried to remove " + fileToRemove + " but it wasn't there.");
+		}
+	}
 }

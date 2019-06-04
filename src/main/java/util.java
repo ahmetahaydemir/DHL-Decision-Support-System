@@ -97,11 +97,22 @@ public class util {
     	return readDoubleArr(dir, del);
     }
 
+    public void writeToFile(String dir, String[] content) {
+    	if(content.length < 1) {
+    		writeToFile(dir, "");
+    		return;
+		}
+    	String toWrite = content[0];
+    	for(int i = 1; i<content.length; i++) toWrite += "\n" + content[i];
+    	writeToFile(dir, toWrite);
+	}
+
     public void writeToFile(String dir, String cont) {
     	writeToFile(dir, cont, false);
     }
 
     public void writeToFile(String dir, String cont, boolean append) {
+		dir = (dir.contains("DataCSV") ? dir : System.getProperty("user.dir") + "/DataCSV/" + dir);
     	try(PrintWriter pw = new PrintWriter(new FileOutputStream(new File(dir), append))) {
     		pw.print(cont);
     	} catch(Exception e) {
@@ -143,38 +154,13 @@ public class util {
     	ArrayList<Callable<String>> queue = new ArrayList<Callable<String>>();
     	ExecutorService exec = Executors.newFixedThreadPool(thCount);
     	for(int i = 0; i<coords.size(); i++) {
-/*
-    		final int ii = i;
-    		Callable<String> curr = () -> {
-    			String ret = "";
-	    		for(int j = 0; j<coords.size(); j++) {
-	    			ret += fetchDistanceBetween(coords.get(ii), coords.get(j), brType) + del;
-	    		}
-	    		return ret.substring(0, ret.length()-del.length()) + "\n";
-    		};*/
-
-    		//queue.add(curr);
-
-    		//Future<String> fcurr = exec.submit(curr);
-
     		queue.add(new distanceFetcher(coords, coords.get(i), brType, del));
-
-    		//acts.add(fcurr);
-			/*
-    		for(int j = 0; j<coords.size(); j++) {
-	    		toWrite += fetchDistanceBetween(coords.get(i), coords.get(j), brType) + del;
-	    	}*/
-
-
-    		//toWrite = toWrite.substring(0, toWrite.length()-del.length()) + "\n";
-    		//LG.writeToConsole("Fetching Distance Matrix... " + (coords.size()-i) + " remaining");
     	}
 
     	try {
     		List<Future<String>> futures = exec.invokeAll(queue);
     		for(int i = 0; i<futures.size(); i++) {
 	    		toWrite += futures.get(i).get();
-	    		//LG.writeToConsole("Fetching Distance Matrix... " + (futures.size()-i) + " remaining");
 	    	}
 	    	exec.shutdownNow();
     	} catch (Exception e) {

@@ -439,6 +439,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     //endregion
     // INIT - First frame of the window
     String confDir = "conf.dat";
+    final String HEU_PRESET_TMP_DIR = "HeuristicsTemporaryPreset.csv", UPDATED_MAIN_MODEL_DIR = "mainModelTemporary.txt",
+            UPDATED_CONF_DIR = "temporary_conf.dat", ORIGINAL_CONF_DIR = confDir;
     ReportAction reportAction;
     util u;
 
@@ -826,6 +828,69 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         }
     }
 
+    private void saveCurrentHeuristicParameters() {
+        //CALL THIS FROM A SAVE ACTION OR STUFF
+        //if this method is never called, run the algorithm with the optimized parameters
+        //to do so, create a separate confdir that will include the algorithm parameters on the interface
+        //write the current preset into the file:
+        //build it:
+        HeuristicsConfiguration hs = buildMainModel().heuConfig.clone();
+        //update its directory:
+        hs.updateDir(HEU_PRESET_TMP_DIR);
+        //update its parameters:
+        writeIntoHeuristics(hs);
+        //write the modified hs:
+        hs.writeToFile();
+        //read the mainModeldir:
+        String mainModelDir = u.readContents(confDir);
+        //read the mainmodel.txt:
+        String[] mainModelContents = u.readContents(mainModelDir).split("\n");
+        //update the heuristicConf row:
+        mainModelContents[9] = HEU_PRESET_TMP_DIR;
+        //write it to the updatedMainModel.txt:
+        u.writeToFile(UPDATED_MAIN_MODEL_DIR, mainModelContents);
+        //write the updated confDir and update the confDir::
+        u.writeToFile(UPDATED_CONF_DIR, UPDATED_MAIN_MODEL_DIR);
+        confDir = UPDATED_CONF_DIR;
+    }
+
+    private void revertConfDirChanges() {
+        confDir = ORIGINAL_CONF_DIR;
+        //remove the unnecessary files:
+        tools.removeFileFromDataCSV(UPDATED_MAIN_MODEL_DIR);
+        tools.removeFileFromDataCSV(UPDATED_CONF_DIR);
+    }
+
+    private void writeIntoHeuristics(HeuristicsConfiguration hs) {
+        //write the parameters currently on the solve tab into the hs tab:
+        hs.co[0] = solvePresetSliderCrossover.getValue();
+        hs.mut[0] = solvePresetSliderMutation.getValue();
+        hs.pop[0] = (int)solvePresetSliderPopulation.getValue();
+        hs.iter[0] = (int)solvePresetSliderIterationLimit.getValue();
+        hs.msMax[0] = (int)solvePresetSliderRuntimeLimit.getValue()*10000;
+        hs.co[3] = solvePresetSliderCrossoverSC.getValue();
+        hs.mut[3] = solvePresetSliderMutationSC.getValue();
+        hs.pop[3] = (int)solvePresetSliderPopulationSC.getValue();
+        hs.iter[3] = (int)solvePresetSliderIterationLimitSC.getValue();
+        hs.msMax[3] = (int)solvePresetSliderRuntimeLimitSC.getValue()*10000;
+        hs.co[4] = hs.co[3];
+        hs.mut[4] = hs.mut[3];
+        hs.pop[4] = hs.pop[3];
+        hs.iter[4] = hs.iter[3];
+        hs.msMax[4] = hs.msMax[3];
+        hs.co[1] = solvePresetSliderCrossoverMR.getValue();
+        hs.mut[1] = solvePresetSliderMutationMR.getValue();
+        hs.pop[1] = (int)solvePresetSliderPopulationMR.getValue();
+        hs.iter[1] = (int)solvePresetSliderIterationLimitMR.getValue();
+        hs.msMax[1] = (int)solvePresetSliderRuntimeLimitMR.getValue()*10000;
+        hs.co[2] = hs.co[1];
+        hs.mut[2] = hs.mut[1];
+        hs.pop[2] = hs.pop[1];
+        hs.iter[2] = hs.iter[1];
+        hs.msMax[2] = hs.msMax[1];
+        //<hide the pain harold>
+    }
+
     //region ----------------------------------------Upper Button Triggers-----------------------------------------------
     // Home page button procedure
     @FXML
@@ -843,9 +908,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         utilCall.paneSwitchFocus(2);
         //
         SingletonAppManager.PlayButtonClickSound(1);
-        //delet me
         try {
-            DataReadSuppliersCSV();
+            DataReadSuppliersCSV(false);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -888,6 +952,11 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // Suppliers CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadSuppliersCSV() throws IOException {
+        DataReadSuppliersCSV(true);
+    }
+
+    private void DataReadSuppliersCSV(boolean playSound) throws IOException {
+        if(playSound) playDataFileButtonSound();
         if (SingletonAppManager.dataCSVIndex!=0) {
             SingletonAppManager.dataCSVIndex=0;
             // Commons CSV Setup
@@ -952,9 +1021,15 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             records.close();
         }
     }
+
+    private void playDataFileButtonSound() {
+        SingletonAppManager.getInstance().PlayButtonClickSound(8);
+    }
+
     // Customers CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadCustomersCSV() throws IOException {
+        playDataFileButtonSound();
         if (SingletonAppManager.dataCSVIndex!=1) {
             SingletonAppManager.dataCSVIndex=1;
             // Commons CSV Setup
@@ -1020,6 +1095,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // Orders CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadOrdersCSV() throws IOException {
+        playDataFileButtonSound();
         if (SingletonAppManager.dataCSVIndex!=2) {
             SingletonAppManager.dataCSVIndex=2;
             // Commons CSV Setup
@@ -1092,6 +1168,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // LeadTimes CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadLeadTimesCSV() throws IOException {
+        playDataFileButtonSound();
         if (SingletonAppManager.dataCSVIndex!=3) {
             SingletonAppManager.dataCSVIndex=3;
             // Commons CSV Setup
@@ -1155,6 +1232,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // Costs CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadCostsCSV() throws IOException {
+        playDataFileButtonSound();
         if (SingletonAppManager.dataCSVIndex != 4) {
             SingletonAppManager.dataCSVIndex=4;
             // Commons CSV Setup
@@ -1225,6 +1303,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // CrossDocks CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadCrossDocksCSV() throws IOException {
+        playDataFileButtonSound();
         if (SingletonAppManager.dataCSVIndex!=5) {
             SingletonAppManager.dataCSVIndex=5;
             // Commons CSV Setup
@@ -1297,6 +1376,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     // CrossDocks CSV Read Trigger - Left Side Button Event
     @FXML
     private void DataReadModelConfigCSV() throws IOException {
+        playDataFileButtonSound();
         if(SingletonAppManager.dataCSVIndex!=6){
             SingletonAppManager.dataCSVIndex = 6;
             // Commons CSV Setup
@@ -1366,6 +1446,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     }
     @FXML
     private void DataLeadtimeAnalysis(){
+        playDataFileButtonSound();
         System.out.println("Leadtime Analysis button is called. Currently empty.");
     }
     // Read excel stuff
@@ -1395,6 +1476,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     //region Solve Page
     @FXML
     private void TriggerHeuristicPresetLoad(){
+        playSubButtonSound();
         try {
             SingletonAppManager.getInstance().LoadHeuristicPreset(solvePresetList.getSelectionModel().getSelectedIndex(),
                     solvePresetSliderCrossover,
@@ -1418,7 +1500,13 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         } catch (IOException e) {
             e.printStackTrace();
         }
+        saveCurrentHeuristicParameters();
     }
+
+    private void playSubButtonSound() {
+        SingletonAppManager.getInstance().PlayButtonClickSound(7);
+    }
+
     @FXML
     private void HyperParameterOptimization(){
         System.out.println("Hyper parameter optimization is called. Currently empty.");

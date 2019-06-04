@@ -1,0 +1,13 @@
+08/04/2018
+,
+etc3/orders2904.csv
+etc3/customers.csv
+etc3/suppliers2904.csv
+etc3/crossdocks2904.txt
+etc3/costs.txt
+etc3/history.txt
+etc3/modelConfig.txt
+HeuristicsTemporaryPreset.csv
+etc3/distanceMatrix.csv
+1
+1
