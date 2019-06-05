@@ -34,47 +34,28 @@ import java.nio.file.Files;
 
 public class Networker {
 
-	int portNumber, sidePort;
-	boolean serverRunning = false, isSupervisor = false;
-	String supervisorIP;
-	String[] headers, fields;
-	//ServerSocket ss;
-
-	ArrayList<ServerSocket> sideServers;
-
-	volatile int connectCount;
-	volatile Crypt cry;
-	volatile ArrayList<Integer> knownHosts;
-
-	final int TIMEOUT = 5000, LENGTHBYTES = 4, DEFAULT_TRIES = 10;
-	//final String ENCODING = "UTF-8", LND = "\r\n", HS = "22070505";
-
-	/////
-
 	boolean[] availablePorts;
-	int startingPort, lengthBytes = 4;
+	int startingPort, lengthBytes = 4, portNumber;
 	String SERVER_IP;
 	ServerSocket ss;
-	//Crypt cry;
+	Crypt cry;
 	long key;
 	final String HS = "22070505";
 	String wd, lnd = "\r";
 	volatile ArrayList<Socket> clients;
 	volatile ArrayList<Integer> idleClients, busyClients;
 
-	/*
-    public Networker(int portNumber) {
-    	this.portNumber = portNumber;
-    	initHeaders();
-    	initFields();
-    	knownHosts = new ArrayList<Integer>();
-    	cry = new Crypt();
-    	initSupervisor();
-    	startServer();
-    }*/
+	public Networker() {
+		//empty thread, for NetworkerClient to use..
+		this("dummy");
+	}
+
+	public Networker(String workingDir) {
+		this(2905, 60000, 100, tools.getLocalIP(), workingDir);
+	}
 
 	public Networker(int connectionAcceptPortNumber, int startingPort, int portsSize, String SERVER_IP, String workingDir) {
-		this.portNumber = portNumber;
+		this.portNumber = connectionAcceptPortNumber;
 		availablePorts = new boolean[portsSize];
 		for(int i = 0; i<availablePorts.length; i++) availablePorts[i] = true;
 		this.startingPort = startingPort;
@@ -86,10 +67,6 @@ public class Networker {
 		clients = new ArrayList<Socket>();
 		idleClients = new ArrayList<>();
 		busyClients = new ArrayList<>();
-	}
-
-	public Networker(String workingDir) {
-		this(2905, 60000, 100, tools.getLocalIP(), workingDir);
 	}
 
 	public void startServerThread() {
@@ -168,38 +145,15 @@ public class Networker {
 		idleClients.remove(index);
 		busyClients.add(index);
 		//check if files have been modified since the start:
+		//THIS IS NOT DONEEEEEEEEEEEEEEEEEEEEEEEE
 		String cmd = "SOLVE " + mainClusterIndex + " ";
 		int[] orderIndecies = new int[orders.size()];
 		for(int i = 0; i<orders.size(); i++) orderIndecies[i] = orders.get(i).orderIndex;
 		cmd += Arrays.toString(orderIndecies);
 		//send the command:
-		println(s, cmd);
+		tools.println(s, cmd, cry);
 		//return the solution:
-		return Double.parseDouble(readLines(s));
-	}
-
-	public String readLines(Socket s) {
-		//reads until line end is seen:
-		String ret  = "", line;
-		while((line = readLine(s)).compareTo(lnd) != 0) ret += line + "\n";
-		return ret;
-	}
-
-	public String readLine(Socket s) {
-		try {
-			return (new BufferedReader(new InputStreamReader(s.getInputStream()))).readLine();
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
-
-	public void println(Socket s, String cont) {
-		try {
-			(new PrintWriter(s.getOutputStream())).println(cont);
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
+		return Double.parseDouble(tools.readLines(s, lnd));
 	}
 
 	public boolean handleClient(Socket s) {
@@ -224,14 +178,14 @@ public class Networker {
 		 * Send <FILE fname:path/from/wd/file.txt> to specify filenames, followed by the sendFile method,
 		 * paths will have to be created by the 'client' automatically.
 		 */
-		String path = System.getProperty("user.dir") + System.getProperty("file.seperator") + wd;
+		String path = System.getProperty("user.dir") + System.getProperty("file.separator") + wd;
 		try {
 			//read the files to send:
 			ArrayList<File> files = new ArrayList<File>(tools.getAllFiles(new File(path)));
 			//ask the ftp port of client:
-			println(s, "GETPORT");
+			tools.println(s, "GETPORT", cry);
 			//get the ftp port of client (it should send with pw.writeln()):
-			int clientPortId = Integer.parseInt(readLine(s).split(" ")[1]);
+			int clientPortId = Integer.parseInt(tools.readLine(s).split(" ")[1]);
 			//client IP:
 			String client_ip = s.getInetAddress().getHostAddress();
 			//send files:
@@ -239,13 +193,13 @@ public class Networker {
 				//prepare the fname:
 				String fpath = files.get(i).getAbsolutePath().substring(path.length());
 				//send the filename through the socket:
-				println(s, "FILE " + fpath);
+				tools.println(s, "FILE " + fpath, cry);
 				//get the payload:
 				byte[] payload = fileToPayloadEncrypted(files.get(i));
 				//send it:
 				sendByteArray(payload, client_ip, clientPortId);
 				//wait for the code (200: success, 400: error):
-				String resp = readLine(s);
+				String resp = tools.readLine(s);
 				if(resp.compareTo("200") != 0) {
 					//on error, resend the file: (potentially bad)
 					i--;
@@ -328,14 +282,22 @@ public class Networker {
 
 	public boolean handshake(Socket s) {
 		try {
-			//send the key uncrypted:
-			println(s, key + "");
+			//send the key unencrypted:
+			tools.println(s, key + "");
 			//calculate the response:
 			byte[] encryptedHS = cry.encrypt(HS);
 			//now it should encrypt the HS and send us, read response:
-			byte[] response = readLine(s).getBytes();
+			byte[] response = tools.readLine(s).getBytes();
 			//compare:
-			return tools.byteArrayEqual(encryptedHS, response);
+			if(tools.byteArrayEqual(encryptedHS, response)) {
+				//ACK:
+				tools.println(s, cry.encryptToString("ACK"));
+				return true;
+			} else {
+				tools.println(s, "NAK");
+				System.out.println("IP " + s.getInetAddress().getHostAddress() + ", failed to HandShake!!");
+				return false;
+			}
 		} catch(Exception e) {
 			e.printStackTrace();
 			return false;

@@ -92,6 +92,10 @@ public class Crypt {
 		return encrypt(text.getBytes());
 	}
 
+	public String encryptToString(String text) {
+		return new String(encrypt(text));
+	}
+
 	public byte[] decrypt(byte[] text) {
 		try {
 			Cipher cipher = Cipher.getInstance(PADDING);

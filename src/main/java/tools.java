@@ -8,9 +8,8 @@
  import com.lynden.gmapsfx.javascript.object.LatLong;
  import netscape.javascript.JSObject;
 
- import java.io.File;
- import java.io.FileOutputStream;
- import java.io.IOException;
+ import java.io.*;
+ import java.net.Socket;
  import java.net.URI;
  import java.nio.file.Files;
  import java.time.ZoneId;
@@ -591,5 +590,32 @@ public class tools {
 			//file was not there
 			System.out.println("Tried to remove " + fileToRemove + " but it wasn't there.");
 		}
+	}
+	public static String readLine(Socket s) {
+		try {
+			return (new BufferedReader(new InputStreamReader(s.getInputStream()))).readLine();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public static void println(Socket s, String cont) {
+		try {
+			(new PrintWriter(s.getOutputStream())).println(cont);
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public static void println(Socket s, String cont, Crypt cry) {
+		println(s, cry.encryptToString(cont));
+	}
+
+	public static String readLines(Socket s, String lnd) {
+		//reads until line end is seen:
+		String ret  = "", line;
+		while((line = tools.readLine(s)).compareTo(lnd) != 0) ret += line + "\n";
+		return ret;
 	}
 }

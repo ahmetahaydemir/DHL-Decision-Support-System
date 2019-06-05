@@ -834,7 +834,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         //to do so, create a separate confdir that will include the algorithm parameters on the interface
         //write the current preset into the file:
         //build it:
-        HeuristicsConfiguration hs = buildMainModel().heuConfig.clone();
+        HeuristicsConfiguration hs = buildHs();
         //update its directory:
         hs.updateDir(HEU_PRESET_TMP_DIR);
         //update its parameters:
@@ -889,6 +889,22 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         hs.iter[2] = hs.iter[1];
         hs.msMax[2] = hs.msMax[1];
         //<hide the pain harold>
+    }
+
+    private int readCurrentProcessorsUsed() {
+        //read config, return the plimit:
+        return buildHs().pLimit[0];
+    }
+
+    private void updateProcessorsToBeUsed(int limit) {
+        //read heuConfig from file, change plimit, rewrite it:
+        HeuristicsConfiguration hs = buildHs();
+        hs.pLimit[0] = limit;
+        hs.writeToFile();
+    }
+
+    private HeuristicsConfiguration buildHs() {
+        return buildMainModel().heuConfig.clone();
     }
 
     //region ----------------------------------------Upper Button Triggers-----------------------------------------------

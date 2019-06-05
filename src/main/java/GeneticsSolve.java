@@ -245,6 +245,12 @@ public class GeneticsSolve {
 		return xdcCluster(mm, ords, xdcIndex, mm.heuConfig.mut[4], mm.heuConfig.co[4], mm.heuConfig.pop[4], mm.heuConfig.iter[4], mm.heuConfig.pLimit[4]);
 	}
 
+	public static double xdcCluster(MainModel mm, ArrayList<Order> ords, int xdcIndex, int pLimit) {
+		//used for distributed computing.
+		if(ords.size() < 1) return 0;
+		return xdcCluster(mm, ords, xdcIndex, mm.heuConfig.mut[4], mm.heuConfig.co[4], mm.heuConfig.pop[4], mm.heuConfig.iter[4], pLimit);
+	}
+
 	public static ArrayList<Action> xdcClusterReadable(MainModel mm, ArrayList<Order> ords, int xdcIndex, double mut, double co, int pop, int iter, int pLimit) {
 		int minTruck = tools.getMinTruckCount(ords, mm.crossdocks.get(xdcIndex).wTR, mm.crossdocks.get(xdcIndex).vTR);
 		Factory<Genotype<IntegerGene>> gt =
@@ -351,6 +357,12 @@ public class GeneticsSolve {
 		SingletonAppManager.getInstance().appThreadList.remove(exec);
 
 		return result.getRawFitness();
+	}
+
+	public static double trCluster(MainModel mm, ArrayList<Order> ords, int pLimit) {
+		//to be used in distributed computing:
+		if(ords.size() < 1) return 0;
+		return trCluster(mm, ords, mm.heuConfig.mut[3], mm.heuConfig.co[3], mm.heuConfig.pop[3], mm.heuConfig.iter[3], mm.heuConfig.msMax[3], pLimit);
 	}
 
 	public static double trCluster(MainModel mm, ArrayList<Order> ords) {
