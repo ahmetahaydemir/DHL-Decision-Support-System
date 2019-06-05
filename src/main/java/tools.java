@@ -6,11 +6,13 @@
  * @version 1.00 2019/2/10
  */
  import com.lynden.gmapsfx.javascript.object.LatLong;
+ import com.sun.org.apache.xpath.internal.operations.Or;
  import netscape.javascript.JSObject;
 
  import java.io.*;
  import java.net.Socket;
  import java.net.URI;
+ import java.nio.ByteBuffer;
  import java.nio.file.Files;
  import java.time.ZoneId;
  import java.util.ArrayList;
@@ -525,8 +527,7 @@ public class tools {
 	}
 
 	public static String readFileIntoString(String fileDir) {
-		File f = new File(fileDir);
-		return new String(readFileIntoByteArray(f.toURI()));
+		return new String(readFileIntoByteArray(stringToURI(fileDir)));
 	}
 
 	public static void writeToFileArray(URI file, byte[] toWrite) {
@@ -591,6 +592,11 @@ public class tools {
 			System.out.println("Tried to remove " + fileToRemove + " but it wasn't there.");
 		}
 	}
+
+	public static String readLine(Socket s, Crypt crypt) {
+		return crypt.decryptToString(readLine(s));
+	}
+
 	public static String readLine(Socket s) {
 		try {
 			return (new BufferedReader(new InputStreamReader(s.getInputStream()))).readLine();
@@ -616,6 +622,141 @@ public class tools {
 		//reads until line end is seen:
 		String ret  = "", line;
 		while((line = tools.readLine(s)).compareTo(lnd) != 0) ret += line + "\n";
+		return ret;
+	}
+
+	public static void createNecessaryDirectories(String path) {
+		//get each dir (this might be problematic):
+		String[] dirs = path.split(System.getProperty("file.separator"));
+		System.out.println("There are " + dirs.length + " many folders between the file and current dir");
+		if(dirs.length < 2) return; //file is in root, no need to create folders..
+		String currentDir = dirs[0];
+		for(int i = 0; i<dirs.length -1; i++) {
+			//from the start, check if folder exists
+			if(!new File(currentDir).exists()) new File(currentDir).mkdir();
+			currentDir += System.getProperty("file.separator") + dirs[i+1];
+		}
+	}
+
+	public static void sendByteArray(byte[] cont, String ip, int portId) {
+		try {
+			//create socket:
+			Socket s = new Socket(ip, portId);
+			//io:
+			OutputStream out = s.getOutputStream();
+			//hopefully there's no buffer size in outputstream, write it:
+			out.write(cont);
+			out.close();
+			s.close();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public static byte[] fileToPayloadEncrypted(File f, Crypt cry, int lengthBytes) {
+		try {
+			//read the file into array:
+			byte[] fileArray = Files.readAllBytes(f.toPath());
+			//encrypt it:
+			byte[] encryptedArray = cry.encrypt(fileArray);
+			//add the lengthHeader:
+			byte[] ret = addLengthHeader(encryptedArray, lengthBytes);
+			//return:
+			return ret;
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public static byte[] addLengthHeader(byte[] arr, int lengthBytes) {
+		byte[] ret = new byte[arr.length + lengthBytes];
+		//find out the length in bytes:
+		byte[] lengthHeader = toByteArray(arr.length, lengthBytes);
+		//copy it into the ret:
+		System.arraycopy(lengthHeader, 0, ret, 0, lengthBytes);
+		//copy the arr into the ret:
+		System.arraycopy(arr, 0, ret, lengthBytes, arr.length);
+		return ret;
+	}
+
+	public static byte[] toByteArray(long number, int lengthBytes) {
+		return ByteBuffer.allocate(lengthBytes).putLong(number).array();
+	}
+
+	public static byte[] readIncomingBytesDecrypt(Socket s, Crypt crypt, int lengthBytes) {
+		byte[] encrypted = readIncomingBytes(s, lengthBytes);
+		return crypt.decrypt(encrypted);
+	}
+
+	public static byte[] readIncomingBytes(Socket s, int lengthBytes) {
+		try{
+			//initializations:
+			byte[] lengthHeader = new byte[lengthBytes];
+			InputStream in = s.getInputStream();
+			//read lengthBytes:
+			readArray(in, lengthHeader);
+			//figure out the payload bytes length:
+			int payloadBytes = toInt(lengthHeader);
+			//this will be returned:
+			byte[] ret = new byte[payloadBytes];
+			readArray(in, ret);
+			return ret;
+		} catch (IOException e) {
+			System.out.println("Could not get Stream of socket: " + s.getInetAddress().getHostAddress());
+		}
+		return null;
+	}
+
+	public static void readArray(InputStream in, byte[] into) {
+		readArray(in, into, 0, into.length);
+	}
+
+	public static void readArray(InputStream in, byte[] into, int start, int length) {
+		try {
+			for(int i = 0; i<length; i++) {
+				in.read(into, i + start, 1);
+			}
+		} catch (IOException e) {
+			System.out.println("Error while reading from input stream");
+		}
+	}
+
+	public static int toInt(byte[] arr) {
+		int val = 0;
+		for (int i = 0; i < arr.length; i++) {
+			val=val<<8;
+			val=val|(arr[i] & 0xFF);
+		}
+		return val;
+	}
+
+	public static boolean handleIncomingFile(Socket s, Crypt crypt, int lengthBytes, String[] input) {
+		try {
+			//parse it
+			String path = input[1];
+			//create the necessary directories:
+			createNecessaryDirectories(path);
+			//read & decrypt the incoming payload:
+			byte[] toWrite = readIncomingBytesDecrypt(s, crypt, lengthBytes);
+			//simply write the file!
+			writeToFileArray(stringToURI(path), toWrite);
+			//ACK it
+			return true;
+		} catch (Exception e) {
+			//NAK it
+			return false;
+		}
+
+	}
+
+	public static URI stringToURI(String str) {
+		return new File(str).toURI();
+	}
+
+	public static ArrayList<Order> pickByOrderIndex(MainModel mainModel, int[] indecies) {
+		ArrayList<Order> ret = new ArrayList<>();
+		for(int i = 0; i<indecies.length; i++) ret.add(mainModel.getByOrderIndex(indecies[i]));
 		return ret;
 	}
 }

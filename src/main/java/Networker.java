@@ -140,20 +140,19 @@ public class Networker {
 	}
 
 	public double solveWorkToClient(Socket s, ArrayList<Order> orders, int mainClusterIndex) {
+		//kinda not safe.. assumes all files are synchronized, if they are not, whole algorithm might be f'ed up
 		//make client busy:
 		int index = clients.indexOf(s);
 		idleClients.remove(index);
 		busyClients.add(index);
-		//check if files have been modified since the start:
+		//(Should have done ideally) check if files have been modified since the start:
 		//THIS IS NOT DONEEEEEEEEEEEEEEEEEEEEEEEE
-		String cmd = "SOLVE " + mainClusterIndex + " ";
-		int[] orderIndecies = new int[orders.size()];
-		for(int i = 0; i<orders.size(); i++) orderIndecies[i] = orders.get(i).orderIndex;
-		cmd += Arrays.toString(orderIndecies);
+		String cmd = "SOLVE " + mainClusterIndex;
+		for(int i = 0; i<orders.size(); i++) cmd += " " + orders.get(i).orderIndex;
 		//send the command:
 		tools.println(s, cmd, cry);
 		//return the solution:
-		return Double.parseDouble(tools.readLines(s, lnd));
+		return Double.parseDouble(tools.readLine(s));
 	}
 
 	public boolean handleClient(Socket s) {
@@ -185,7 +184,7 @@ public class Networker {
 			//ask the ftp port of client:
 			tools.println(s, "GETPORT", cry);
 			//get the ftp port of client (it should send with pw.writeln()):
-			int clientPortId = Integer.parseInt(tools.readLine(s).split(" ")[1]);
+			int clientPortId = Integer.parseInt(tools.readLine(s, cry).split(" ")[1]);
 			//client IP:
 			String client_ip = s.getInetAddress().getHostAddress();
 			//send files:
@@ -195,13 +194,13 @@ public class Networker {
 				//send the filename through the socket:
 				tools.println(s, "FILE " + fpath, cry);
 				//get the payload:
-				byte[] payload = fileToPayloadEncrypted(files.get(i));
+				byte[] payload = tools.fileToPayloadEncrypted(files.get(i), cry, lengthBytes);
 				//send it:
-				sendByteArray(payload, client_ip, clientPortId);
+				tools.sendByteArray(payload, client_ip, clientPortId);
 				//wait for the code (200: success, 400: error):
-				String resp = tools.readLine(s);
+				String resp = tools.readLine(s, cry);
 				if(resp.compareTo("200") != 0) {
-					//on error, resend the file: (potentially bad)
+					//on error, resend the file: (potentially bad, possible infinite loops)
 					i--;
 					continue;
 				}
@@ -211,82 +210,13 @@ public class Networker {
 		}
 	}
 
-	public byte[] fileToPayload(File f) {
-		try {
-			//read the file into array:
-			byte[] fileArray = Files.readAllBytes(f.toPath());
-			//add the lengthHeader:
-			byte[] ret = addLengthHeader(fileArray);
-			//return:
-			return ret;
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
-
-	public byte[] fileToPayloadEncrypted(File f) {
-		try {
-			//read the file into array:
-			byte[] fileArray = Files.readAllBytes(f.toPath());
-			//encrypt it:
-			byte[] encryptedArray = cry.encrypt(fileArray);
-			//add the lengthHeader:
-			byte[] ret = addLengthHeader(encryptedArray);
-			//return:
-			return ret;
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
-		return null;
-	}
-
-	public byte[] addLengthHeader(byte[] arr) {
-		byte[] ret = new byte[arr.length + lengthBytes];
-		//find out the length in bytes:
-		byte[] lengthHeader = toByteArray(arr.length);
-		//copy it into the ret:
-		System.arraycopy(lengthHeader, 0, ret, 0, lengthBytes);
-		//copy the arr into the ret:
-		System.arraycopy(arr, 0, ret, lengthBytes, arr.length);
-		return ret;
-	}
-
-	public void sendByteArray(byte[] cont, String ip, int portId) {
-		try {
-			//create socket:
-			Socket s = new Socket(ip, portId);
-			//io:
-			OutputStream out = s.getOutputStream();
-			//hopefully there's no buffer size in outputstream, write it:
-			out.write(cont);
-			out.close();
-			s.close();
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-	public int toInt(byte[] arr) {
-		int val = 0;
-		for (int i = 0; i < arr.length; i++) {
-			val=val<<8;
-			val=val|(arr[i] & 0xFF);
-		}
-		return val;
-	}
-
-	public byte[] toByteArray(long number) {
-		return ByteBuffer.allocate(lengthBytes).putLong(number).array();
-	}
-
 	public boolean handshake(Socket s) {
 		try {
 			//send the key unencrypted:
 			tools.println(s, key + "");
 			//calculate the response:
 			byte[] encryptedHS = cry.encrypt(HS);
-			//now it should encrypt the HS and send us, read response:
+			//now it should encrypt the HS and send us, read response (no need to decrypt it):
 			byte[] response = tools.readLine(s).getBytes();
 			//compare:
 			if(tools.byteArrayEqual(encryptedHS, response)) {

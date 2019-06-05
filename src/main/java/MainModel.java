@@ -285,4 +285,15 @@ public class MainModel {
 	public String getCustomerName(int i) {
 		return customers.get(i).name;
 	}
+
+	public Order getByOrderIndex(int index) {
+		//just to be safe.
+		if(orders.get(index).orderIndex != index) {
+			for(int i = 0; i<orders.size(); i++) if(orders.get(i).orderIndex == index) return orders.get(i);
+		} else {
+			return orders.get(index);
+		}
+		System.out.println("Could not find the order with index " + index);
+		return null;
+	}
 }

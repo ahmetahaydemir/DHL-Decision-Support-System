@@ -26,27 +26,30 @@ import java.util.concurrent.Future;
 
 public class NetworkerClient {
 
-    int port, processorsToBeUsed, serverControlPort;
+    int port, processorsToBeUsed, serverControlPort, lengthBytes;
     ServerSocket ss;
     final int TIMEOUT = 5000;
-    String workingDir;
+    String workingDir, lnd, confDir;
     ArrayList<String> openIPs;
     String selfIP, supervisorIP, HS;
     Crypt cry;
     Socket socketToServerControl;
 
-    public NetworkerClient(String workingDir) {
-        this(workingDir, 2905, new Networker().portNumber);
+    public NetworkerClient(String workingDir, String confDir) {
+        this(workingDir, confDir, 2905, new Networker().portNumber);
     }
 
-    public NetworkerClient(String workingDir, int port, int serverControlPort) {
+    public NetworkerClient(String workingDir, String confDir, int port, int serverControlPort) {
         this.workingDir = workingDir;
+        this.confDir = confDir;
         this.port = port;
         this.serverControlPort = serverControlPort;
         processorsToBeUsed = Runtime.getRuntime().availableProcessors();
         cry = new Crypt();
         //HS: (handshake word)
         HS = new Networker().HS;
+        lengthBytes = new Networker().lengthBytes;
+        lnd = new Networker().lnd;
         try {
             selfIP = InetAddress.getLocalHost().getHostAddress();
             startWorking();
@@ -76,14 +79,14 @@ public class NetworkerClient {
         }
     }
 
-    public double solveForOrders(MainModel mainModel, ArrayList<Order> ords, int clusterType) {
+    public String solveForOrders(MainModel mainModel, ArrayList<Order> ords, int clusterType) {
         System.out.println("Solving the cluster: " + clusterType + ", for orders: ");
         for(Order o : ords) System.out.println(o.toString());
         double ret;
         if(clusterType != 0) ret = GeneticsSolve.xdcCluster(mainModel, ords, clusterType-1, processorsToBeUsed);
         else ret = GeneticsSolve.trCluster(mainModel, ords, processorsToBeUsed);
         System.out.println("Found Cost: " + ret);
-        return ret;
+        return ret + "";
     }
 
     public void startWorking() {
@@ -114,14 +117,53 @@ public class NetworkerClient {
         try {
             while(true) {
                 //read input:
-                String input = tools.readLine(socketToServerControl);
+                String[] input = tools.readLine(socketToServerControl, cry).split(" ");
+                System.out.println("Incoming command: " + Arrays.toString(input));
                 //perform commands according to input::
-
+                if(input[0].compareTo("GETPORT") == 0) {
+                    //ftp port is asked, send it:
+                    tools.println(socketToServerControl, port + "", cry);
+                } else if(input[0].compareTo("FILE") == 0) {
+                    //incoming file, handling this might prove to be difficult :(
+                    boolean ch = tools.handleIncomingFile(getSocketFromFTP(), cry, lengthBytes, input);
+                    if(ch) tools.println(socketToServerControl, "200", cry);
+                    else tools.println(socketToServerControl, "400", cry);
+                } else if(input[0].compareTo("GETLASTMODIFIED") == 0) {
+                    //networker will not ever send this, but be ready just in case
+                    long lm = tools.getLastModifiedDate(tools.stringToURI(input[1]));
+                    tools.println(socketToServerControl, lm + "", cry);
+                } else if(input[0].compareTo("SOLVE") == 0) {
+                    //this is where the fun begins
+                    tools.println(socketToServerControl, handleSolveRequest(input), cry);
+                }
             }
         } catch(Exception e) {
             //in case of server closing connection to us
             System.out.println("Server " + socketToServerControl.getInetAddress().getHostAddress() + " is disconnected");
         }
+    }
+
+    private String handleSolveRequest(String[] input) {
+        //cluster index:
+        int clIndex = Integer.parseInt(input[1]);
+        //build mainModel:
+        MainModel mainModel = new util().buildMainModel(confDir);
+        //order indecies:
+        int[] indecies = new int[input.length -2];
+        for(int i = 2; i<input.length; i++) indecies[i-2] = Integer.parseInt(input[i]);
+        //filter orders:
+        ArrayList<Order> toBeSolved = tools.pickByOrderIndex(mainModel, indecies);
+        //return the solved value::
+        return solveForOrders(mainModel, toBeSolved, clIndex);
+    }
+
+    private Socket getSocketFromFTP() {
+        try {
+            return ss.accept();
+        } catch (IOException e) {
+            System.out.println("Could not accept connection to ftp port");
+        }
+        return null;
     }
 
     private boolean handShake(String ip) {
@@ -136,7 +178,7 @@ public class NetworkerClient {
             //send it:
             tools.println(s, encryptedHS);
             //it should ACK us now:
-            String resp = tools.readLine(s);
+            String resp = tools.readLine(s, cry);
             if(resp.compareTo("NAK") != 0) {
                 //ACKED, try to decode..
                 System.out.println(ip + " responded with " + resp + ", decoding...");
