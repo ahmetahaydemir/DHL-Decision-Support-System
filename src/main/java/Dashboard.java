@@ -452,8 +452,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         reportAction = new ReportAction();
         updateReportAction();
         System.out.println("Home page initialized for the function event.");
-        //initialize network in sam::
-        SingletonAppManager.getInstance().initializeNetwork();
+        //initialize network
+        initializeNetwork();
         utilCall=new UtilityFunctions();
         SingletonAppManager.getInstance().appUtilCall = utilCall;
         // Media Player related caching
@@ -695,6 +695,17 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             settingsConnectedUsers.getItems().add(new Label(CreateConnectedUser("This Computer","-", selfIp, Runtime.getRuntime().availableProcessors(), Runtime.getRuntime().freeMemory())));
         } catch (UnknownHostException | SocketException e) {
             settingsConnectedUsers.getItems().add(new Label("\t\t\t\t\t\tNot Connected To Network"));
+        }
+    }
+
+    public void initializeNetwork() {
+        if(!SingletonAppManager.getInstance().isAppAGuest){
+            SingletonAppManager.getInstance().networker = new Networker(System.getProperty("user.dir") + System.getProperty("file.separator") + "DataCSV");
+            SingletonAppManager.getInstance().networker.startServerThread();
+        }
+        else {
+            SingletonAppManager.getInstance().networkerClient = new NetworkerClient(System.getProperty("user.dir") + System.getProperty("file.separator") + "DataCSV", confDir);
+            SingletonAppManager.getInstance().networkerClient.startWorking();
         }
     }
 
