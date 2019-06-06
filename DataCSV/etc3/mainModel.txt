@@ -9,5 +9,5 @@ etc3/history.txt
 etc3/modelConfig.txt
 etc3/heuristicsConfig.txt
 etc3/distanceMatrix.csv
-1
+0
 1

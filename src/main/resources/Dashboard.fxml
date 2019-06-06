@@ -493,7 +493,7 @@
                             <Insets top="10.0" />
                         </GridPane.margin>
                     </JFXToggleButton>
-                    <JFXToggleButton fx:id="solveToggle3PL" size="9.0" text="3PL" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                    <JFXToggleButton fx:id="solveToggle3PL" onAction="#S3PLToggleAction" size="9.0" text="3PL" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                         <font>
                             <Font size="19.0" />
                         </font>
@@ -501,7 +501,7 @@
                             <Insets top="25.0" />
                         </GridPane.margin>
                     </JFXToggleButton>
-                    <JFXToggleButton fx:id="solveToggleStoppage" layoutX="633.0" layoutY="133.0" selected="true" size="9.0" text="Stoppage" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
+                    <JFXToggleButton fx:id="solveToggleStoppage" onAction="#StopsToggleAction" layoutX="633.0" layoutY="133.0" selected="true" size="9.0" text="Stoppage" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
                         <font>
                             <Font size="19.0" />
                         </font>
@@ -509,12 +509,12 @@
                             <Insets top="40.0" />
                         </GridPane.margin>
                     </JFXToggleButton>
-                    <ToggleButton fx:id="solveToggleTruncated" mnemonicParsing="false" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Truncated" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                    <ToggleButton fx:id="solveToggleTruncated" onAction="#TruncatedButtonAction" mnemonicParsing="false" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Truncated" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                         <GridPane.margin>
                             <Insets top="10.0" />
                         </GridPane.margin>
                     </ToggleButton>
-                    <ToggleButton fx:id="solveToggleTournament" layoutX="69.0" layoutY="336.0" mnemonicParsing="false" prefWidth="110.0" stylesheets="@toggleButton.css" text="Tournament" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                    <ToggleButton fx:id="solveToggleTournament" onAction="#TournamentButtonAction" layoutX="69.0" layoutY="336.0" mnemonicParsing="false" prefWidth="110.0" stylesheets="@toggleButton.css" text="Tournament" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                         <GridPane.margin>
                             <Insets left="-20.0" right="60.0" top="10.0" />
                         </GridPane.margin>

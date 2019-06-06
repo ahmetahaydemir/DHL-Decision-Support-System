@@ -381,7 +381,36 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
 
     public void ElitismToggleAction(ActionEvent actionEvent) {
         //update the mainModel heuristic and play sound:
-        SingletonAppManager.PlayButtonClickSound(6);
+        playToggleSound();
+    }
+
+    public void S3PLToggleAction(ActionEvent actionEvent) {
+        //overwrite mainmodel.txt and play sound:
+        playToggleSound();
+        //read mainmodel:
+        String dir = u.readContents(confDir);
+        String[] contents = u.readContents(dir).split("\n");
+        //change the S3PL row accordingly::
+        contents[11] = solveToggle3PL.isArmed() ? "0" : "1";
+        //overwrite
+        u.writeToFile(dir, contents);
+    }
+
+    private void playToggleSound() {
+        SingletonAppManager.getInstance().PlayButtonClickSound(6);
+    }
+
+    public void StopsToggleAction(ActionEvent actionEvent) {
+        //play the sound and make updates accordingly:
+        playToggleSound();
+    }
+
+    public void TruncatedButtonAction(ActionEvent actionEvent) {
+        //idk how to handle this, why on hell did we add this in the first place
+    }
+
+    public void TournamentButtonAction(ActionEvent actionEvent) {
+        //this one too fuck
     }
 
     //endregion
