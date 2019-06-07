@@ -557,6 +557,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         initializeNetwork();
         //initialize solve tab:
         initSolveTab();
+        //update the number of processors used in settings tab:
+        updateProcessorsUsedSettings();
         utilCall=new UtilityFunctions();
         SingletonAppManager.getInstance().appUtilCall = utilCall;
         // Media Player related caching
@@ -790,6 +792,13 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         }
     }
 
+    private void updateProcessorsUsedSettings() {
+        //build hs and read plimit:
+        int pLimit = buildHs().pLimit[0];
+        //update the text field:
+        settingsProcessorLimitField.setText(pLimit + "");
+    }
+
     private void updateConnectedUsers() {
         try(final DatagramSocket socket = new DatagramSocket()){
             socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
@@ -1011,7 +1020,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     }
 
     private void updateProcessorsToBeUsed(int limit) {
-        //read heuConfig from file, change plimit, rewrite it:
+        //read heuConfig from file, change pLimit, rewrite it:
         HeuristicsConfiguration hs = buildHs();
         hs.pLimit[0] = limit;
         hs.writeToFile();
@@ -1872,8 +1881,9 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     private void ProcessorLimitSet(ActionEvent event){
         System.out.println("Processor Limit set call.");
         //todo: numeric input check & validate and whether the input limit is available in the current device that will run
+        int pLimit;
         try {
-            Integer.parseInt(settingsProcessorLimitField.getText());
+            pLimit = Integer.parseInt(settingsProcessorLimitField.getText());
         } catch(NumberFormatException e) {
             settingsProcessorLimitField.setText("Not valid.");
             return;
@@ -1882,7 +1892,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             return;
         }
         // Only got here if we didn't return false -  todo: assign the max processor limit on model
-        
+        //update
+        updateProcessorsToBeUsed(pLimit);
     }
     // Set on hover data stack pane class
     class HoveredThresholdNode extends StackPane {

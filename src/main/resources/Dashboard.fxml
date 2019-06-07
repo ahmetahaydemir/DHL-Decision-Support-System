@@ -378,9 +378,9 @@
                <JFXListView fx:id="settingsConnectedUsers" style="-fx-background-color: efda7f;" stylesheets="@homepage.css" GridPane.columnSpan="9" GridPane.rowIndex="13" GridPane.rowSpan="4" />
                     <JFXButton fx:id="settingsSavePreferencesButton" buttonType="RAISED" layoutX="585.0" layoutY="438.0" onAction="#SavePreferenceOnJson" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Save Preferences" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER" />
                <JFXButton fx:id="settingsRefreshGMapsID" buttonType="RAISED" layoutX="585.0" layoutY="315.0" onAction="#RefreshGMapsKey" prefHeight="31.0" prefWidth="421.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Refresh GMaps Key" textAlignment="CENTER" GridPane.columnIndex="5" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="9" GridPane.rowSpan="2" GridPane.valignment="CENTER" />
-               <Text fx:id="settingsProcessorLimitText" boundsType="LOGICAL_VERTICAL_CENTER" layoutX="75.0" layoutY="129.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Processor Limit :" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
+               <Text fx:id="settingsProcessorLimitText" boundsType="LOGICAL_VERTICAL_CENTER" layoutX="75.0" layoutY="129.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Processor Limit (0 to use all):" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
                   <font>
-                     <Font size="21.0" />
+                     <Font size="15.0" />
                   </font>
                   <GridPane.margin>
                      <Insets left="20.0" />
