@@ -148,7 +148,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private JFXTimePicker settingsTimePicker;
     @FXML
-    private JFXTextField settingsGMapsTextField;
+    private JFXTextField settingsGMapsTextField,settingsProcessorLimitField;
     @FXML
     private JFXToggleButton toggleChartNodes,toggleAxisAnimations;
     @FXML
@@ -1866,6 +1866,23 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             xAxisAreaChart.setAnimated(false);
             yAxisAreaChart.setAnimated(false);
         }
+    }
+    // Processor Limit Set in Settings
+    @FXML
+    private void ProcessorLimitSet(ActionEvent event){
+        System.out.println("Processor Limit set call.");
+        //todo: numeric input check & validate and whether the input limit is available in the current device that will run
+        try {
+            Integer.parseInt(settingsProcessorLimitField.getText());
+        } catch(NumberFormatException e) {
+            settingsProcessorLimitField.setText("Not valid.");
+            return;
+        } catch(NullPointerException e) {
+            settingsProcessorLimitField.setText("Null");
+            return;
+        }
+        // Only got here if we didn't return false -  todo: assign the max processor limit on model
+        
     }
     // Set on hover data stack pane class
     class HoveredThresholdNode extends StackPane {
