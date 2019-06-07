@@ -382,18 +382,15 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     public void ElitismToggleAction(ActionEvent actionEvent) {
         //update the mainModel heuristic and play sound:
         playToggleSound();
+        //update the line:
+        tools.updateMainModelConfLine(confDir, 13, solveToggleElitism.isSelected() ? "1" : "0");
     }
 
     public void S3PLToggleAction(ActionEvent actionEvent) {
         //overwrite mainmodel.txt and play sound:
         playToggleSound();
-        //read mainmodel:
-        String dir = u.readContents(confDir);
-        String[] contents = u.readContents(dir).split("\n");
         //change the S3PL row accordingly::
-        contents[11] = solveToggle3PL.isArmed() ? "0" : "1";
-        //overwrite
-        u.writeToFile(dir, contents);
+        tools.updateMainModelConfLine(confDir, 11, solveToggle3PL.isSelected() ? "0" : "1");
     }
 
     private void playToggleSound() {
@@ -403,14 +400,89 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     public void StopsToggleAction(ActionEvent actionEvent) {
         //play the sound and make updates accordingly:
         playToggleSound();
+        //this might change
     }
 
     public void TruncatedButtonAction(ActionEvent actionEvent) {
         //idk how to handle this, why on hell did we add this in the first place
+        playButtonSound();
+        //get the current selection (survivor or offspring)
+        int index = getCurrentSelection();
+        //if it's none, do nothing
+        if(index < 0) return;
+        else if(index == 1) {
+            //survivor
+            tools.updateMainModelConfLine(confDir, 14, getCurrentSelector());
+        } else if(index == 2) {
+            //offspring
+            tools.updateMainModelConfLine(confDir, 15, getCurrentSelector());
+        }
+    }
+
+    private String getCurrentSelector() {
+        //0 if none, 1 if truncated, 2 if tournament
+        if(solveToggleTruncated.isSelected()) return "1";
+        else if(solveToggleTournament.isSelected()) return "2";
+        return "-1";
+    }
+
+    private int getCurrentSelection() {
+        //return 1 if survivor is selected, 2 if offspring, -1 if none:
+        if(solveToggleSurvivor.isSelected()) return 1;
+        else if(solveToggleOffspring.isSelected()) return 2;
+        return -1;
     }
 
     public void TournamentButtonAction(ActionEvent actionEvent) {
-        //this one too fuck
+        //lazyy, call the truncated:
+        TruncatedButtonAction(new ActionEvent());
+    }
+
+    private void playButtonSound() {
+        SingletonAppManager.getInstance().PlayButtonClickSound(7);
+    }
+
+    public void SurvivorButtonAction(ActionEvent actionEvent) {
+        playButtonSound();
+        //only read and update the selectors accordingly::
+        String currentSelector = tools.readMainModelConfLine(confDir, 14);
+        //update:
+        updateCurrentSelector(Integer.parseInt(currentSelector));
+    }
+
+    private void updateCurrentSelector(int index) {
+        solveToggleTruncated.setSelected(false);
+        solveToggleTournament.setSelected(false);
+        if(index == 1) {
+            //select only truncated:
+            solveToggleTruncated.setSelected(true);
+        } else if(index == 2) {
+            //select only tournament:
+            solveToggleTournament.setSelected(true);
+        }
+    }
+
+    private void initSolveTab() {
+        //select none of the toggle-d selectors:
+        solveToggleTournament.setSelected(false);
+        solveToggleTruncated.setSelected(false);
+        solveToggleOffspring.setSelected(false);
+        solveToggleSurvivor.setSelected(false);
+        //update the S3PL, Elitism and stops accordingly::
+        boolean s3PLAllowed = tools.readMainModelConfLine(confDir, 11).compareTo("1") != 0;
+        boolean hasElitism = tools.readMainModelConfLine(confDir, 13).compareTo("1") == 0;
+        //MR stops here::::::::
+        //update:
+        solveToggle3PL.setSelected(s3PLAllowed);
+        solveToggleElitism.setSelected(hasElitism);
+    }
+
+    public void OffspringButtonAction(ActionEvent actionEvent) {
+        playButtonSound();
+        //only read and update the selectors accordingly::
+        String currentSelector = tools.readMainModelConfLine(confDir, 15);
+        //update:
+        updateCurrentSelector(Integer.parseInt(currentSelector));
     }
 
     //endregion
@@ -483,6 +555,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         System.out.println("Home page initialized for the function event.");
         //initialize network
         initializeNetwork();
+        //initialize solve tab:
+        initSolveTab();
         utilCall=new UtilityFunctions();
         SingletonAppManager.getInstance().appUtilCall = utilCall;
         // Media Player related caching
@@ -1619,28 +1693,37 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     }
     @FXML
     private void SolveHeuristicStop(){
+        //Kinda fucked up here with tries and catches, but was worth it, no more exception messages fam
         System.out.println("Heuristic stop button is pressed. Solve Heuristic Stop method called");
         int execSize = SingletonAppManager.getInstance().appThreadList.size();
         if (SingletonAppManager.getInstance().appThreadList !=null){
-            for (ExecutorService exec: SingletonAppManager.getInstance().appThreadList) {
-                try {
-                    exec.shutdownNow();
-                }catch (Exception e){
-
+            try {
+                for (ExecutorService exec: SingletonAppManager.getInstance().appThreadList) {
+                    try {
+                        exec.shutdownNow();
+                    }catch (Exception e){
+                        //why are we still here
+                    }
                 }
+            } catch (Exception e){
+                //just to suffer
             }
-            for (ExecutorService exec: SingletonAppManager.getInstance().appThreadList) {
-                try {
-                    exec.awaitTermination(1, TimeUnit.SECONDS);
-                }catch (Exception e){
-
+            try {
+                for (ExecutorService exec: SingletonAppManager.getInstance().appThreadList) {
+                    try {
+                        exec.awaitTermination(1, TimeUnit.SECONDS);
+                    }catch (Exception e){
+                        //Every night, I can feel my leg... and my arm... even my fingers
+                    }
                 }
+            } catch (Exception e){
+                //The body I've lost... the comrades I've lost...
             }
         }
         try {
             Thread.sleep(execSize*10);
         }catch (Exception e){
-
+            //won't stop hurting...It's like they're all still there. You feel it, too, don't you?
         }
         SingletonAppManager.getInstance().executorService = Executors.newSingleThreadExecutor();
         if (analyzeChartTickUpdate.getStatus() == Animation.Status.RUNNING){

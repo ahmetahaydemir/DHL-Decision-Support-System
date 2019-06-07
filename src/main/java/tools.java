@@ -759,4 +759,18 @@ public class tools {
 		for(int i = 0; i<indecies.length; i++) ret.add(mainModel.getByOrderIndex(indecies[i]));
 		return ret;
 	}
+
+	public static void updateMainModelConfLine(String confDir, int line, String update) {
+		util u = new util();
+		String mainModelDir = u.readContents(confDir);
+		String[] mainModelContents = u.readContents(mainModelDir).split("\n");
+		//update:
+		mainModelContents[line] = update;
+		//overwrite:
+		u.writeToFile(mainModelDir, mainModelContents);
+	}
+
+	public static String readMainModelConfLine(String confDir, int line) {
+		return new util().readContents(new util().readContents(confDir)).split("\n")[line];
+	}
 }

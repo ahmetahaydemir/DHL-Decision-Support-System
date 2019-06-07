@@ -63,7 +63,13 @@ public class util {
     	ret.setHeuristicsConfiguration(readHeuristicsConfiguration(dirs[9], sep));
     	//distanceMatrix
     	ret.setDistanceMatrix(readDistanceMatrix(dirs[10], sep, ret));
-    	//actions
+		//elitism
+		ret.setElitism(dirs[13].compareTo("1") == 0);
+		//survivor type:
+		ret.setSurvivorType(Integer.parseInt(dirs[14]));
+		//offspring type:
+		ret.setOffspringType(Integer.parseInt(dirs[15]));
+		//actions
     	ret.setActions(new ArrayList<Action>());
     	//clusterSize
     	ret.setClusterSize();

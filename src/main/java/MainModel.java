@@ -18,6 +18,9 @@
  * 10: distanceMatrixDir *
  * 11: 1 to make 3PLTR illegal, anything else for otherwise
  * 12: 1 to make Mr across countries illegal, anything else for otherwise
+ * 13: 1 to enable elitism
+ * 14: 0 for no change, 1 to enable truncated, 2 to enable tournament (for survivor)
+ * 15: 0 for no change, 1 to enable truncated, 2 to enable tournament (for offspring)
  *
  * @ST
  * @version 1.00 2019/2/10
@@ -41,10 +44,10 @@ public class MainModel {
 
 	double[][] distanceMatrix;
 	Date decisionDay;
-	int clusterSize;
+	int clusterSize, survivorType, offspringType;
 	int[] xdcIndecies;
 	HashSet<Integer> xdcDirectIds;
-	boolean no3PLTR, noCrossMr;
+	boolean no3PLTR, noCrossMr, elitism;
 	ArrayList<boolean[][]> feasibleOptions;
 
 	int iterationCount = 0;
@@ -58,7 +61,8 @@ public class MainModel {
 					 ArrayList<Crossdock> crossdocks, ArrayList<Action> actions, Cost costs,
 					 HistoryModel history, ModelConfiguration modelConfig, HeuristicsConfiguration heuConfig,
 					 double[][] distanceMatrix, Date decisionDay, int clusterSize, HashSet<Integer> xdcDirectIds,
-					 int[] xdcIndecies, ArrayList<boolean[][]> feasibleOptions, boolean no3PLTR, boolean noCrossMr) {
+					 int[] xdcIndecies, ArrayList<boolean[][]> feasibleOptions, boolean no3PLTR, boolean noCrossMr,
+					 boolean elitism, int survivorType, int offspringType) {
 		this.orders = new ArrayList<Order>(orders);
 		this.customers = new ArrayList<Customer>(customers);
 		this.suppliers = new ArrayList<Supplier>(suppliers);
@@ -81,12 +85,15 @@ public class MainModel {
 		this.feasibleOptions = new ArrayList<boolean[][]>(feasibleOptions);
 		this.no3PLTR = no3PLTR;
 		this.noCrossMr = noCrossMr;
+		this.elitism = elitism;
+		this.survivorType = survivorType;
+		this.offspringType = offspringType;
 	}
 
 	public MainModel clone() {
 		return new MainModel(orders, customers, suppliers, crossdocks, actions, costs, history, modelConfig, heuConfig,
 				distanceMatrix, decisionDay, clusterSize, xdcDirectIds, xdcIndecies, feasibleOptions,
-				no3PLTR, noCrossMr);
+				no3PLTR, noCrossMr, elitism, survivorType, offspringType);
 	}
 
 	public String getCostName(String supCode) {
@@ -137,6 +144,18 @@ public class MainModel {
 
 	public void setNoCrossMr(boolean noCrossMr) {
 		this.noCrossMr = noCrossMr;
+	}
+
+	public void setSurvivorType(int survivorType) {
+		this.survivorType = survivorType;
+	}
+
+	public void setOffspringType(int offspringType) {
+		this.offspringType = offspringType;
+	}
+
+	public void setElitism(boolean elitism) {
+		this.elitism = elitism;
 	}
 
 	public void setNo3PLTR(boolean no3PLTR) {

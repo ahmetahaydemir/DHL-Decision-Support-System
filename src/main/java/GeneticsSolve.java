@@ -5,24 +5,7 @@
  * @ST
  * @version 1.00 2019/2/10
  */
-import io.jenetics.Phenotype;
-import io.jenetics.Genotype;
-import io.jenetics.IntegerGene;
-import io.jenetics.EnumGene;
-import io.jenetics.IntegerChromosome;
-import io.jenetics.PermutationChromosome;
-import io.jenetics.SwapMutator;
-import io.jenetics.PartiallyMatchedCrossover;
-import io.jenetics.Optimize;
-import io.jenetics.RouletteWheelSelector;
-import io.jenetics.EliteSelector;
-import io.jenetics.Selector;
-import io.jenetics.Mutator;
-import io.jenetics.GaussianMutator;
-import io.jenetics.MultiPointCrossover;
-import io.jenetics.LineCrossover;
-import io.jenetics.TournamentSelector;
-import io.jenetics.LinearRankSelector;
+import io.jenetics.*;
 import io.jenetics.util.Factory;
 import io.jenetics.engine.EvolutionResult;
 import io.jenetics.engine.Engine;
@@ -39,9 +22,6 @@ import java.util.List;
 import java.util.Arrays;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
-
-import io.jenetics.DoubleGene;//delet this
-import io.jenetics.DoubleChromosome;//delet this
 
 //import java.util.Arrays;
 import java.util.concurrent.Callable;
@@ -102,8 +82,8 @@ public class GeneticsSolve {
 			exec.shutdownNow();
 			SingletonAppManager.getInstance().appThreadList.remove(exec);
 		} catch(Exception e) {
-			LG.writeToConsole("Error in solveClusterImpr; " + e.toString());
-			e.printStackTrace();
+//			LG.writeToConsole("Error in solveClusterImpr; " + e.toString());
+//			e.printStackTrace();
 		}
 		return ret;
 	}
@@ -132,14 +112,23 @@ public class GeneticsSolve {
 		Factory<Genotype<IntegerGene>> gt =
 				Genotype.of(IntegerChromosome.of(0, xdcCount, ords.size()));
 
+		//survivor selector::
+		Selector<IntegerGene, Double> survivorSelector = (mm.survivorType == 0 ? new RouletteWheelSelector<>() : mm.survivorType == 1 ? new TruncationSelector<>(pop/4) : new TournamentSelector<>());
+		//apply the elitism:
+		survivorSelector = mm.elitism ? new EliteSelector<>(2, survivorSelector) : survivorSelector;
+
+		//offspring
+		Selector<IntegerGene, Double> offspringSelector = (mm.offspringType == 0 ? new LinearRankSelector<>() : mm.offspringType == 1 ? new TruncationSelector<>(pop/2) : new TournamentSelector<>());
+
 		Engine<IntegerGene, Double> engine = Engine
 				.builder(p::clusterActionsForGivenFunctionsDouble, gt)
 				.alterers(
 						new MultiPointCrossover<>(co),
 						new Mutator<>(mut)
 				)
-				.offspringSelector(new LinearRankSelector<>())
+				.offspringSelector(offspringSelector)
 				.offspringFraction(0.6)
+				.survivorsSelector(survivorSelector)
 				.optimize(Optimize.MINIMUM)
 				.populationSize(pop)
 				.executor(exec)

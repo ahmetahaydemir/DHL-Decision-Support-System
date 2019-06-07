@@ -288,8 +288,8 @@ public class Problem {
 			}
 			exec.shutdownNow();
 		} catch(Exception e) {
-			LG.writeToConsole("Error in concurrency... " + e.toString());
-			e.printStackTrace();
+//			LG.writeToConsole("Error in concurrency... " + e.toString());
+//			e.printStackTrace();
 		}
 		if(isMainCluster) mm.updateBestBound(ret);
 		return ret;
