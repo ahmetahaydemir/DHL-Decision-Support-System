@@ -105,9 +105,11 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private TextArea solveRunDescription;
     @FXML
+    private JFXTextField solveStoppageTextField;
+    @FXML
     JFXListView<Label> solvePresetList;
     @FXML
-    ToggleButton solveToggleTruncated,solveToggleTournament,solveToggleSurvivor,solveToggleOffspring, solveToggle2Stops,solveToggle3Stops,solveToggle4Stops;
+    ToggleButton solveToggleTruncated,solveToggleTournament,solveToggleSurvivor,solveToggleOffspring;
     @FXML
     JFXToggleButton solveToggleElitism, solveToggle3PL, solveToggleStoppage;
     @FXML
@@ -115,7 +117,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private Text solvePresetText,solveGeneticAlgoSelectionText,solveCrossoverText,solveMutationText,solvePopulationText,solveIterationText,solveRuntimeText;
     @FXML
-    private JFXButton solveHyperParameterButton,solveRunButton,solveStopButton;
+    private JFXButton solveHyperParameterButton,solveRunButton,solveStopButton, solveStoppageSetButton;
     @FXML
     private JFXSlider solvePresetSliderCrossover,solvePresetSliderMutation,solvePresetSliderPopulation, solvePresetSliderIterationLimit,solvePresetSliderRuntimeLimit,
             solvePresetSliderCrossoverMR,solvePresetSliderMutationMR,solvePresetSliderPopulationMR, solvePresetSliderIterationLimitMR,solvePresetSliderRuntimeLimitMR,
@@ -666,14 +668,6 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         solveToggleSurvivor.setToggleGroup(group2);
         solveToggleOffspring.setToggleGroup(group2);
         segmentedSolveButtons2.setToggleGroup(group2);
-        //
-        SegmentedButton segmentedSolveButtons3 = new SegmentedButton(solveToggle2Stops,solveToggle3Stops,solveToggle4Stops);
-        segmentedSolveButtons3.getStyleClass().add(SegmentedButton.STYLE_CLASS_DARK);
-        ToggleGroup group3 = new ToggleGroup();
-        solveToggle2Stops.setToggleGroup(group3);
-        solveToggle3Stops.setToggleGroup(group3);
-        solveToggle4Stops.setToggleGroup(group3);
-        segmentedSolveButtons3.setToggleGroup(group3);
         //
         solvePresetList.getItems().add(new Label("Rapid"));
         solvePresetList.getItems().add(new Label("Conventional"));

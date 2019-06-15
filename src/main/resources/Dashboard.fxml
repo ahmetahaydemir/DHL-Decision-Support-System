@@ -388,14 +388,13 @@
                </Text>
                <JFXTextField fx:id="settingsProcessorLimitField" alignment="CENTER" promptText="8" text="8" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
                   <GridPane.margin>
-                     <Insets bottom="10.0" left="60.0" right="120.0" />
+                     <Insets bottom="10.0" left="70.0" right="120.0" />
                   </GridPane.margin>
                </JFXTextField>
-               <JFXButton fx:id="settingsProcessorLimitButton" buttonType="RAISED" layoutX="585.0" layoutY="361.0" onAction="#ProcessorLimitSet" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
+               <JFXButton fx:id="settingsProcessorLimitButton1" buttonType="RAISED" layoutX="395.0" layoutY="361.0" onAction="#ProcessorLimitSet" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.rowSpan="3" GridPane.valignment="CENTER">
                   <GridPane.margin>
-                     <Insets left="210.0" />
-                  </GridPane.margin>
-               </JFXButton>
+                     <Insets left="125.0" />
+                  </GridPane.margin></JFXButton>
                 </children>
             </GridPane>
             <AreaChart fx:id="areaChartAnalyze" alternativeColumnFillVisible="true" animated="false" disable="true" legendVisible="false" opacity="0.0" prefHeight="619.0" prefWidth="1079.0" stylesheets="@formStyle.css" title="Runtime Performance Visualizer">
@@ -537,12 +536,12 @@
                             <Insets left="-20.0" right="60.0" top="10.0" />
                         </GridPane.margin>
                     </ToggleButton>
-                    <ToggleButton fx:id="solveToggleSurvivor" onAction="#SurvivorButtonAction" layoutX="179.0" layoutY="336.0" mnemonicParsing="false" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Survivor" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                    <ToggleButton fx:id="solveToggleSurvivor" layoutX="179.0" layoutY="336.0" mnemonicParsing="false" onAction="#SurvivorButtonAction" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Survivor" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                         <GridPane.margin>
                             <Insets left="-20.0" right="60.0" top="25.0" />
                         </GridPane.margin>
                     </ToggleButton>
-                    <ToggleButton fx:id="solveToggleOffspring" onAction="#OffspringButtonAction" mnemonicParsing="false" prefWidth="110.0" stylesheets="@toggleButton.css" text="Offspring" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                    <ToggleButton fx:id="solveToggleOffspring" mnemonicParsing="false" onAction="#OffspringButtonAction" prefWidth="110.0" stylesheets="@toggleButton.css" text="Offspring" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                         <GridPane.margin>
                             <Insets top="25.0" />
                         </GridPane.margin>
@@ -651,21 +650,16 @@
                             <Insets />
                         </GridPane.margin>
                     </Line>
-                    <ToggleButton fx:id="solveToggle2Stops" layoutX="817.0" layoutY="97.0" mnemonicParsing="false" prefWidth="90.0" stylesheets="@toggleButton.css" text="2 Stops" textAlignment="CENTER" GridPane.columnIndex="8" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
-                        <GridPane.margin>
-                            <Insets left="80.0" top="40.0" />
-                        </GridPane.margin>
-                    </ToggleButton>
-                    <ToggleButton fx:id="solveToggle3Stops" layoutX="821.0" layoutY="191.0" mnemonicParsing="false" prefWidth="90.0" selected="true" stylesheets="@toggleButton.css" text="3 Stops" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
-                        <GridPane.margin>
-                            <Insets left="50.0" top="40.0" />
-                        </GridPane.margin>
-                    </ToggleButton>
-                    <ToggleButton fx:id="solveToggle4Stops" layoutX="891.0" layoutY="191.0" mnemonicParsing="false" prefWidth="90.0" stylesheets="@toggleButton.css" text="4 Stops" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="CENTER">
-                        <GridPane.margin>
-                            <Insets left="20.0" top="40.0" />
-                        </GridPane.margin>
-                    </ToggleButton>
+               <JFXTextField fx:id="solveStoppageTextField" alignment="CENTER" promptText="Max Stop Count" GridPane.columnIndex="9" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                  <GridPane.margin>
+                     <Insets bottom="20.0" right="-50.0" />
+                  </GridPane.margin>
+               </JFXTextField>
+               <JFXButton fx:id="solveStoppageSetButton" buttonType="RAISED" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                  <GridPane.margin>
+                     <Insets bottom="10.0" left="120.0" />
+                  </GridPane.margin>
+               </JFXButton>
                     <JFXDatePicker fx:id="solveDatePicker" prefHeight="50.0" promptText="Current date of the run" showWeekNumbers="true" GridPane.columnIndex="4" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                         <GridPane.margin>
                             <Insets />
