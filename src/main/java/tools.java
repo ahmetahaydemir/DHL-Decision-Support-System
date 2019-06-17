@@ -770,7 +770,21 @@ public class tools {
 		u.writeToFile(mainModelDir, mainModelContents);
 	}
 
+	public static void updateModelConfLine(String confDir, int line, String update) {
+		util u = new util();
+		String mainModelDir = u.readContents(confDir);
+		String[] mainModelContents = u.readContents(mainModelDir).split("\n");
+		String modelConfDir = mainModelContents[8];
+		String[] modelConfContents = u.readContents(modelConfDir).split("\n");
+		modelConfContents[line] = modelConfContents[line].split(",")[0] + "," + update;
+		u.writeToFile(modelConfDir, modelConfContents);
+	}
+
 	public static String readMainModelConfLine(String confDir, int line) {
 		return new util().readContents(new util().readContents(confDir)).split("\n")[line];
+	}
+
+	public static String readModelConfLine(String confDir, int line) {
+		return new util().readContents(new util().readContents(new util().readContents(confDir)).split("\n")[8]).split("\n")[line].split(",")[1];
 	}
 }

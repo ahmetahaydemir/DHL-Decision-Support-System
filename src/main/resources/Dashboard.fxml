@@ -655,7 +655,7 @@
                      <Insets bottom="20.0" right="-50.0" />
                   </GridPane.margin>
                </JFXTextField>
-               <JFXButton fx:id="solveStoppageSetButton" buttonType="RAISED" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+               <JFXButton fx:id="solveStoppageSetButton" onAction="#SolveStoppageButtonAction"  buttonType="RAISED" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER">
                   <GridPane.margin>
                      <Insets bottom="10.0" left="120.0" />
                   </GridPane.margin>

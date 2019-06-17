@@ -403,6 +403,16 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         //play the sound and make updates accordingly:
         playToggleSound();
         //this might change
+        boolean isEnabled = solveToggleStoppage.isSelected();
+        solveStoppageTextField.setDisable(!isEnabled);
+        solveStoppageSetButton.setDisable(!isEnabled);
+        //if enabled::
+        if(isEnabled) {
+            //write the text field value into the mainmodel::
+            tools.updateModelConfLine(confDir, 6, solveStoppageTextField.getText());
+        } else {
+            tools.updateModelConfLine(confDir, 6, "10000");
+        }
     }
 
     public void TruncatedButtonAction(ActionEvent actionEvent) {
@@ -473,10 +483,18 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         //update the S3PL, Elitism and stops accordingly::
         boolean s3PLAllowed = tools.readMainModelConfLine(confDir, 11).compareTo("1") != 0;
         boolean hasElitism = tools.readMainModelConfLine(confDir, 13).compareTo("1") == 0;
+        boolean hasStops = tools.readModelConfLine(confDir, 6).compareTo("10000") != 0;
         //MR stops here::::::::
         //update:
         solveToggle3PL.setSelected(s3PLAllowed);
         solveToggleElitism.setSelected(hasElitism);
+        solveToggleStoppage.setSelected(hasStops);
+        if(hasStops){
+            solveStoppageTextField.setText(tools.readModelConfLine(confDir, 6));
+        }else{
+            solveStoppageTextField.setDisable(hasStops);
+            solveStoppageSetButton.setDisable(hasStops);
+        }
     }
 
     public void OffspringButtonAction(ActionEvent actionEvent) {
@@ -1868,6 +1886,16 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         } else {
             xAxisAreaChart.setAnimated(false);
             yAxisAreaChart.setAnimated(false);
+        }
+    }
+    //
+    @FXML
+    private void SolveStoppageButtonAction(ActionEvent event){
+        System.out.println("Stoppage set");
+        try{
+            tools.updateModelConfLine(confDir, 6, Integer.parseInt(solveStoppageTextField.getText())+"");
+        }catch (Exception e){
+            System.out.println("Input is invalid.");
         }
     }
     // Processor Limit Set in Settings
