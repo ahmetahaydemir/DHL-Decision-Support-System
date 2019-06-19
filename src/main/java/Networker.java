@@ -146,7 +146,6 @@ public class Networker {
 		idleClients.remove(index);
 		busyClients.add(index);
 		//(Should have done ideally) check if files have been modified since the start:
-		//THIS IS NOT DONEEEEEEEEEEEEEEEEEEEEEEEE
 		String cmd = "SOLVE " + mainClusterIndex;
 		for(int i = 0; i<orders.size(); i++) cmd += " " + orders.get(i).orderIndex;
 		//send the command:
