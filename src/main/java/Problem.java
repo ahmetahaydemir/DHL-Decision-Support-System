@@ -440,6 +440,7 @@ public class Problem {
 		double tv, tw, v, w, chw, ret = 0; //tl, l;
 		int i = 0, stops = 0, mstops, max = orders.size();
 		String costForMr = orders.get(0).costName;
+//		String costForMr = mm.costs.getCountry(orders.get(0));
 		//Order curr;
 		tv = mm.modelConfig.trMrV;
 		tw = mm.modelConfig.trMrW;
@@ -528,7 +529,7 @@ public class Problem {
 	public double buildActionsXDC() {
 		double tv, tw, v, w, chw, ret = 0; //tl, l;
 		int i = 0, max = orders.size(), stops = 0, mstops; // ts, s = 0;
-		String costForMr = orders.get(0).costName;
+		String xdcCountry = mm.crossdocks.get(xdcIndex).country;
 		//Order curr;
 		tv = mm.crossdocks.get(xdcIndex).v;
 		tw = mm.crossdocks.get(xdcIndex).w;
@@ -543,7 +544,7 @@ public class Problem {
 		chw = 0;
 		//curr = orders.get(i);
 		while(v + orders.get(i).volume < tv && w + orders.get(i).weight < tw) { //&& l + curr.ldm < tl) {
-			if(noCrossMr && orders.get(i).costName.compareTo(costForMr) != 0) {
+			if(noCrossMr && orders.get(i).costName.compareTo(xdcCountry) != 0) {
 				ret += mm.collectionCost(orders.get(i).chw, orders.get(i).zipcode, xdcIndex);
 			} else {
 				v += orders.get(i).volume;
@@ -576,7 +577,7 @@ public class Problem {
 		ArrayList<Action> ret = new ArrayList<Action>();
 		double tv, tw, v, w, chw; //tl, l;
 		int i = 0, max = orders.size(), stops = 0, mstops; // ts, s = 0;
-		String costForMr = orders.get(0).costName;
+		String xdcCountry = mm.crossdocks.get(xdcIndex).country;
 		//Order curr;
 		tv = mm.crossdocks.get(xdcIndex).v;
 		tw = mm.crossdocks.get(xdcIndex).w;
@@ -591,7 +592,7 @@ public class Problem {
 		chw = 0;
 		//curr = orders.get(i);
 		while(v + orders.get(i).volume < tv && w + orders.get(i).weight < tw) { //&& l + curr.ldm < tl) {
-			if(noCrossMr && orders.get(i).costName.compareTo(costForMr) != 0) {
+			if(noCrossMr && orders.get(i).costName.compareTo(xdcCountry) != 0) {
 				ret.add(new Action(0, mm.collectionCost(orders.get(i).chw, orders.get(i).zipcode, xdcIndex), mm.decisionDay, orders.get(i), xdcIndex));
 			} else {
 				v += orders.get(i).volume;

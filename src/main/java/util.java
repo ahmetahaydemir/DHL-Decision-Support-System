@@ -36,7 +36,9 @@ public class util {
     	//directories
     	String[] dirs = readContents(dir).split("\n");
     	//no3PLTR
-    	ret.setNo3PLTR(dirs[12].compareTo("1") == 0);
+    	ret.setNo3PLTR(dirs[11].compareTo("1") == 0);
+    	//no cross countries
+		ret.setNoCrossMr(dirs[12].compareTo("1") == 0);
     	//decisionDay
     	ret.setDecisionDay(tools.strDate(dirs[0]));
     	//seperator
@@ -374,16 +376,17 @@ public class util {
     		Crossdock curr = new Crossdock(i - 1);
     		String[] c = f[i].split(del);
     		curr.setName(c[0]);
-    		curr.setCoordinates(c[1] + "," + c[2]);
-    		curr.setRates(readRateCard(c[3], del, i));
-    		curr.setLeadTimes(readColumnToIntArray(c[4], del, 1, true));
+    		curr.setCountry(c[1]);
+    		curr.setCoordinates(c[2] + "," + c[3]);
+    		curr.setRates(readRateCard(c[4], del, i));
+    		curr.setLeadTimes(readColumnToIntArray(c[5], del, 1, true));
     		curr.setUniqueId(uniqueStart + i - 1);
-    		curr.setLimits(Double.parseDouble(c[5]),
-    			Double.parseDouble(c[6]), Double.parseDouble(c[7]),
-    			Double.parseDouble(c[8]), 0);
-    		curr.setLimitsTR(Double.parseDouble(c[9]),
-    			Double.parseDouble(c[10]), Double.parseDouble(c[11]),
-    			Double.parseDouble(c[12]));
+    		curr.setLimits(Double.parseDouble(c[6]),
+    			Double.parseDouble(c[7]), Double.parseDouble(c[8]),
+    			Double.parseDouble(c[9]), 0);
+    		curr.setLimitsTR(Double.parseDouble(c[10]),
+    			Double.parseDouble(c[11]), Double.parseDouble(c[12]),
+    			Double.parseDouble(c[13]));
     		ret.add(curr.clone());
     	}
     	return ret;

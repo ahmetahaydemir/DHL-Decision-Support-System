@@ -523,9 +523,20 @@
                             <Font size="19.0" />
                         </font>
                         <GridPane.margin>
-                            <Insets top="40.0" />
+                            <Insets top="25.0" />
                         </GridPane.margin>
                     </JFXToggleButton>
+               <JFXToggleButton fx:id="solveToggleMRAcross" layoutX="651.0" layoutY="197.0" onAction="#SolveMRToggle" selected="true" size="9.0" text="MR Across Countries" textAlignment="CENTER" GridPane.columnIndex="7" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+                  <font>
+                     <Font size="19.0" />
+                  </font>
+                  <GridPane.margin>
+                     <Insets top="-10.0" />
+                  </GridPane.margin>
+                  <padding>
+                     <Insets right="-50.0" />
+                  </padding>
+               </JFXToggleButton>
                     <ToggleButton fx:id="solveToggleTruncated" mnemonicParsing="false" onAction="#TruncatedButtonAction" prefWidth="110.0" selected="true" stylesheets="@toggleButton.css" text="Truncated" textAlignment="CENTER" GridPane.columnIndex="10" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                         <GridPane.margin>
                             <Insets top="10.0" />
@@ -655,7 +666,7 @@
                      <Insets bottom="20.0" right="-50.0" />
                   </GridPane.margin>
                </JFXTextField>
-               <JFXButton fx:id="solveStoppageSetButton" onAction="#SolveStoppageButtonAction"  buttonType="RAISED" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+               <JFXButton fx:id="solveStoppageSetButton" buttonType="RAISED" onAction="#SolveStoppageButtonAction" prefHeight="31.0" prefWidth="80.0" ripplerFill="#fffdfd" style="-fx-background-color: #77c2bb;" text="Set" textAlignment="CENTER" GridPane.columnIndex="9" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.rowSpan="2" GridPane.valignment="CENTER">
                   <GridPane.margin>
                      <Insets bottom="10.0" left="120.0" />
                   </GridPane.margin>

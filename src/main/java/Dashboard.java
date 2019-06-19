@@ -111,7 +111,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     ToggleButton solveToggleTruncated,solveToggleTournament,solveToggleSurvivor,solveToggleOffspring;
     @FXML
-    JFXToggleButton solveToggleElitism, solveToggle3PL, solveToggleStoppage;
+    JFXToggleButton solveToggleElitism, solveToggle3PL, solveToggleStoppage, solveToggleMRAcross;
     @FXML
     JFXDatePicker solveDatePicker;
     @FXML
@@ -484,6 +484,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         boolean s3PLAllowed = tools.readMainModelConfLine(confDir, 11).compareTo("1") != 0;
         boolean hasElitism = tools.readMainModelConfLine(confDir, 13).compareTo("1") == 0;
         boolean hasStops = tools.readModelConfLine(confDir, 6).compareTo("10000") != 0;
+        boolean isMrIllegal = tools.readMainModelConfLine(confDir, 12).compareTo("1") == 0;
         //MR stops here::::::::
         //update:
         solveToggle3PL.setSelected(s3PLAllowed);
@@ -495,6 +496,8 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             solveStoppageTextField.setDisable(hasStops);
             solveStoppageSetButton.setDisable(hasStops);
         }
+        //mr across countries:
+        solveToggleMRAcross.setSelected(!isMrIllegal);
     }
 
     public void OffspringButtonAction(ActionEvent actionEvent) {
@@ -508,7 +511,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     //endregion
     //region For Data Tree Table
     public enum SupplierHeaders{
-        SupplierName,SupplierCode,ZipCode,Longitude,Latitude
+        SupplierName,SupplierCode,ZipCode,Longitude,Latitude,CostName
     }
     public enum CustomerHeaders{
         CustomerName,Longitude,Latitude
@@ -517,7 +520,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         OrderCode,SupplierCode,CustomerName,ZipCode,DeliveryDate,Width,Length,Height,Stackability,Pallets,Weights,LDMRef
     }
     public enum LeadTimesHeaders{
-        LeadtimeToTr
+        CustomerName,LeadTimeToCustomer
     }
     public enum CrossDocksHeaders{
         XDCName,Longitude,Latitude,RateDir,LeadTimesDir,XDCMrWeightCap,XDCMrVolumeCap,XDCMrLdmCap,XDCMrChwCap,TrWeightCap,TrVolumeCap,TrLdmCap,TrChwCap
@@ -564,7 +567,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             UPDATED_CONF_DIR = "temporary_conf.dat", ORIGINAL_CONF_DIR = confDir;
     ReportAction reportAction;
     util u;
-
+    // <?import com.lynden.gmapsfx.*?>
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         u = new util();
@@ -776,7 +779,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
         settingsPane.prefHeightProperty().bind(currentPane.heightProperty());
         settingsPane.prefWidthProperty().bind(currentPane.widthProperty());
         // DHL Key: AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c /// MY key (Kullanırken dikkat) : AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0
-        settingsGMapsTextField.setText("AIzaSyAgxw8GZeD1F2qUJvuHUWfWzHGzi91eO4c");
+        settingsGMapsTextField.setText("AIzaSyA6dU30CdX36B0XEI6drpIIK2pzkBqjwN0");
         //
         updateConnectedUsers();
         //
@@ -1167,6 +1170,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             dataSpreadsheet.getColumns().get(2).setPrefWidth(200);
             dataSpreadsheet.getColumns().get(3).setPrefWidth(200);
             dataSpreadsheet.getColumns().get(4).setPrefWidth(200);
+            dataSpreadsheet.getColumns().get(5).setPrefWidth(150);
             // Close methods
             in.close();
             records.close();
@@ -1375,6 +1379,7 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
             utilCall.AddSpreadsheetPickers(dataSpreadsheet);
             //
             dataSpreadsheet.getColumns().get(0).setPrefWidth(220);
+            dataSpreadsheet.getColumns().get(1).setPrefWidth(220);
             // Close methods
             in.close();
             records.close();
@@ -1869,6 +1874,12 @@ public class Dashboard implements Initializable, MapComponentInitializedListener
     @FXML
     private void SavePreferenceOnJson(ActionEvent event){
         System.out.println("Preferences are saved. Check JSON.");
+    }
+    // Solve allowing MR across countries toggle action
+    @FXML
+    private void SolveMRToggle(ActionEvent event){
+        boolean isIllegal = !solveToggleMRAcross.isSelected();
+        tools.updateMainModelConfLine(confDir, 12, isIllegal ? "1" : "0");
     }
     // Refresh the current GMapsKey and current world map
     @FXML

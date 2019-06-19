@@ -2,7 +2,7 @@
  * @(#)Crossdock.java
  *
  * format:
- * name, coordinates, ratesDir, leadTimesDir, (xdc,tr)(w,v,l,chw,s) utilities
+ * name, country, coordinates, ratesDir, leadTimesDir, (xdc,tr)(w,v,l,chw,s) utilities
  * @ST
  * @version 1.00 2019/2/8
  */
@@ -11,7 +11,7 @@
 public class Crossdock {
 
 	int xdcIndex, uniqueId, s;
-	public String name, coordinates;
+	public String name, coordinates, country;
 	RateCard rates;
 	int[] leadTimes;
 	double w, v, l, chw, wTR, vTR, lTR, chwTR;
@@ -100,4 +100,8 @@ public class Crossdock {
     	leadTimes = new int[lts.length];
     	System.arraycopy(lts, 0, leadTimes, 0, lts.length);
     }
+
+	public void setCountry(String country) {
+		this.country = country;
+	}
 }

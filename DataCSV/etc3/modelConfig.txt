@@ -4,5 +4,5 @@ trTruckLdmCap,8.296
 trTruckCountCap,2
 volumeToChw,333
 ldmToChw,1750
-mrStops,3
+mrStops,4
 leadTimeToTR(3PL and MR),6

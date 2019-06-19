@@ -13,7 +13,7 @@ public class Cost {
 
 	ArrayList<Double> ltlRates, ltlExpRates, ltlMins, ltlExpMins, ftls, ftlExps;
 	ArrayList<distCostI> dcost;
-	ArrayList<String> names;
+	ArrayList<String> names, countries;
 	boolean no3PLTR = false;
 
 	public Cost() {
@@ -25,11 +25,12 @@ public class Cost {
 		ftls = new ArrayList<Double>();
 		ftlExps = new ArrayList<Double>();
 		dcost = new ArrayList<distCostI>();
+		countries = new ArrayList<>();
 	}
 
     public Cost(ArrayList<String> names, ArrayList<Double> ltlRates, ArrayList<Double> ltlExpRates,
     			ArrayList<Double> ltlMins, ArrayList<Double> ltlExpMins, ArrayList<Double> ftls,
-    			ArrayList<Double> ftlExps, ArrayList<distCostI> dcost) {
+    			ArrayList<Double> ftlExps, ArrayList<distCostI> dcost, ArrayList<String> countries) {
     	this.names = new ArrayList<String>(names);
     	this.ltlRates = new ArrayList<Double>(ltlRates);
     	this.ltlExpRates = new ArrayList<Double>(ltlExpRates);
@@ -38,6 +39,7 @@ public class Cost {
     	this.ftls = new ArrayList<Double>(ftls);
     	this.ftlExps = new ArrayList<Double>(ftlExps);
     	this.dcost = new ArrayList<distCostI>(dcost);
+    	this.countries = new ArrayList<>(countries);
     }
     
     public void setNo3PLTR(boolean no3PLTR) {
@@ -45,7 +47,7 @@ public class Cost {
     }
 
     public Cost clone() {
-    	Cost ret = new Cost(names, ltlRates, ltlExpRates, ltlMins, ltlExpMins, ftls, ftlExps, dcost);
+    	Cost ret = new Cost(names, ltlRates, ltlExpRates, ltlMins, ltlExpMins, ftls, ftlExps, dcost, countries);
     	return ret;
     }
 
@@ -77,7 +79,7 @@ public class Cost {
     	ftlExps.add(ftlExp);
     }
 
-    public void addRates(String name, double ltlRate, double ltlExpRate, double ltlMin,
+    public void addRates(String name, String country, double ltlRate, double ltlExpRate, double ltlMin,
     					 double ltlExpMin, double ftl, double ftlExp) {
     	addName(name);
     	addLtlRate(ltlRate);
@@ -86,9 +88,14 @@ public class Cost {
     	addLtlExpMin(ltlExpMin);
     	addFtl(ftl);
     	addFtlExp(ftlExp);
+    	addCountry(country);
     }
 
-    public int getNameInd(String costName) {
+	private void addCountry(String country) {
+		countries.add(country);
+	}
+
+	public int getNameInd(String costName) {
     	return names.indexOf(costName);
     }
 
@@ -142,6 +149,14 @@ public class Cost {
     	distCostI tmp = (dist) -> (dist > kmLimit ? (dist - rateApplyPoint) : 0)*kmRate;
     	dcost.add(tmp);
     }
+
+	public String getCountry(Order order) {
+		return "";
+	}
+
+	public String getCountry(int index) {
+		return countries.get(index);
+	}
 
     interface distCostI {
     	double getCost(double dist);
