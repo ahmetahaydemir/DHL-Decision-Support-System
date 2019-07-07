@@ -23,7 +23,7 @@ public class Crossdock {
     public Crossdock(int xdcIndex, int uniqueId, String name, String coordinates,
     				 RateCard rates, int[] leadTimes, double w,
     				 double v, double l, double chw, int s,
-    				 double wTR, double vTR, double lTR, double chwTR) {
+    				 double wTR, double vTR, double lTR, double chwTR, String country) {
 		this.xdcIndex = xdcIndex;
 		this.uniqueId = uniqueId;
 		this.name = name;
@@ -40,12 +40,13 @@ public class Crossdock {
 		this.vTR = vTR;
 		this.lTR = lTR;
 		this.chwTR = chwTR;
+		this.country = country;
 	}
 
 	public Crossdock clone() {
 		return new Crossdock(xdcIndex, uniqueId, name, coordinates,
 							 rates, leadTimes, w, v, l, chw, s, wTR,
-							 vTR, lTR, chwTR);
+							 vTR, lTR, chwTR, country);
 	}
 	
 	public int getLeadTimeToCustomer(int custIndex) {

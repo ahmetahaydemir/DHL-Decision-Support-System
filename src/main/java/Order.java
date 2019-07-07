@@ -14,10 +14,10 @@ import java.util.Date;
 
 public class Order {
 
-	int supIndex, zipcode, pallets, stackability, orderIndex, customerIndex, costIndex;
+    int supIndex, zipcode, pallets, stackability, orderIndex, customerIndex, costIndex;
 	double width, length, height, weight, volume, ldm, pltr, pltrExp, chw, ldmRef;
 	Date deliveryDate, plannedDate;
-	String supName, customerName, orderCode, supCode, costName;
+	String supName, customerName, orderCode, supCode, costName, costCountry;
 	boolean isExpress;
 
     public Order(int orderIndex) {
@@ -27,7 +27,7 @@ public class Order {
     public Order(int supIndex, int zipcode, int orderIndex, int customerIndex, int costIndex,
     			 double weight, double volume, double ldm, double pltr, double pltrExp,
     			 double chw, Date plannedDate, Date deliveryDate, String supName, String customerName,
-    			 String orderCode, String supCode, String costName, boolean isExpress) {
+    			 String orderCode, String supCode, String costName, String costCountry, boolean isExpress) {
 		//constructor for orderset
 		this.supIndex = supIndex;
 		this.zipcode = zipcode;
@@ -48,13 +48,18 @@ public class Order {
 		this.supCode = supCode;
 		this.costName = costName;
 		this.isExpress = isExpress;
+		this.costCountry = costCountry;
 	}
 
 	public Order clone() {
 		return new Order(supIndex, zipcode, orderIndex, customerIndex, costIndex,
 						 weight, volume, ldm, pltr, pltrExp, chw, plannedDate,
 						 deliveryDate, supName, customerName, orderCode, supCode,
-						 costName, isExpress);
+						 costName, costCountry, isExpress);
+	}
+
+	public void setCostCountry(String costCountry) {
+		this.costCountry = costCountry;
 	}
 
 	public void setCostName(String costName) {

@@ -12,7 +12,7 @@ public class Supplier {
 
 	int supIndex, zipcode, uniqueId;
 	int[] pltrToCustomers = new int[]{1,2,3};/////////////////////
-	public String name, coordinates, code, costName;
+	public String name, coordinates, code, costName, stringZipcode;
 	ArrayList<Order> orders;
 
     public Supplier(int uniqueId) {
@@ -21,7 +21,7 @@ public class Supplier {
 
     public Supplier(int supIndex, int zipcode, int uniqueId,
     				String name, String coordinates, String code,
-    				String costName, ArrayList<Order> orders, int[] pltrToCustomers) {
+    				String costName, ArrayList<Order> orders, int[] pltrToCustomers, String stringZipcode) {
 		this.supIndex = supIndex;
 		this.zipcode = zipcode;
 		this.uniqueId = uniqueId;
@@ -32,12 +32,13 @@ public class Supplier {
 		this.orders = new ArrayList<Order>(orders);
 		this.pltrToCustomers = new int[pltrToCustomers.length];
 		System.arraycopy(pltrToCustomers, 0, this.pltrToCustomers, 0, pltrToCustomers.length);
+		this.stringZipcode = stringZipcode;
 	}
 
 	public Supplier clone() {
 		return new Supplier(supIndex, zipcode, uniqueId, name,
 							coordinates, code, costName, orders,
-							pltrToCustomers);
+							pltrToCustomers, stringZipcode);
 	}
 	
 	public int leadTimeToCustomer(int ind) {
@@ -69,8 +70,8 @@ public class Supplier {
     	this.supIndex = supIndex;
     }
 
-    public void setZipcode(int zipcode) {
-    	this.zipcode = zipcode;
+    public void setStringZipcode(String stringZipcode) {
+    	this.stringZipcode = stringZipcode;
     }
 
     public void setUniqueId(int uniqueId) {
@@ -88,4 +89,8 @@ public class Supplier {
     public void setCode(String code) {
     	this.code = code;
     }
+
+	public void updateZipcode(int zipcode) {
+		this.zipcode = zipcode;
+	}
 }

@@ -100,6 +100,10 @@ public class MainModel {
 		return suppliers.get(getSupIndex(supCode)).costName;
 	}
 
+	public String getCostCountry(String supCostName) {
+		return costs.getCountry(costs.getNameInd(supCostName));
+	}
+
 	//delet this
 	public void updateBestBound(double newCost) {
 		bestCost = Math.min(newCost, bestCost);
@@ -267,6 +271,7 @@ public class MainModel {
 	}
 
 	public double[] route(ArrayList<Order> a) {
+		//normal route, going from a to directly end point:////HEREEEE
 		double[] ret = new double[2];
 		ret[0] = 0;
 		ret[1] = costs.ftl(a.get(0).costIndex);

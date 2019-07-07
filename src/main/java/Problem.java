@@ -439,7 +439,7 @@ public class Problem {
 		//function to be used in background, no detail is neccessary
 		double tv, tw, v, w, chw, ret = 0; //tl, l;
 		int i = 0, stops = 0, mstops, max = orders.size();
-		String costForMr = orders.get(0).costName;
+		String countryForMr = orders.get(0).costCountry;
 //		String costForMr = mm.costs.getCountry(orders.get(0));
 		//Order curr;
 		tv = mm.modelConfig.trMrV;
@@ -454,7 +454,7 @@ public class Problem {
 		chw = 0;
 		//curr = orders.get(i);
 		while(v + orders.get(i).volume < tv && w + orders.get(i).weight < tw) { //&& l + curr.ldm < tl) {
-			if(noCrossMr && orders.get(i).costName.compareTo(costForMr) != 0) {
+			if(noCrossMr && orders.get(i).costCountry.compareTo(countryForMr) != 0) {
 				ret += orders.get(i).pltr;
 			} else {
 				v += orders.get(i).volume;
@@ -462,8 +462,9 @@ public class Problem {
 				//l += curr.ldm;
 				chw += orders.get(i).chw;
 				tmp.add(orders.get(i));
+				stops++;
 			}
-			if(++i >= max || ++stops >= mstops) break;
+			if(++i >= max || stops >= mstops) break;
 		}
 		if(tmp.size() < 1) ret += 0;
 		//else if(tools.hasSingleSupplier(tmp)) ret += mm.costs.ltl(chw);
@@ -485,7 +486,7 @@ public class Problem {
 		ArrayList<Action> ret = new ArrayList<Action>();
 		double tv, tw, v, w, chw; //tl, l;
 		int i = 0, ts, stops = 0, mstops, max = orders.size();
-		String costForMr = orders.get(0).costName;
+		String countryForMr = orders.get(0).costCountry;
 		//Order curr;
 		tv = mm.modelConfig.trMrV;
 		tw = mm.modelConfig.trMrW;
@@ -499,7 +500,7 @@ public class Problem {
 		chw = 0;
 		//curr = orders.get(i);
 		while(v + orders.get(i).volume < tv && w + orders.get(i).weight < tw) { //&& l + curr.ldm < tl) {
-			if(noCrossMr && orders.get(i).costName.compareTo(costForMr) != 0) {
+			if(noCrossMr && orders.get(i).costCountry.compareTo(countryForMr) != 0) {
 				ret.add(new Action(2, orders.get(i).pltr, mm.decisionDay, orders.get(i)));
 			} else {
 				v += orders.get(i).volume;
@@ -507,8 +508,9 @@ public class Problem {
 				//l += curr.ldm;
 				chw += orders.get(i).chw;
 				tmp.add(orders.get(i));
+				stops++;
 			}
-			if(++i >= max || ++stops >= mstops) break;
+			if(++i >= max || stops >= mstops) break;
 		}
 		if(tmp.size() < 1) ret.size();
 		//else if(tools.hasSingleSupplier(tmp)) ret.add(new Action(2, mm.costs.ltl(chw), mm.decisionDay, tmp));
@@ -544,7 +546,7 @@ public class Problem {
 		chw = 0;
 		//curr = orders.get(i);
 		while(v + orders.get(i).volume < tv && w + orders.get(i).weight < tw) { //&& l + curr.ldm < tl) {
-			if(noCrossMr && orders.get(i).costName.compareTo(xdcCountry) != 0) {
+			if(noCrossMr && orders.get(i).costCountry.compareTo(xdcCountry) != 0) {
 				ret += mm.collectionCost(orders.get(i).chw, orders.get(i).zipcode, xdcIndex);
 			} else {
 				v += orders.get(i).volume;
@@ -552,13 +554,14 @@ public class Problem {
 				//l += orders.get(i).ldm;
 				chw += orders.get(i).chw;
 				tmp.add(orders.get(i));
+				stops++;
 			}
-			if(++i >= max || ++stops >= mstops) break;
+			if(++i >= max || stops >= mstops) break;
 		}
-		if(tmp.size() < 1) {
+		if(tmp.size() < 1 && i < max) {
 			Order td = orders.get(i++);
 			ret += mm.collectionCost(td.chw, td.zipcode, xdcIndex);
-		} else {
+		} else if (tmp.size() > 0){
 			ret += mm.XDCMrCostBeginning(tmp, xdcIndex);
 		}
 		if(i<max) {
@@ -592,7 +595,7 @@ public class Problem {
 		chw = 0;
 		//curr = orders.get(i);
 		while(v + orders.get(i).volume < tv && w + orders.get(i).weight < tw) { //&& l + curr.ldm < tl) {
-			if(noCrossMr && orders.get(i).costName.compareTo(xdcCountry) != 0) {
+			if(noCrossMr && orders.get(i).costCountry.compareTo(xdcCountry) != 0) {
 				ret.add(new Action(0, mm.collectionCost(orders.get(i).chw, orders.get(i).zipcode, xdcIndex), mm.decisionDay, orders.get(i), xdcIndex));
 			} else {
 				v += orders.get(i).volume;
@@ -600,13 +603,14 @@ public class Problem {
 				//l += orders.get(i).ldm;
 				chw += orders.get(i).chw;
 				tmp.add(orders.get(i));
+				stops++;
 			}
-			if(++i >= max || ++stops >= mstops) break;
+			if(++i >= max || stops >= mstops) break;
 		}
-		if(tmp.size() < 1) {
+		if(tmp.size() < 1 && i < max) {
 			Order td = orders.get(i++);
 			ret.add(new Action(0, mm.collectionCost(td.chw, td.zipcode, xdcIndex), mm.decisionDay, td, xdcIndex));
-		} else {
+		} else if(tmp.size() > 0) {
 			ret.add(new Action(1, mm.XDCMrCostBeginning(tmp, xdcIndex), mm.decisionDay, tmp, xdcIndex));
 		}
 		if(i<max) {

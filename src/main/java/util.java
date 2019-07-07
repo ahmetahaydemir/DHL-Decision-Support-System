@@ -10,6 +10,7 @@ import java.io.FileReader;
 import java.io.File;
 import java.io.PrintWriter;
 import java.io.FileOutputStream;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.net.URL;
@@ -47,7 +48,7 @@ public class util {
     	ret.setSuppliers(readSuppliers(dirs[4], sep, uniqueId));
     	uniqueId += ret.suppliers.size();
     	//crossdocks
-    	ret.setCrossdocks(readCrossdocks(dirs[5], sep, uniqueId));
+    	ret.setCrossdocks(readCrossdocks(dirs[5], sep, uniqueId, ret.suppliers));
     	uniqueId += ret.crossdocks.size();
     	//customers
     	ret.setCustomers(readCustomers(dirs[3], sep, uniqueId));
@@ -246,9 +247,9 @@ public class util {
     	Cost ret = new Cost();
     	for(int i = 1; i<f.length; i++) {
     		String[] c = f[i].split(del);
-    		ret.addRates(c[0], Double.parseDouble(c[1]), Double.parseDouble(c[2]), Double.parseDouble(c[3]),
-    						Double.parseDouble(c[4]), Double.parseDouble(c[5]), Double.parseDouble(c[6]));
-    		for(int j = 7; j<c.length; j += 3) ret.addCost(Double.parseDouble(c[j]), Double.parseDouble(c[j+1]), Double.parseDouble(c[j+2]));
+    		ret.addRates(c[0], c[1], Double.parseDouble(c[2]), Double.parseDouble(c[3]), Double.parseDouble(c[4]),
+    						Double.parseDouble(c[5]), Double.parseDouble(c[6]), Double.parseDouble(c[7]));
+    		for(int j = 8; j<c.length; j += 3) ret.addCost(Double.parseDouble(c[j]), Double.parseDouble(c[j+1]), Double.parseDouble(c[j+2]));
     	}
     	return ret;
     }
@@ -289,7 +290,7 @@ public class util {
     		Supplier curr = new Supplier(uniqueStart+i-1);
     		curr.setName(f[0]);
     		curr.setCode(f[1]);
-    		curr.setZipcode(Integer.parseInt(f[2]));
+    		curr.setStringZipcode(f[2]);
     		curr.setCoordinates(f[3] + "," + f[4]);
     		curr.setup();
     		curr.setSupIndex(i-1);
@@ -320,6 +321,7 @@ public class util {
     		curr.setLdmRef(tools.calcLdmRef(curr.width,curr.length));
     		curr.setExpress(f[j++].compareTo("express") == 0);
     		curr.setCostName(mm.getCostName(curr.supCode));
+    		curr.setCostCountry(mm.getCostCountry(curr.costName));
     		curr.setup();
     		curr.setChw(mm.modelConfig.chw(curr.weight, curr.volume, curr.ldm));
     		curr.setPltr(mm.costs.ltl(curr.chw));
@@ -342,34 +344,40 @@ public class util {
     				Integer.parseInt(f[7].split(del)[1]));
     }
 
-    public RateCard readRateCard(String dir, String del, int ind) {
+    public RateCard readRateCard(String dir, String del, int ind, ArrayList<Supplier> supps) {
     	String[] f = readContents(dir).split("\n");
     	RateCard ret = new RateCard(ind);
     	//zipcodes:
     	String[] zc = f[0].split(del), lt = f[f.length-1].split(del);
-    	int[] zipcodes = new int[zc.length-1], leadTimes = new int[zc.length-1];
+    	ArrayList<String> zipcodes = new ArrayList<>();
+    	int[] intZipcodes = new int[zc.length-1], leadTimes = new int[zc.length-1];
     	double[] ranges = new double[f.length-2];
     	double[][] costs = new double[ranges.length][];
-    	for(int i = 0; i<zipcodes.length; i++) {
-    		zipcodes[i] = Integer.parseInt(zc[i+1]);
+    	for(int i = 0; i<intZipcodes.length; i++) {
+    		zipcodes.add(zc[i+1]);
     		leadTimes[i] = Integer.parseInt(lt[i+1]);
+    		intZipcodes[i] = i;
     	}
     	for(int i = 0; i<ranges.length; i++) {
-    		costs[i] = new double[zipcodes.length];
+    		costs[i] = new double[intZipcodes.length];
     		String[] tmp = f[i+1].split(del);
     		ranges[i] = Double.parseDouble(tmp[0]);
     		for(int j = 0; j<tmp.length-1; j++) {
     			costs[i][j] = Double.parseDouble(tmp[j+1]);
     		}
     	}
-    	ret.setZipcodes(zipcodes);
+    	//make zipcodes start from 0, and write into supps' zipcodes..
+		for(int i = 0; i<supps.size(); i++) {
+			supps.get(i).updateZipcode(zipcodes.indexOf(supps.get(i).stringZipcode));
+		}
+    	ret.setZipcodes(intZipcodes);
     	ret.setLeadTimes(leadTimes);
     	ret.setRanges(ranges);
     	ret.setCosts(costs);
     	return ret;
     }
 
-    public ArrayList<Crossdock> readCrossdocks(String dir, String del, int uniqueStart) {
+    public ArrayList<Crossdock> readCrossdocks(String dir, String del, int uniqueStart, ArrayList<Supplier> supps) {
     	ArrayList<Crossdock> ret = new ArrayList<Crossdock>();
     	String[] f = readContents(dir).split("\n");
     	for(int i = 1; i<f.length; i++) {
@@ -378,7 +386,7 @@ public class util {
     		curr.setName(c[0]);
     		curr.setCountry(c[1]);
     		curr.setCoordinates(c[2] + "," + c[3]);
-    		curr.setRates(readRateCard(c[4], del, i));
+    		curr.setRates(readRateCard(c[4], del, i, supps));
     		curr.setLeadTimes(readColumnToIntArray(c[5], del, 1, true));
     		curr.setUniqueId(uniqueStart + i - 1);
     		curr.setLimits(Double.parseDouble(c[6]),
