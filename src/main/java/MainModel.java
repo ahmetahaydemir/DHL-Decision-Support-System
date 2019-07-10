@@ -244,6 +244,10 @@ public class MainModel {
 		return -1;
 	}
 
+	public int getUniqueSupIndex(int supIndex) {
+		return suppliers.get(supIndex).uniqueId;
+	}
+
 	public int getCustomerIndex(String a) {
 		for(int i = 0; i<customers.size(); i++) {
 			if(customers.get(i).name.compareTo(a) == 0) return i;
@@ -266,12 +270,18 @@ public class MainModel {
 	}
 
 	public double trMrCost(ArrayList<Order> a) {
-		double[] costArr = route(a);
+		//the node array:
+		ArrayList<Integer> nodes = new ArrayList<>();
+		//initialize the nodes:
+		tools.addUniqueSequence(a, nodes);
+		//add the customer's index (THIS MAKES IT NO LONGER SUITABLE FOR MULTIPLE CUSTOMERS, i suppose)
+		nodes.add(a.get(0).uniqueCustIndex);
+		double[] costArr = route(a, nodes);
 		return costs.distCost(costArr[0]) + costArr[1];
 	}
 
 	public double[] route(ArrayList<Order> a) {
-		//normal route, going from a to directly end point:////HEREEEE
+		//normal route, going from a to directly end point:
 		double[] ret = new double[2];
 		ret[0] = 0;
 		ret[1] = costs.ftl(a.get(0).costIndex);
@@ -279,6 +289,25 @@ public class MainModel {
 			ret[0] += distanceMatrix[suppliers.get(a.get(i-1).supIndex).uniqueId][suppliers.get(a.get(i).supIndex).uniqueId];
 			ret[1] = Math.max(ret[1], costs.ftl(a.get(i).costIndex));
 		}
+		return ret;
+	}
+
+	public double[] route(ArrayList<Order> a, ArrayList<Integer> b) {
+		//the sequence in which the nodes are visited is b
+		//ret[0] = deviated distance
+		//ret[1] truck cost
+		double[] ret = new double[2];
+		ret[0] = 0;
+		ret[1] = costs.ftl(a.get(0).costIndex);
+		for(int i = 1; i<a.size(); i++) {
+			ret[1] = Math.max(ret[1], costs.ftl(a.get(i).costIndex));
+		}
+		for(int i = 0; i<b.size()-1; i++) {
+			//accumulated distance
+			ret[0] += distanceMatrix[b.get(i)][b.get(i+1)];
+		}
+		//deviated distance = acc distance, ret[0] - the distance to go from 0 to end:
+		ret[0] = ret[0] - distanceMatrix[b.get(0)][b.get(b.size()-1)];
 		return ret;
 	}
 
@@ -319,5 +348,9 @@ public class MainModel {
 		}
 		System.out.println("Could not find the order with index " + index);
 		return null;
+	}
+
+	public int getUniqueCustIndex(int customerIndex) {
+		return customers.get(customerIndex).uniqueId;
 	}
 }

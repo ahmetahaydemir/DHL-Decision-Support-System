@@ -14,7 +14,7 @@ import java.util.Date;
 
 public class Order {
 
-    int supIndex, zipcode, pallets, stackability, orderIndex, customerIndex, costIndex;
+    int supIndex, zipcode, pallets, stackability, orderIndex, customerIndex, costIndex, uniqueSupIndex, uniqueCustIndex;
 	double width, length, height, weight, volume, ldm, pltr, pltrExp, chw, ldmRef;
 	Date deliveryDate, plannedDate;
 	String supName, customerName, orderCode, supCode, costName, costCountry;
@@ -24,8 +24,8 @@ public class Order {
     	this.orderIndex = orderIndex;
     }
 
-    public Order(int supIndex, int zipcode, int orderIndex, int customerIndex, int costIndex,
-    			 double weight, double volume, double ldm, double pltr, double pltrExp,
+    public Order(int supIndex, int zipcode, int orderIndex, int customerIndex, int costIndex, int uniqueSupIndex,
+    			 int uniqueCustIndex, double weight, double volume, double ldm, double pltr, double pltrExp,
     			 double chw, Date plannedDate, Date deliveryDate, String supName, String customerName,
     			 String orderCode, String supCode, String costName, String costCountry, boolean isExpress) {
 		//constructor for orderset
@@ -34,6 +34,8 @@ public class Order {
 		this.orderIndex = orderIndex;
 		this.customerIndex = customerIndex;
 		this.costIndex = costIndex;
+		this.uniqueSupIndex = uniqueSupIndex;
+		this.uniqueCustIndex = uniqueCustIndex;
 		this.weight = weight;
 		this.volume = volume;
 		this.ldm = ldm;
@@ -52,8 +54,8 @@ public class Order {
 	}
 
 	public Order clone() {
-		return new Order(supIndex, zipcode, orderIndex, customerIndex, costIndex,
-						 weight, volume, ldm, pltr, pltrExp, chw, plannedDate,
+		return new Order(supIndex, zipcode, orderIndex, customerIndex, costIndex, uniqueSupIndex,
+						uniqueCustIndex, weight, volume, ldm, pltr, pltrExp, chw, plannedDate,
 						 deliveryDate, supName, customerName, orderCode, supCode,
 						 costName, costCountry, isExpress);
 	}
@@ -188,4 +190,12 @@ public class Order {
     public void setOrderCode(String orderCode) {
     	this.orderCode = "[" + orderCode + "]";
     }
+
+	public void setUniqueSupIndex(int uniqueSupIndex) {
+		this.uniqueSupIndex = uniqueSupIndex;
+	}
+
+	public void setUniqueCustIndex(int uniqueCustIndex) {
+    	this.uniqueCustIndex = uniqueCustIndex;
+	}
 }

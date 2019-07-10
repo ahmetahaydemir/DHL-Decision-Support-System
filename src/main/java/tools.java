@@ -513,6 +513,7 @@ public class tools {
 
 	public static long getLastModifiedDate(URI file) {
 		File f = new File(file);
+		System.out.println(f.getAbsolutePath());
 		return f.lastModified();
 	}
 
@@ -786,5 +787,27 @@ public class tools {
 
 	public static String readModelConfLine(String confDir, int line) {
 		return new util().readContents(new util().readContents(new util().readContents(confDir)).split("\n")[8]).split("\n")[line].split(",")[1];
+	}
+
+	public static void addUniqueSequence(ArrayList<Order> a, ArrayList<Integer> nodes) {
+		for(int i = 0; i<a.size(); i++) nodes.add(a.get(i).uniqueSupIndex);
+	}
+
+	public static void checkDistanceMatrix(String dmatrix, String supsDir, String xdcDir, String customerDir) {
+		//if lastmodified date of any above is sooner than dmatrix, remove dmatrix.
+		long dmatrixDate = getLastModifiedDate(dmatrix);
+		if(dmatrixDate <= getLastModifiedDate(supsDir) || dmatrixDate <= getLastModifiedDate(xdcDir) || dmatrixDate <= getLastModifiedDate(customerDir)) {
+			System.out.println("removed " + dmatrix);
+			System.out.println("times: ");
+			System.out.println(getLastModifiedDate(supsDir));
+			System.out.println(getLastModifiedDate(xdcDir));
+			System.out.println(getLastModifiedDate(customerDir));
+			System.out.println(getLastModifiedDate(dmatrix));
+			removeFile(dmatrix);
+		}
+	}
+
+	private static long getLastModifiedDate(String dmatrix) {
+		return getLastModifiedDate(new File(dmatrix).toURI());
 	}
 }

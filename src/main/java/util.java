@@ -32,6 +32,10 @@ public class util {
     }
 
     public MainModel buildMainModel(String dir) {
+    	return buildMainModel(dir, false);
+	}
+
+    public MainModel buildMainModel(String dir, boolean notInitial) {
     	MainModel ret = new MainModel();
     	int uniqueId = 0;
     	//directories
@@ -65,6 +69,7 @@ public class util {
     	//heuristicsConfig
     	ret.setHeuristicsConfiguration(readHeuristicsConfiguration(dirs[9], sep));
     	//distanceMatrix
+		if(notInitial) tools.checkDistanceMatrix("DataCSV\\"+dirs[10], "DataCSV\\"+dirs[4], "DataCSV\\"+dirs[5], "DataCSV\\"+dirs[3]);//dirs of : dmatrix, suppliers, xdc's, customers
     	ret.setDistanceMatrix(readDistanceMatrix(dirs[10], sep, ret));
 		//elitism
 		ret.setElitism(dirs[13].compareTo("1") == 0);
@@ -97,9 +102,11 @@ public class util {
     public double[][] readDistanceMatrix(String dir, String del, MainModel mm) {
     	String cont;
     	if((cont = readContents(dir)) == null) {
+			System.out.println("fetching distance matrix");
     		ArrayList<String> coords = new ArrayList<String>();
     		coords.addAll(tools.extractCoords(mm.suppliers, "coordinates"));
     		coords.addAll(tools.extractCoords(mm.crossdocks, "coordinates"));
+    		coords.addAll(tools.extractCoords(mm.customers, "coordinates"));
     		fetchDistanceMatrix(coords, dir,  del);
     	}
     	cont = readContents(dir);
@@ -327,8 +334,10 @@ public class util {
     		curr.setPltr(mm.costs.ltl(curr.chw));
     		curr.setPltrExp(mm.costs.ltlExp(curr.chw));
     		curr.setSupIndex(mm.getSupIndex(curr.supCode));
+    		curr.setUniqueSupIndex(mm.getUniqueSupIndex(curr.supIndex));
     		curr.setSupName(mm.suppliers.get(curr.supIndex).name);
     		curr.setCustomerIndex(mm.getCustomerIndex(curr.customerName));
+    		curr.setUniqueCustIndex(mm.getUniqueCustIndex(curr.customerIndex));
     		curr.setCostIndex(mm.costs.getNameInd(mm.suppliers.get(curr.supIndex).costName));
     		ret.add(curr.clone());
     	}

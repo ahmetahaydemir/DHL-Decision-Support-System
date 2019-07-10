@@ -12,7 +12,7 @@ public class Customer {
 
 	int custIndex, uniqueId;
 	ArrayList<Integer> orders;
-	String coordinates, name;
+	public String coordinates, name;
 
     public Customer(int custIndex, int uniqueId, ArrayList<Integer> a,
     				String coordinates, String name) {

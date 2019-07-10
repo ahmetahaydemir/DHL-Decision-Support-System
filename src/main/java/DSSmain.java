@@ -75,7 +75,7 @@ public class DSSmain {
 
 
     	util u = new util();
-        MainModel mm = u.buildMainModel(u.readContents(args[0]));
+        MainModel mm = u.buildMainModel(u.readContents(args[0]), true);
 
 		SingletonAppManager.getInstance().denemeModel = mm;
 		u.getTFSLast();
